@@ -1,0 +1,21 @@
+:root{--site-head:clamp(62px,5.75vw,90px);scroll-behavior:auto!important;overscroll-behavior-x:none}
+:root.vtIndexOpen{overflow:hidden!important}
+body[data-page=index] #mast{display:none!important}
+body[data-page=index] main{overflow:visible}
+body[data-page=index] main>section:is(#experiments,#business,#travel,#life){scroll-margin-top:var(--site-head)}
+body[data-page=index] .skip{z-index:9100}
+body[data-page=index] a:focus-visible,body[data-page=index] button:focus-visible{scroll-margin-top:calc(var(--site-head) + 20px)}
+body:not([data-page=index]){--site-head:62px}
+body:not([data-page=index]) .vt-pres{display:none!important}
+body:has(dialog[open]) vt-nav{visibility:hidden}
+@media(max-width:700px){:root,body:not([data-page=index]){--site-head:56px}}
+@media print{vt-nav{display:none!important}}
+
+.modalBack{position:absolute;top:15px;left:15px;padding:.7em 1em;line-height:1;background:#f9f8f3;border-radius:60px;font-size:14px;font-weight:650;color:#16161a}
+body[data-page=premiere] .number11{font:12px var(--mono);color:#aaaeb6;letter-spacing:.05em}
+.cinema-head .number11:before{content:'01';color:var(--accent)}
+[data-scene=agent] .cinema-head .number11:before{content:'02'}
+[data-scene=scent] .cinema-head .number11:before{content:'03'}
+[data-scene=ledger] .cinema-head .number11:before{content:'04'}
+[data-scene=supper] .cinema-head .number11:before{content:'05'}
+[data-scene=blueprint] .cinema-head .number11:before{content:'06'}

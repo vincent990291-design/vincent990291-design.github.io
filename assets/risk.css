@@ -1,0 +1,72 @@
+.risk-matrix{--risk-ink:#101510;--risk-dark:#151c15;--risk-line:#495548;--risk-paper:#edf2df;--risk-accent:#dbff42;--risk-mint:#8df4ba;--risk-muted:#bfccb6;--risk-mono:ui-monospace,"SFMono-Regular",Menlo,monospace;border:1px solid var(--risk-line);margin:0 0 42px;padding:clamp(14px,2vw,31px);color:var(--risk-paper);background:radial-gradient(ellipse at 78% 0%,#273a23 0%,#151c15 46%,#101510 100%);position:relative;isolation:isolate}
+.risk-matrix h2,.risk-matrix h3,.risk-matrix p{margin:0}
+.risk-matrix button,.risk-matrix a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.risk-matrix :is(button,a):focus-visible{outline:2px solid white;outline-offset:2px}
+.risk-head{display:block}
+.risk-head h2{font-weight:850;font-size:clamp(25px,4.1vw,53px);letter-spacing:-.055em;line-height:1.12}
+.risk-head .risk-scope{margin-top:7px;color:var(--risk-muted);font-size:clamp(11px,1.05vw,15px);line-height:1.45}
+.risk-scope strong{color:var(--risk-paper);font-family:var(--risk-mono)}
+.risk-reset{color:var(--risk-accent);border:1px solid #7a8a65;background:transparent;min-height:44px;padding:5px 9px;white-space:nowrap;font-size:12px}
+.risk-reset:hover{background:var(--risk-accent);color:var(--risk-ink)}
+.risk-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0;border-block:1px solid var(--risk-line)}
+.risk-totals>div{display:flex;flex-direction:column;gap:3px;justify-content:center;padding:9px clamp(5px,1.3vw,18px);min-width:0}
+.risk-totals>div+div{border-left:1px solid var(--risk-line)}
+.risk-totals strong{font:800 clamp(25px,4vw,53px)/1 var(--risk-mono);letter-spacing:-.07em}
+.risk-totals small{font:400 .47em var(--risk-mono);color:var(--risk-muted);letter-spacing:0}
+.risk-totals span{font-size:clamp(10px,1.02vw,13px);color:var(--risk-paper)}
+.risk-total-pass strong{color:var(--risk-accent)}
+.risk-total-block strong{color:var(--risk-mint)}
+.risk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.31fr);gap:clamp(12px,2vw,24px);align-items:start}
+.risk-plot{grid-column:1;grid-row:1;min-width:0}
+.risk-readout{grid-column:2;grid-row:1;position:sticky;top:56px;border-top:3px solid var(--risk-accent);padding:9px 10px 6px;background:#1a241b;min-width:0;z-index:1}
+.risk-readout h3{font-size:15px;color:var(--risk-paper)}
+.risk-readout .risk-setting{font:11px/1.5 var(--risk-mono);color:var(--risk-muted);margin:4px 0}
+.risk-readout .risk-outcome{font-weight:720;color:var(--risk-paper)}
+.risk-errors{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.risk-errors:empty{display:none}
+.risk-case{min-height:44px;padding:3px 8px;border:1px solid var(--risk-line);background:var(--risk-ink);color:var(--risk-accent);font:11px var(--risk-mono)}
+.risk-case[data-kind="falseBlock"]{color:var(--risk-mint)}
+.risk-case:hover{border-color:currentColor}
+.risk-actions{display:flex;gap:4px 9px;align-items:center;flex-wrap:wrap;margin-top:4px}.risk-return{display:inline-flex;align-items:center;min-height:44px;color:var(--risk-paper);font-size:12px;text-underline-offset:4px}
+.risk-matrix .risk-help{font-size:12px;color:var(--risk-muted);margin-bottom:6px}
+.risk-key{display:flex;gap:3px 13px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.risk-key span{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}
+.risk-key i{width:16px;height:16px;display:grid;place-items:center;font:11px/1 var(--risk-mono);border:1px solid var(--risk-line)}
+.risk-legend-clean,.risk-cell[data-kind="clean"]{color:#ccdac0;background:#253126}
+.risk-legend-pass,.risk-cell[data-kind="onlyPass"]{color:var(--risk-accent);background:#404c25}
+.risk-legend-block,.risk-cell[data-kind="onlyBlock"]{color:var(--risk-mint);background:repeating-linear-gradient(135deg,#203c30 0 5px,#2b4d3b 5px 8px)}
+.risk-legend-mixed,.risk-cell[data-kind="mixed"]{color:#efffa7;background:linear-gradient(146deg,#47562d 0 45%,#2b4c39 55% 100%)}
+.risk-table-wrap{overflow-x:auto;padding:0 0 3px}
+.risk-table{width:100%;border-spacing:3px;table-layout:fixed;min-width:324px}
+.risk-table th{font-weight:590;font-size:11px;color:var(--risk-muted);text-align:center;padding:0}
+.risk-table thead tr:first-child th{font-family:var(--risk-mono);color:var(--risk-paper)}
+.risk-table thead tr:first-child th:first-child{width:clamp(53px,8.3vw,112px);font:inherit;font-size:11px;color:var(--risk-muted)}
+.risk-table tbody th{background:#202a20}
+.risk-table tbody tr[data-baseline] th{box-shadow:inset 0 -2px var(--risk-accent)}
+.risk-table td{padding:0}
+.risk-switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:4px}
+.risk-switches span{writing-mode:vertical-rl;justify-self:center;border-bottom:2px solid transparent;letter-spacing:.06em;font-size:10px;color:#a6b59f}
+.risk-switches span[data-on="true"]{color:var(--risk-accent);border-color:var(--risk-accent)}
+.risk-cell{position:relative;width:100%;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--risk-line);font:700 clamp(11px,1.35vw,18px)/1 var(--risk-mono);white-space:nowrap;letter-spacing:-.08em;padding:1px}
+.risk-cell[data-baseline]::before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--risk-accent);top:4px;left:4px}
+.risk-cell:hover{border-color:var(--risk-accent)}
+.risk-cell[aria-pressed="true"]{border-color:white;box-shadow:inset 0 0 0 1px white;animation:risk-scan .35s ease-out both}
+@keyframes risk-scan{from{filter:brightness(1.8)}to{filter:brightness(1)}}
+.risk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(min-width:741px){.risk-switches span{writing-mode:horizontal-tb}}
+@media(max-width:740px){
+  .risk-matrix{margin-bottom:30px}
+  .risk-body{display:flex;flex-direction:column;align-items:stretch}
+  .risk-readout{top:0}
+  .risk-readout h3{display:none}
+  .risk-live{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap}
+  .risk-readout .risk-setting{margin:0;font-size:10px}
+  .risk-readout .risk-outcome{font-size:12px}
+  .risk-return{min-height:44px}
+  .risk-matrix .risk-help{font-size:11px}
+  .risk-key{gap:3px 8px}
+  .risk-key span{font-size:10px}
+  .risk-cell{font-size:11px}
+}
+@media(max-width:425px){.risk-matrix{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.risk-cell[aria-pressed="true"]{animation:none}}
