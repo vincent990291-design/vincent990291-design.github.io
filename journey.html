@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b18">
+<title>相差三分钟 · Three Minutes Apart</title>
+<style>
+:root{color-scheme:dark;--light:#f7f1dd;--muted:#cbc5b6;--paper:#f0e9d9;--ink:#302c25;--line:#f7f1dd55;--serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;--latin:Baskerville,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace;--g:clamp(20px,5.8vw,100px);--vh:100vh;--vh:100svh}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#171b18;color:var(--light);font-family:var(--serif);overflow-x:clip}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+button[disabled]{cursor:default;opacity:.35}
+img,video{display:block}
+.eyebrow,.micro{font:11px/1.45 var(--mono);letter-spacing:.13em}
+.kicker{display:flex;gap:13px;align-items:center}
+.kicker:before{content:"";width:28px;border-top:1px solid currentColor}
+.back{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));z-index:20;width:44px;height:44px;background:#171b18;color:var(--light);border:1px solid #f7f1dd5a;display:grid;place-items:center;font:italic bold 20px var(--latin)}
+.back:hover{background:var(--light);color:#171b18}
+.progress{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));z-index:20;display:flex;background:#171b18;color:var(--light);border:1px solid #f7f1dd5a}
+.progress a{min-width:39px;min-height:42px;display:grid;place-items:center;font:10px var(--mono);color:#e5decf}
+.progress a[aria-current],.progress a:hover{background:var(--light);color:#171b18}
+.step{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:11px;letter-spacing:.09em;font-size:13px;white-space:nowrap}
+.step .arrow{font:20px var(--latin)}
+.step:hover{text-decoration:underline;text-underline-offset:6px}
+.hemu{height:180vh;height:180svh;background:#252d24}
+.hero{position:sticky;top:0;height:var(--vh);overflow:hidden;isolation:isolate}
+.hero video,.hero:after,.water video,.water:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{object-position:51% 58%;z-index:-2}
+.hero:after{content:"";z-index:-1;background:linear-gradient(0deg,#111812db 0%,#11181266 32%,#1118120d 69%),linear-gradient(95deg,#11181279,transparent 65%);pointer-events:none}
+.hero-content{position:absolute;left:var(--g);right:var(--g);bottom:clamp(105px,21svh,220px)}
+.hero h1{font-size:clamp(57px,12vw,176px);margin:.12em 0 .04em;font-weight:500;line-height:.98;letter-spacing:-.09em;text-indent:-.075em}
+.english{font:italic clamp(24px,4vw,55px)/1.15 var(--latin);letter-spacing:-.035em;margin:0}
+.hero-foot{position:absolute;left:var(--g);right:var(--g);bottom:max(22px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+.hero-track{max-width:320px;display:grid;gap:7px}
+.hero-track label{font-size:12px;letter-spacing:.10em}
+.hero-track input{width:100%;margin:0;height:20px;cursor:ew-resize;accent-color:var(--light)}
+.lake{min-height:var(--vh);display:flex;flex-direction:column;padding:clamp(85px,13svh,150px) var(--g) 25px;background:#171b18}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(16px,4vh,42px)}
+.section-head h2{font-weight:500;font-size:clamp(38px,8vw,112px);line-height:1;margin:.1em 0 0;letter-spacing:-.065em}
+.section-head .english{font-size:clamp(20px,3vw,34px);opacity:.81;text-align:right}
+.split{--split:50%;display:grid;grid-template-columns:minmax(0,var(--split)) minmax(0,1fr);position:relative;flex:1;min-height:min(41vh,385px);border-block:1px solid var(--line);background:#121513}
+.pane{min-width:0;display:grid;grid-template-rows:1fr auto;align-items:center;position:relative;margin:0}
+.pane img{width:100%;height:clamp(170px,37vw,48svh);object-fit:contain;filter:saturate(.92)}
+.pane figcaption{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:11px clamp(10px,1.4vw,22px) 12px;line-height:1.4}
+.pane:last-of-type figcaption{justify-content:flex-end;text-align:right}
+.pane time{font:italic clamp(24px,3vw,41px)/1 var(--latin);font-variant-numeric:lining-nums}
+.pane figcaption span{font-size:clamp(12px,1.5vw,16px)}
+.split-bar{position:absolute;top:0;bottom:0;left:var(--split);width:44px;transform:translateX(-50%);cursor:ew-resize;touch-action:none;display:grid;place-items:center;z-index:1}
+.split-bar:before{content:"";position:absolute;inset:0 auto 0 calc(50% - .5px);border-left:1px solid #fffacfb4}
+.split-bar span{position:relative;padding:9px 7px;border:1px solid #fffacfb4;background:#171b18;font:11px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.split-bar:hover span,.split-bar:focus-visible span{color:var(--ink);background:var(--light)}
+.section-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:10px}
+.section-foot .micro{opacity:.8;font-size:10px}
+.lake-links{display:flex;flex-wrap:wrap;gap:0 clamp(13px,2.6vw,30px)}
+.lake-links a:first-child{border-bottom:1px solid var(--line)}
+.merge{height:157vh;height:157svh;background:#191d19}
+.merge-stage{position:sticky;top:0;height:var(--vh);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:75px 0 55px;--meet:0}
+.merge-heading{text-align:center;z-index:2}
+.merge-heading h2{font-weight:500;font-size:clamp(26px,4.2vw,61px);margin:.16em 0 .48em;letter-spacing:-.05em}
+.films{position:relative;display:grid;gap:10px;width:100%;align-content:center;min-height:min(53svh,480px);isolation:isolate}
+.reel{position:relative;display:flex;gap:6px;align-items:center;width:max-content;max-width:unset;padding:var(--strip-padding) 9px;background:#252722;color:#f1dfae;left:50%;transform:translateX(calc((var(--offset) * -1 - .5) * (var(--frame) + 6px) - 6px)) translateY(calc((var(--frame) / 3.08 + var(--strip-padding) + 5px) * var(--shift) * var(--meet)));opacity:calc(1 - var(--meet)*.53);--frame:clamp(55px,13vw,190px);--strip-padding:13px}
+#reel-a{--offset:2;--shift:1}
+#reel-b{--offset:7;--shift:-1}
+.reel:before,.reel:after{content:"";position:absolute;inset:3px 0 auto;height:5px;background:repeating-linear-gradient(90deg,transparent 0 5px,#111411 5px 12px,transparent 12px 15px);pointer-events:none}
+.reel:after{inset:auto 0 3px}
+.frame{display:block;position:relative;width:var(--frame);aspect-ratio:1.54;background:#393d35;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame sup{position:absolute;right:4px;bottom:2px;color:#fff5dc;background:#131612d9;padding:1px 3px;font:8px var(--mono)}
+.frame:hover img{opacity:.72}
+.frame:focus-visible{outline-offset:-3px}
+.frame.common{outline:1px solid #eddaac61}
+.frame.common img{object-fit:contain}
+.together{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(calc(.90 + .1*var(--meet)));width:min(67vw,860px);height:min(45svh,530px);opacity:clamp(0,(var(--meet) - .24)*2.4,1);z-index:2;pointer-events:none}
+.together img{width:100%;height:100%;object-fit:contain}
+.together-action{min-height:44px;position:absolute;inset:auto var(--g) max(16px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.film-open{width:100%}
+.film-catalog{display:grid;gap:22px}
+.film-catalog .frame{width:100%}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}
+.film-catalog h3{margin:0 0 10px;font-weight:500;font-size:18px}
+.water{height:86vh;height:86svh;min-height:390px;position:relative;overflow:hidden;isolation:isolate;background:#c6c4b0}
+.water video{z-index:-2;object-position:center}
+.water:after{content:"";z-index:-1;background:linear-gradient(0deg,var(--paper),#f0e9d900 30%),linear-gradient(180deg,#191d19,transparent 19%),linear-gradient(0deg,#171b183f,#171b181a 69%)}
+.water-note{position:absolute;left:var(--g);bottom:19%;text-shadow:0 1px 18px #171b18;max-width:85%}
+.water-note h2{font-weight:500;font-size:clamp(35px,6.5vw,93px);margin:.2em 0 0;line-height:1;letter-spacing:-.055em}
+.water>.step{position:absolute;right:var(--g);top:12%;text-shadow:0 1px 16px #171b18}
+.paper{color-scheme:light;background:var(--paper);color:var(--ink);min-height:var(--vh);padding:clamp(75px,11svh,115px) var(--g) 26px}
+.paper-head{margin-bottom:20px}
+.paper-head h2{font-size:clamp(34px,6.2vw,87px)}
+.paper-actions{display:flex;align-items:center;gap:clamp(12px,2.7vw,34px);flex-wrap:wrap}
+.paper-actions .step,.toolbar .step{border-bottom:1px solid #302c2561}
+.book{--book-width:min(100%, calc(2 * 50svh * .75), 880px);width:var(--book-width);position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 auto;perspective:1400px;touch-action:pan-y;box-shadow:0 15px 32px #342b1b29;background:#e6dcc7}
+.page{position:relative;aspect-ratio:3/4;min-width:0;display:block;background:#ebe2cf;overflow:hidden}
+.page img{width:100%;height:100%;object-fit:contain}
+.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 94%,#35271928)}
+.page:nth-of-type(2):after{background:linear-gradient(90deg,#35271928,transparent 6%)}
+.book:after{content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:#55433566;pointer-events:none}
+.book .blank{display:grid;place-content:center;padding:12px;font-style:italic;color:#695b43}
+.leaf{position:absolute;top:0;width:50%;height:100%;background:var(--paper);overflow:hidden;z-index:2;pointer-events:none;backface-visibility:hidden;outline:1px solid #58452f22}
+.leaf img{width:100%;height:100%;object-fit:contain}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);margin-top:8px}
+.toolbar output{min-width:10ch;text-align:center}
+.paper-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #302c253b;margin-top:24px;padding-top:10px}
+dialog{border:1px solid #eee1ba45;background:#171b18;color:var(--light);padding:0;width:min(94vw,1060px);max-width:94vw;max-height:92vh;max-height:92svh;overflow:auto}
+dialog::backdrop{background:#0a0d0ae8}
+.modal-head{position:sticky;z-index:9;top:0;display:flex;justify-content:space-between;align-items:center;padding:2px 2px 2px 17px;background:#171b18;border-bottom:1px solid var(--line)}
+.close,.view-nav button{min-width:46px;min-height:44px;font:23px var(--latin)}
+.close:hover,.view-nav button:hover{background:#ffffff20}
+.modal-body{padding:10px;min-height:60px}
+.modal-body video{width:100%;max-height:75vh;background:#080909}
+.modal-body .large-photo{max-height:74vh;max-height:74svh;max-width:100%;width:auto;height:auto;margin:0 auto;object-fit:contain}
+.page-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:11px}
+.page-catalog button img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#d9cbb3}
+.page-catalog button span{display:block;margin:7px 0}
+.view-nav{display:flex;gap:12px;align-items:center;justify-content:center}
+@media(max-width:650px){
+  :root{--g:17px}
+  .hero h1{font-size:clamp(50px,13vw,92px)}
+  .hero-foot{gap:12px}
+  .hero-track{max-width:190px}
+  .section-head{align-items:start;flex-direction:column;gap:8px}
+  .section-head .english{text-align:left}
+  .lake{min-height:0;padding-bottom:38px}
+  .split{min-height:0;margin-inline:calc(var(--g)*-.5)}
+  .pane img{height:clamp(110px,36vw,220px)}
+  .pane figcaption{display:grid;align-content:start;min-height:63px;gap:4px}
+  .pane:last-of-type figcaption{justify-items:end}
+  .lake .section-foot{flex-wrap:wrap;gap:0}
+  .lake-links{justify-content:space-between;width:100%}
+  .merge-stage{padding-top:55px}
+  .films{min-height:38svh}
+  .reel{--frame:clamp(54px,17vw,105px);--strip-padding:10px}
+  .together{width:89vw;height:33svh}
+  .paper-head{gap:10px}
+  .book{--book-width:min(100%,calc(2 * 48svh * .75))}
+}
+@media(orientation:landscape) and (max-height:530px){
+  .hero-content{bottom:80px}
+  .hero h1{font-size:clamp(44px,12vh,95px)}
+  .hero .english{font-size:24px}
+  .lake,.paper{padding-top:65px}
+  .section-head h2{font-size:42px}
+  .merge-stage{padding:55px 0 50px}
+  .merge-heading h2{font-size:28px}
+  .films{min-height:0}
+  .reel{--frame:clamp(38px,10vw,80px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.back{width:auto!important;min-width:42px;padding:0 12px;font-size:13px}.paper-actions .lucky{color:#ab430f}</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/roads.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/journey.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="相差三分钟 · Three Minutes Apart"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="journey" data-nav-tone="dark">
+
+<nav class="progress" aria-label="幕次">
+  <a href="#hemu" aria-label="第一幕 禾木" aria-current="step">01</a>
+  <a href="#lake" aria-label="第二幕 赛里木湖">02</a>
+  <a href="#paper" aria-label="第三幕 手账">03</a>
+</nav>
+<main>
+  <section class="hemu" id="hemu" aria-labelledby="title">
+    <div class="hero">
+      <video id="flight" src="assets/hemu.mp4" poster="assets/hemu.jpg" muted playsinline preload="auto" aria-label="禾木航拍"></video>
+      <div class="hero-content">
+        <div class="eyebrow kicker">01 / 禾木</div>
+        <h1 id="title">相差三分钟</h1>
+        <p class="english" lang="en">Three Minutes Apart</p><button id="play-front" type="button"><i aria-hidden="true">▶</i> 听原声，看手账 <small>47 秒</small></button>
+      </div>
+      <div class="hero-foot">
+        <div class="hero-track">
+          <label for="flight-seek">滚动或拖动，跟着镜头起飞</label>
+          <input type="range" min="0" max="1000" value="0" id="flight-seek" aria-label="航拍进度">
+        </div>
+        <a class="step" href="#lake">去赛里木湖 <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="lake" id="lake" aria-labelledby="lake-title">
+    <header class="section-head">
+      <div><div class="eyebrow kicker">02 / 同一天</div><h2 id="lake-title">赛里木湖</h2></div>
+      <p class="english">2026.07.27　/　发帖时间</p>
+    </header>
+    <div class="split" id="split">
+      <figure class="pane">
+        <img src="assets/her.jpg" alt="湖边的女生">
+        <figcaption><time>01:27</time><span>我想，我会永远记得赛里木湖的夏天🔵</span></figcaption>
+      </figure>
+      <figure class="pane">
+        <img src="assets/his.jpg" alt="坐在湖边的男生">
+        <figcaption><time>01:30</time><span>确实没白活了😂</span></figcaption>
+      </figure>
+      <div class="split-bar" role="slider" tabindex="0" aria-label="两张照片的分界" aria-valuemin="22" aria-valuemax="78" aria-valuenow="50"><span aria-hidden="true">‹ ›</span></div>
+    </div>
+    <div class="section-foot">
+      <span class="micro">拖动中线，看看各自的湖</span>
+      <div class="lake-links">
+        <a class="step" href="travel.html?place=sayram#atlas">在地球上看 <span aria-hidden="true">↗</span></a>
+        <a class="step" href="#together">两卷底片 <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="merge" id="together" aria-labelledby="merge-title">
+    <div class="merge-stage">
+      <header class="merge-heading"><div class="eyebrow">6 格 / 9 格</div><h2 id="merge-title">各自的底片，同一张合影</h2></header>
+      <div class="films">
+        <div class="reel" id="reel-a" aria-label="第一卷底片"></div>
+        <div class="reel" id="reel-b" aria-label="第二卷底片"></div>
+        <div class="together" aria-hidden="true"><img src="assets/together.jpg" alt=""></div>
+      </div>
+      <div class="together-action"><button class="step" id="film-catalog" type="button">展开底片 <span aria-hidden="true">↗</span></button><button class="step" id="align-reels" type="button">对齐合影 <span aria-hidden="true">↓</span></button><a class="step" href="#water">翻到手账 <span class="arrow" aria-hidden="true">↓</span></a></div>
+    </div>
+  </section>
+  <section class="water" id="water" aria-labelledby="water-title">
+    <video src="assets/ink.mp4" muted loop playsinline preload="metadata" aria-label="水彩转场"></video>
+    <div class="water-note"><div class="eyebrow kicker">03 / 手账</div><h2 id="water-title">画进手账</h2></div>
+    <a class="step" href="#paper">打开手账 <span class="arrow" aria-hidden="true">↓</span></a>
+  </section>
+  <section class="paper" id="paper" aria-labelledby="paper-title">
+    <header class="section-head paper-head">
+      <div><div class="eyebrow kicker">03 / 纸上旅行</div><h2 id="paper-title">旅行手账</h2></div>
+      <div class="paper-actions"><button class="step" id="all-pages" type="button">全部书页</button><button class="step" id="play-film" type="button"><span aria-hidden="true">▶</span> 原声影片 · 47 秒</button><a href="index.html#cats-lu" class="lucky step">找 Lucky ↗</a></div>
+    </header>
+    <div class="book" id="book" aria-label="旅行手账，可以向左右滑动翻页">
+      <button class="page" data-side="0" type="button"></button>
+      <button class="page" data-side="1" type="button"></button>
+    </div>
+    <div class="toolbar">
+      <button class="step" id="prev-page" type="button"><span class="arrow" aria-hidden="true">‹</span> 上一页</button>
+      <output class="micro" id="page-number" aria-live="polite"></output>
+      <button class="step" id="next-page" type="button">下一页 <span class="arrow" aria-hidden="true">›</span></button>
+    </div>
+    <div class="paper-foot"><a href="iberia.html" class="step">下一站 · 西班牙 ↗</a><a href="#water" class="step"><span class="arrow" aria-hidden="true">↑</span> 上一幕</a><a href="#hemu" class="step" id="replay">从头重看 <span class="arrow" aria-hidden="true">↖</span></a></div>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="view-title">
+  <div class="modal-head"><h2 class="micro" id="view-title"></h2><button class="close" type="button" aria-label="关闭">×</button></div>
+  <div class="modal-body"></div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const $ = (selector, target = document) => target.querySelector(selector);
+  const $$ = (selector, target = document) => [...target.querySelectorAll(selector)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (number, low = 0, high = 1) => Math.min(high, Math.max(low, number));
+  const number = (value) => String(value).padStart(2, '0');
+  const image = (source, label = '') => {
+    const node = new Image();
+    node.src = source;
+    node.alt = label;
+    node.decoding = 'async';
+    return node;
+  };
+  const button = (label, action, className = '') => {
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.className = className;
+    node.textContent = label;
+    node.addEventListener('click', action);
+    return node;
+  };
+
+  const hero = $('.hemu');
+  const flight = $('#flight');
+  const seek = $('#flight-seek');
+  const lake = $('#lake');
+  const merge = $('#together');
+  const mergeStage = $('.merge-stage');
+  const mergeDistance = () => Math.max(1, merge.offsetHeight - mergeStage.offsetHeight);
+  const mergeProgress = () => -merge.getBoundingClientRect().top / mergeDistance();
+  function alignReels() {
+    const top = scrollY + merge.getBoundingClientRect().top + .81 * mergeDistance();
+    scrollTo({ top, behavior: reduce.matches ? 'instant' : 'smooth' });
+  }
+  $('#align-reels').addEventListener('click', alignReels);
+  const water = $('#water');
+  const wash = $('video', water);
+  const paper = $('#paper');
+  const chapterLinks = $$('.progress a');
+  let scrollFrame = 0;
+  let lastHeroScroll = 0;
+  let introStarted = false;
+  let introStopped = false;
+  let manualSeek = false;
+  const introLimit = 1.25;
+
+  flight.muted = true;
+  wash.muted = true;
+  function launch() {
+    if (introStarted || introStopped || reduce.matches || scrollY > 3) return;
+    introStarted = true;
+    flight.play().catch(() => {});
+  }
+  function setFlight(progress) {
+    seek.value = Math.round(progress * 1000);
+    if (!Number.isFinite(flight.duration)) return;
+    const time = progress * Math.max(0, flight.duration - .04);
+    if (Math.abs(flight.currentTime - time) > .025) flight.currentTime = time;
+  }
+  flight.addEventListener('canplay', launch, { once: true });
+  flight.addEventListener('loadedmetadata', () => setFlight(Number(seek.value) / 1000));
+  flight.addEventListener('timeupdate', () => {
+    if (!introStarted || introStopped) return;
+    if (flight.currentTime >= introLimit) {
+      flight.pause();
+      introStopped = true;
+    }
+    if (flight.duration) seek.value = Math.round(flight.currentTime / flight.duration * 1000);
+  });
+  seek.addEventListener('input', () => {
+    manualSeek = true;
+    introStopped = true;
+    flight.pause();
+    setFlight(Number(seek.value) / 1000);
+  });
+  $('#replay').addEventListener('click', () => {
+    introStopped = true;
+    setFlight(0);
+  });
+
+  function paintScroll() {
+    scrollFrame = 0;
+    const flightView = $('.hero').clientHeight;
+    const travel = hero.offsetHeight - flightView;
+    const heroScroll = clamp(-hero.getBoundingClientRect().top, 0, Math.max(1, travel));
+    if (heroScroll !== lastHeroScroll) {
+      introStopped = true;
+      flight.pause();
+      const fraction = heroScroll / Math.max(1, travel);
+      const lead = introStarted && flight.duration ? introLimit / flight.duration : 0;
+      if (!manualSeek || Math.abs(heroScroll - lastHeroScroll) > 1) {
+        setFlight(fraction ? lead + fraction * (1 - lead) : 0);
+      }
+      manualSeek = false;
+      lastHeroScroll = heroScroll;
+    }
+    const meet = clamp((mergeProgress() - .09) / .67);
+    mergeStage.style.setProperty('--meet', reduce.matches ? Number(meet >= .65) : meet);
+    const scrollLine = flightView * .4;
+    const chapter = water.getBoundingClientRect().top <= scrollLine ? 2
+      : lake.getBoundingClientRect().top <= scrollLine ? 1 : 0;
+    chapterLinks.forEach((link, index) => {
+      if (index === chapter) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  const queueScroll = () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScroll);
+  };
+  addEventListener('scroll', queueScroll, { passive: true });
+  addEventListener('resize', queueScroll, { passive: true });
+  reduce.addEventListener('change', queueScroll);
+  const waterObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !reduce.matches) wash.play().catch(() => {});
+    else wash.pause();
+  }, { threshold: .16 });
+  waterObserver.observe(water);
+  reduce.addEventListener('change', () => {
+    if (reduce.matches) {
+      wash.pause();
+      flight.pause();
+    }
+  });
+  queueScroll();
+
+  const split = $('#split');
+  const bar = $('.split-bar');
+  let splitValue = 50;
+  let heldPointer = null;
+  function setSplit(value) {
+    splitValue = clamp(value, 22, 78);
+    split.style.setProperty('--split', splitValue + '%');
+    bar.setAttribute('aria-valuenow', splitValue);
+  }
+  function dragSplit(event) {
+    const rect = split.getBoundingClientRect();
+    setSplit(Math.round((event.clientX - rect.left) / rect.width * 100));
+  }
+  bar.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    heldPointer = event.pointerId;
+    bar.setPointerCapture(heldPointer);
+    dragSplit(event);
+  });
+  bar.addEventListener('pointermove', (event) => {
+    if (event.pointerId === heldPointer) dragSplit(event);
+  });
+  bar.addEventListener('lostpointercapture', () => { heldPointer = null; });
+  bar.addEventListener('keydown', (event) => {
+    const values = { ArrowLeft: splitValue - 3, ArrowRight: splitValue + 3, Home: 22, End: 78 };
+    if (!(event.key in values)) return;
+    event.preventDefault();
+    setSplit(values[event.key]);
+  });
+
+  const sharedPhoto = $('.together img').getAttribute('src');
+  const rolls = [
+    ['assets/a1.jpg', 'assets/a2.jpg', sharedPhoto, 'assets/a3.jpg', 'assets/a4.jpg', 'assets/a5.jpg'],
+    ['assets/b1.jpg', 'assets/b2.jpg', 'assets/b3.jpg', 'assets/b4.jpg', 'assets/b5.jpg', 'assets/b6.jpg', 'assets/b7.jpg', sharedPhoto, 'assets/b8.jpg']
+  ];
+  const rollNames = ['第一卷底片', '第二卷底片'];
+  const pages = [
+    'assets/p01.jpg', 'assets/p02.jpg', 'assets/p03.jpg', 'assets/p04.jpg', 'assets/p05.jpg', 'assets/p06.jpg', 'assets/p07.jpg',
+    'assets/p08.jpg', 'assets/p09.jpg', 'assets/p10.jpg', 'assets/p11.jpg', 'assets/p12.jpg', 'assets/p13.jpg'
+  ];
+  const journal = 'assets/journal.mp4';
+  const viewer = $('#viewer');
+  const viewTitle = $('#view-title');
+  const viewBody = $('.modal-body', viewer);
+  const close = $('.close', viewer);
+  let modalReturn = null;
+  let modalAction = null;
+
+  function show(title, content) {
+    const lastVideo = $('video', viewBody);
+    if (lastVideo) lastVideo.pause();
+    if (!viewer.open) modalReturn = document.activeElement;
+    viewTitle.textContent = title;
+    viewBody.replaceChildren(content);
+    if (!viewer.open) viewer.showModal();
+    close.focus();
+  }
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target !== viewer) return;
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    const video = $('video', viewBody);
+    if (video) video.pause();
+    viewBody.replaceChildren();
+    modalAction = null;
+    if (modalReturn && modalReturn.isConnected) modalReturn.focus({ preventScroll: true });
+    modalReturn = null;
+  });
+  function showPhoto(sources, index, title, catalog, catalogLabel) {
+    const label = title(index);
+    const content = document.createElement('div');
+    const photo = image(sources[index], label);
+    photo.className = 'large-photo';
+    const controls = document.createElement('div');
+    controls.className = 'view-nav';
+    const move = (offset) => {
+      if (index + offset >= 0 && index + offset < sources.length) {
+        showPhoto(sources, index + offset, title, catalog, catalogLabel);
+      }
+    };
+    const previous = button('‹', () => move(-1));
+    previous.setAttribute('aria-label', '上一张');
+    previous.disabled = index === 0;
+    const next = button('›', () => move(1));
+    next.setAttribute('aria-label', '下一张');
+    next.disabled = index === sources.length - 1;
+    controls.append(previous, button(catalogLabel, catalog, 'step'), next);
+    content.append(photo, controls);
+    bindSwipe(photo, (offset) => move(offset));
+    show(label, content);
+    modalAction = move;
+  }
+  function openReel(roll, index) {
+    showPhoto(rolls[roll], index, (idx) => rolls[roll][idx] === sharedPhoto
+      ? rollNames[roll] + ' · 合影 ' + number(idx + 1)
+      : rollNames[roll] + ' · ' + number(idx + 1), openCatalog, '展开底片');
+  }
+  function reelFrame(source, roll, index) {
+    const notice = source === sharedPhoto ? '合影 ' : '';
+    const frame = button('', () => openReel(roll, index), 'frame');
+    if (notice) frame.classList.add('common');
+    frame.setAttribute('aria-label', rollNames[roll] + ' · ' + notice + number(index + 1));
+    const digit = document.createElement('sup');
+    digit.textContent = number(index + 1);
+    digit.setAttribute('aria-hidden', 'true');
+    frame.append(image(source), digit);
+    return frame;
+  }
+  function openCatalog() {
+    const content = document.createElement('div');
+    content.className = 'film-catalog';
+    rolls.forEach((sources, roll) => {
+      const section = document.createElement('section');
+      const label = document.createElement('h3');
+      label.textContent = rollNames[roll];
+      const grid = document.createElement('div');
+      grid.className = 'catalog-grid';
+      sources.forEach((source, index) => grid.append(reelFrame(source, roll, index)));
+      section.append(label, grid);
+      content.append(section);
+    });
+    modalAction = null;
+    show('两卷底片', content);
+  }
+  rolls.forEach((sources, roll) => {
+    const strip = roll === 0 ? $('#reel-a') : $('#reel-b');
+    sources.forEach((source, index) => {
+      const frame = reelFrame(source, roll, index);
+      frame.tabIndex = -1;
+      strip.append(frame);
+    });
+  });
+  $('#film-catalog').addEventListener('click', openCatalog);
+
+  const book = $('#book');
+  const sides = $$('.page', book);
+  const counter = $('#page-number');
+  const prevPage = $('#prev-page');
+  const nextPage = $('#next-page');
+  const displayPage = (index) => '第 ' + number(index + 1) + ' 页';
+  const atPage=new URLSearchParams(location.search).get('frame');let spread=atPage!==null&&/^\d+$/.test(atPage)?Math.max(0,Math.min(pages.length-1,Number(atPage)))&~1:6;
+  let generation = 0;
+
+  function paintBook() {document.body.dataset.spread=String(spread);
+    sides.forEach((side, sideIndex) => {
+      const page = spread + sideIndex;
+      const source = pages[page];
+      side.classList.toggle('blank', !source);
+      side.disabled = !source;
+      if (source) {
+        side.setAttribute('aria-label', '放大' + displayPage(page));
+        side.replaceChildren(image(source, displayPage(page)));
+      } else {
+        side.removeAttribute('aria-label');
+        side.textContent = '完';
+      }
+    });
+    counter.value = spread + 1 === pages.length ? number(spread + 1) + ' / 完'
+      : number(spread + 1) + ' / ' + number(spread + 2);
+    prevPage.disabled = spread === 0;
+    nextPage.disabled = spread + 2 >= pages.length;
+  }
+  function flip(direction) {
+    const destination = spread + direction * 2;
+    if (destination < 0 || destination >= pages.length) return;
+    const oldSpread = spread;
+    const turn = ++generation;
+    const existingLeaf = $('.leaf', book);
+    if (existingLeaf) existingLeaf.remove();
+    spread = destination;
+    paintBook();
+    if (reduce.matches) return;
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.setAttribute('aria-hidden', 'true');
+    const forward = direction > 0;
+    leaf.style.left = forward ? '50%' : '0';
+    leaf.style.transformOrigin = forward ? 'left center' : 'right center';
+    leaf.append(image(pages[oldSpread + (forward ? 1 : 0)]));
+    book.append(leaf);
+    const spin = forward ? -1 : 1;
+    const turnPage = leaf.animate([
+      { transform: 'rotateY(0deg)', filter: 'brightness(1)', offset: 0 },
+      { transform: 'rotateY(' + spin * 65 + 'deg)', filter: 'brightness(.84)', offset: .61 },
+      { transform: 'rotateY(' + spin * 91 + 'deg)', filter: 'brightness(.72)', offset: 1 }
+    ], { duration: 405, easing: 'cubic-bezier(.24,.61,.28,1)' });
+    turnPage.finished.then(() => {
+      if (turn === generation) leaf.remove();
+    }).catch(() => {});
+  }
+  function openPage(index) {
+    showPhoto(pages, index, displayPage, openPages, '全部书页');
+  }
+  function openPages() {
+    const index = document.createElement('div');
+    index.className = 'page-catalog';
+    pages.forEach((src, i) => {
+      const link = button('', () => {
+        spread = i - (i % 2);
+        paintBook();
+        openPage(i);
+      });
+      const thumb = image(src);
+      thumb.loading = 'lazy';
+      const caption = document.createElement('span');
+      caption.className = 'micro';
+      caption.textContent = number(i + 1);
+      link.setAttribute('aria-label', displayPage(i));
+      link.append(thumb, caption);
+      index.append(link);
+    });
+    modalAction = null;
+    show('全部书页 · 13 页', index);
+  }
+  function bindSwipe(surface, motion) {
+    let start = null;
+    let lastSwipe = -Infinity;
+    surface.addEventListener('touchstart', (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    surface.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+    surface.addEventListener('touchend', (event) => {
+      if (!start) return;
+      const ending = event.changedTouches[0];
+      const deltaX = ending.clientX - start.clientX;
+      const deltaY = ending.clientY - start.clientY;
+      start = null;
+      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.5) return;
+      lastSwipe = performance.now();
+      motion(deltaX < 0 ? 1 : -1);
+    }, { passive: true });
+    surface.addEventListener('click', (event) => {
+      if (performance.now() - lastSwipe > 500) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+  }
+  sides.forEach((side, index) => side.addEventListener('click', () => openPage(spread + index)));
+  prevPage.addEventListener('click', () => flip(-1));
+  nextPage.addEventListener('click', () => flip(1));
+  bindSwipe(book, flip);
+  $('#all-pages').addEventListener('click', openPages);
+  $('#play-front').addEventListener('click',()=>$('#play-film').click());$('#play-film').addEventListener('click', () => {
+    const movie = document.createElement('video');
+    movie.src = journal;
+    movie.playsInline = true;
+    movie.controls = true;
+    movie.muted = false;
+    movie.volume = 1;
+    movie.setAttribute('aria-label', '旅行手账原声影片');
+    modalAction = null;
+    show('旅行手账 · 原声影片', movie);
+    movie.play().catch(() => {});
+  });
+  function activeSection() {
+    const navigation = [hero, lake, merge, water, paper];
+    let index = 0;
+    const line = document.documentElement.clientHeight / 3;
+    navigation.forEach((section, sectionIndex) => {
+      if (section.getBoundingClientRect().top <= line) index = sectionIndex;
+    });
+    return { navigation, index };
+  }
+  addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!direction) return;
+    if (viewer.open) {
+      if (!modalAction) return;
+      event.preventDefault();
+      modalAction(direction);
+      return;
+    }
+    if (event.target.closest('input,[role="slider"],textarea,select,[contenteditable]')) return;
+    const { navigation, index } = activeSection();
+    if (navigation[index] === paper && (direction > 0 ? !nextPage.disabled : !prevPage.disabled)) {
+      event.preventDefault();
+      flip(direction);
+      return;
+    }
+    if (navigation[index] === merge && direction > 0 && mergeProgress() < .76) {
+      event.preventDefault();
+      alignReels();
+      return;
+    }
+    const destination = navigation[index + direction];
+    if (!destination) return;
+    event.preventDefault();
+    destination.scrollIntoView();
+  });
+  paintBook();
+  if (flight.readyState >= 3) launch();
+})();
+</script>
+</body></html>

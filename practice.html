@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 · 独立 AI 项目与验证 · Vincent Tu</title><link rel="stylesheet" href="assets/workfile.css"><link rel="stylesheet" href="assets/practice.css"><script defer src="assets/practice.js"></script><script defer src="assets/file-link.js"></script><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/practice.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="2026 · 独立 AI 项目与验证 · Vincent Tu"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="practice"><main class="casefile">
+<header><span class="flag">2026.04 — 至今　 /　 独立 AI 产品与系统实践</span><span>FIELD NOTES 　/　 VINCENT TU</span></header>
+<div class="chapters" role="tablist" aria-label="选择一个项目">
+<button id="t-memory" role="tab" aria-controls="p-memory" aria-selected="false"><b>找回旧项目</b><small>04 月起　 /　 知识检索</small></button>
+<button id="t-report" role="tab" aria-controls="p-report" aria-selected="false"><b>补齐缺报</b><small>06 — 08 月　 /　 自动化</small></button>
+<button id="t-test" role="tab" aria-controls="p-test" aria-selected="true"><b>叫停预测</b><small>12 月　 /　 模型评测</small></button>
+<button id="t-product" role="tab" aria-controls="p-product" aria-selected="false"><b>产品上线</b><small>12 月　 /　 NearHeart</small></button></div>
+<div id="stories">
+<article id="p-memory" role="tabpanel" aria-labelledby="t-memory" hidden>
+<section><small class="kicker">01　/　第二大脑</small><h1>查得到文件，<br>就能<em>引用</em>吗？</h1>
+<p>换个 AI 助手，旧研究还得重讲。我把资料和交接记录接到检索里，要求助手给每个判断附上原文依据。</p>
+<p class="answer">只找到文件名，就只能当线索。我把它和能核对正文的结果分开，避免 AI 看着标题猜内容。</p>
+<a class="go" href="memory.html">接手一次任务 <i>↗</i></a></section>
+<figure class="proof tape"><figcaption>资料索引核验记录 <i>个人资料库　·　仅示统计</i></figcaption>
+<div class="object"><img src="assets/piece-0.webp" alt="第二大脑磁带"></div>
+<div class="count"><strong>8,009<small>正文可查 · 含 1 个核验样本</small></strong><strong>1,740<small>仅有文件名</small></strong></div>
+<div class="tapeBar"><span></span></div></figure></article>
+<article id="p-report" role="tabpanel" aria-labelledby="t-report" hidden>
+<section><small class="kicker">02　/　自动报告</small><h1>网页能打开，<br>数据却<em>不全。</em></h1>
+<p>一次自动报告故障，让我发现两个相反的问题。有时数据齐了，网页没生成。有时网页好好的，却漏了子项目进度。</p>
+<p class="answer">我把验收分成三步，查数据、看成品、按日期重跑。AI 比对旧版并协助修复，我按历史日期复查补报结果。</p>
+<button class="go" id="rerun">重放补报过程 <i>↻</i></button></section>
+<figure class="proof report"><figcaption>8 月补报记录 <i>按原数量重绘</i></figcaption>
+<div class="receipt"><h2><b>15</b> 份报告已补齐</h2><div id="tickets" aria-label="日报十一份，周报三份，月报一份"></div></div>
+<div class="buckets"><strong><i></i>日报 <b>11</b></strong><strong><i></i>周报 <b>3</b></strong><strong><i></i>月报 <b>1</b></strong></div>
+</figure></article>
+<article id="p-test" role="tabpanel" aria-labelledby="t-test">
+<section><small class="kicker">03　/　百人试映厅</small><h1>猜准了两秒，<br>却猜错了<em>五秒。</em></h1>
+<p>我让 100 位模拟观众看一条已发布的短片。前两秒会划走多少人？模拟与平台数据只差 0.35 个百分点。换个指标试试。</p>
+<p class="answer">我又调换了测试选项的位置。一个本地模型的 1,500 对选择全反了。现在我只用它找需要复查的片段，不用它预测播放成绩。</p>
+<a class="go" href="audience.html">坐进试映厅 <i>↗</i></a></section>
+<figure class="proof chart"><figcaption>同一条片 · 首轮回看 <i>EP02　/　历史对照</i></figcaption>
+<div class="plot"><small id="label">5 秒完播率　/　差距</small><div class="result"><b id="gap">25.80</b><span>个百分点</span></div>
+<div class="bars"><div><small>模拟观众</small><strong id="ai">64.00%</strong></div><div><small>平台实测</small><strong id="real">38.20%</strong></div></div></div>
+<div class="compare" aria-label="对比指标"><button aria-pressed="false">2 秒跳出</button><button aria-pressed="true">5 秒完播</button></div>
+</figure></article>
+<article id="p-product" role="tabpanel" aria-labelledby="t-product" hidden>
+<section><small class="kicker">04　/　NearHeart</small><h1>两个人，<br>共享<em>一张画。</em></h1>
+<p>我把异地生活里「想随手留句话」的需求做成网页。一个人画，另一个人能在自己的屏幕上看到。我和 AI 一起做了配对、画板和公开试玩。</p>
+<p class="answer">产品和付费页面已经上线。稳定付费还待验证。接下来，我会看多少对用户完成首次互画、一周后再回来，以及最后有多少人愿意付钱。</p>
+<a class="go" href="nearheart.html">试画第一笔 <i>↗</i></a></section>
+<figure class="proof phones"><figcaption>NearHeart <i>WEB APP　/　已上线</i></figcaption>
+<div class="object"><img src="assets/piece-4.webp" alt="共享画板的两部手机"></div>
+<div class="milestones"><b>可试玩 <i>✓</i></b><b>已上架 <i>✓</i></b><b>付费验证中</b></div>
+</figure></article>
+</div>
+<footer><span class="flag">我的分工</span><span>我选场景、定验收标准、核对结果，再决定哪些功能值得保留。AI 协助写代码、批量处理和制作内容。</span><a href="index.html#resume">回到履历 ↗</a></footer>
+</main></body></html>

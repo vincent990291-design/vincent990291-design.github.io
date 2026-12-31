@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>系统实测与检索 · 让旧项目在新工作里派上用场 — Vincent Tu</title>
+<link rel="stylesheet" href="assets/memory.css">
+<script defer src="assets/books.js"></script><script defer src="assets/desk.js"></script>
+<script defer src="assets/file-link.js"></script><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/archive.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="系统实测与检索 · 让旧项目在新工作里派上用场 — Vincent Tu"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="archive">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M3 17v4h18v-4M6 9l6 6 6-6M12 2v13"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="M5 3 20 12 5 21Z" fill="currentColor"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol></svg>
+<main id="desk">
+<header class="view-tabs"><div class="eyebrow"><i class="led"></i> 个人系统 <span> /　SECOND BRAIN</span></div>
+<nav aria-label="第二大脑的功能"><a href="#make" data-mode="make">复用研究</a><a href="#relay" data-mode="relay">换助手</a><a href="#restore" data-mode="restore">找回旧稿</a><a href="#rescue" data-mode="rescue">中断续作</a><a href="#proof" class="field-result" aria-label="查看三项实测和一次失败记录">看实测 <span aria-hidden="true">↘</span></a></nav>
+</header>
+<section class="act" id="make" aria-labelledby="brain">
+ <div class="input">
+  <h1 id="brain">第二大脑<span>.</span></h1>
+  <p class="intro">我让不同的 AI 共用一套工作记忆。<br>查旧报告、找回最后的决定，换个助手也能接着做。</p>
+  <div class="brief">
+   <header><b>给它一道业务题</b><button id="shuffle" type="button">换一题<svg><use href="#go"/></svg></button></header>
+   <form id="ask"><input id="question" maxlength="120" aria-label="业务题或检索线索" autocomplete="off" placeholder="输入业务问题或一句线索" value="新车降价八千，至少要卖多少辆？"><button class="run" aria-label="开始检索并回放" title="检索并回放" type="submit"><svg><use href="#go"/></svg></button></form>
+   <div id="samples" aria-label="选择一个改编案例"></div>
+  </div>
+  <p class="footnote">离线演示 · 在本站公开样例中检索，不连接私人资料或在线模型。</p>
+ </div>
+ <div class="desk-visual" aria-label="交付回放">
+  <div class="print-wrap">
+   <div id="backpaper"></div>
+   <div id="follow"></div>
+   <div id="stage" aria-live="polite"></div>
+   <div class="reelcase"><img src="assets/piece-0.webp" alt="第二大脑磁带"><i></i></div>
+  </div>
+  <div id="answer"></div>
+ </div>
+ <div class="track"><div class="transport"><button id="again" aria-label="从头回放"><svg><use href="#play"/></svg></button><span id="beat">03 / 03</span></div>
+ <button data-step="0"><span>01</span><strong>查到旧项目</strong><small id="found"></small></button>
+ <button data-step="1"><span>02</span><strong>决定能带走什么</strong><small>试着带出客户名</small></button>
+ <button data-step="2"><span>03</span><strong>拿走提案</strong><small>可编辑文件与依据</small></button></div>
+</section>
+<section class="act other" hidden id="relay" aria-label="历史决定的找回演练"></section>
+<section class="act other" hidden id="restore" aria-label="有备份的版本恢复演练"></section>
+<section class="act other" hidden id="rescue" aria-label="项目中断与恢复演练"></section>
+</main>
+<section id="revision" aria-labelledby="new-title">
+ <header><span class="eyebrow"><i class="led"></i> 临场改稿 <span> /　DECISION UPDATE</span></span><a href="#make">回看原提案 <svg><use href="#out"/></svg></a></header>
+ <div class="rev-layout">
+  <div class="rev-left">
+    <h2 id="new-title">再花 <em id="alt-spend">300</em> 万，<br>这笔账还算数吗？</h2>
+    <p>降价八千元后，每辆车能留下 3.6 万元。要守住原来每月 4,400 万元的贡献，还得把新增投放赚回来。</p>
+    <div class="rev-ins">
+     <label for="extra"><span>追加投放</span><output id="cost11" for="extra">300 万元</output></label>
+     <input id="extra" type="range" min="0" max="500" step="1" value="300">
+     <label for="quantity"><span>预计月交付</span><output id="unit11" for="quantity">1,300 辆</output></label>
+     <input id="quantity" type="range" min="1000" max="1600" step="1" value="1300">
+     <nav aria-label="代入一组经营假设"><button data-rev="0">不追加</button><button data-rev="280">刚好持平</button><button data-rev="300">再投 300 万</button></nav>
+    </div>
+  </div>
+  <div class="rev-right">
+   <div class="amendment" data-gap="minus" role="group" aria-label="定价方案修订页预览">
+    <div class="wheel11"><img src="art/wheel.jpg" alt="" decoding="async" loading="lazy"></div>
+    <div class="small11">PRICE UPDATE　/　定价决策补页</div>
+    <div class="pitch11" id="headline11">交付 1,300 辆，还差 20 万</div>
+    <div class="big11"><b id="limit11">1,306</b><small>辆</small></div>
+    <div class="caption11">守住原月贡献所需的最低交付量</div>
+    <div class="math11"><span id="eq11">（4,400 ＋ 300）÷ 3.6</span><b id="distance11">还差 6 辆</b></div>
+    <div class="editor11">VINCENT TU　/　案例改编 · 模拟数据</div>
+   </div>
+   <div class="line11" role="status" aria-live="polite"><span id="result11"></span><b id="suggest11"></b></div>
+   <div class="rev-end"><button id="draft11" class="go">打包新旧两版 <svg><use href="#dl"/></svg></button><a href="folios.html#motor-6">核对原假设 <svg><use href="#out"/></svg></a><a href="price.html">改降价幅度 <svg><use href="#out"/></svg></a></div>
+   <p class="footnote" id="revision-state" role="status">按当前条件在本机计算，生成可编辑补页，附原提案与交接说明。</p>
+  </div>
+ </div>
+</section>
+<section id="proof">
+ <div class="proof-title"><span class="eyebrow"><i class="led"></i> 项目实测 <span>/　FIELD NOTES</span></span><a href="#library">查证据 <svg><use href="#out"/></svg></a></div>
+ <div class="proof-lead"><h2>我怎么知道<br>它真的有用<em>？</em></h2><p>能搜到文件名，能读到正文吗？换个助手，还认得上次的决定吗？改坏了文件，能恢复吗？点数字看当时的记录。</p></div>
+ <div class="benches">
+  <a href="#source-search"><div class="figure"><span data-value="8009">8,009</span><i>份</i></div><strong>能搜正文的文本</strong><b>另有 1,740 条只能定位文件名</b><small>一次索引快照，含 1 份测试样本</small><svg><use href="#out"/></svg></a>
+  <a href="#source-handoff"><div class="figure"><span data-value="17">17</span><i>秒</i> <em>/</em> <span data-value="45">45</span><i>秒</i></div><strong>两次接手的答复用时</strong><b>给来源和线索，不给答案</b><small>两次单独计时，不代表平均速度</small><svg><use href="#out"/></svg></a>
+  <a href="#source-version"><div class="figure"><span>V3</span><em>→</em><span>V2</span></div><strong>找回了被覆盖的版本</strong><b>按一句模糊的线索查三份盲样</b><small>恢复前另存 V3，恢复后比对文件指纹</small><svg><use href="#out"/></svg></a>
+ </div>
+ <div class="limit"><a href="#source-route">关键词全对，为什么偏偏接错项目？ <svg><use href="#go"/></svg></a><span>一次错例　/　检索路径</span></div>
+</section>
+<section id="library">
+ <header><span class="eyebrow"><i class="led"></i> 证据索引 <span>/　LOCAL SEARCH</span></span><a href="#make">回到演示 ↑</a></header>
+ <div class="evidence-rail">
+  <div><h2>凭一句线索，<br>找回那一页<em>。</em></h2>
+  <form id="lookup" role="search"><svg><use href="#search"/></svg><input type="search" placeholder="例如，周一能直接发吗" id="query" aria-label="搜索验收记录和提案全文" maxlength="150"><button type="submit">查找</button></form>
+  <div id="quick"><button>第二大脑能做什么</button><button>周一能发吗</button><button>被覆盖的旧版</button><button>直播佣金</button><button>研发预算</button></div>
+  <p class="footnote">10 条项目记录摘要与 48 页改编提案。按词语匹配，找不到就留空。<br><a href="#design">看我的设计取舍 <svg><use href="#out"/></svg></a></p>
+  </div>
+  <div id="pane"><p id="matches" role="status"></p><div id="hits"></div></div>
+ </div>
+</section>
+<section id="design">
+ <div><span class="eyebrow"><i class="led"></i> 我的分工 <span>/　DESIGN NOTES</span></span>
+ <h2>先让它找得到，<br>再决定能不能用。</h2><p>我负责提出场景、定义权限与验收条件、选反例和判断能否使用。AI 协助实现检索工具、交互和批量处理。</p></div>
+ <div class="decisions">
+  <details open><summary>同名文件太多，哪份能算依据？</summary><p>索引把能读正文、只有文件名、无权访问的资料分开。命中标题只能帮助定位。正式采用前，还要打开原件核日期、上下文和适用范围。</p></details>
+  <details><summary>聊天里谁有最后决定权？</summary><p>先用一小段线索定位会话，再取消关键词限制读末尾。把用户原话和助手答复分别标记，最后对照工作文件。条件还没满足，就不能替人确认。</p></details>
+  <details><summary>自动执行中断，哪些步骤可以再跑？</summary><p>保存最后验过的结果和待办。可以安全重算的数据，重新计算并比对。牵涉外发或扣费的动作，先找回执，状态不明就停下，不重复执行。</p></details>
+  <details><summary>这个网页能现场做哪些事？</summary><p>输入线索会在浏览器里检索本站收录的条目。提案已事先按历史方法改编，页面按选择装配交接包。换助手、版本恢复和断点续作是隔离演练。私有系统和原始材料没有接入网页。</p></details>
+ </div>
+</section>
+<footer class="end"><a href="index.html#hall">← 立体展厅</a><a href="folios.html">继续看六套提案 <svg><use href="#go"/></svg></a></footer>
+<dialog id="receipt" aria-labelledby="eTitle"><button id="eClose" aria-label="关闭记录">×</button><div id="ev"></div></dialog>
+</body></html>

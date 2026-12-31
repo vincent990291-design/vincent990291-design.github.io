@@ -1,0 +1,25 @@
+
+html{scroll-padding-top:calc(var(--site-head,62px) + 11px)}
+body[data-page] a.back,body[data-page] .head>a.home,body[data-page] .poster-head>a.home,body[data-page=audience] .top,body[data-page=case]>header>a,body[data-page=business] a.vt{display:none!important}
+body[data-page] :is(.masthead.wrap,header.top.wrap,.poster-head.shell,.head.shell){height:var(--site-head);min-height:var(--site-head);visibility:hidden;pointer-events:none}
+body:is([data-page=case],[data-page=business],[data-page=audience]){padding-top:var(--site-head);height:auto;min-height:100svh}
+body[data-page=case]>header,body[data-page=business] .topbar{margin:0 auto;height:56px;min-height:56px;position:relative;top:0;padding-right:0;justify-content:space-between}
+body[data-page=case]>header nav{width:100%;display:flex}
+body[data-page=case]>header nav a{margin-left:auto}
+body[data-page=business] .topbar .top-title{margin-left:0}
+body[data-page=business] .topbar .mode{margin-left:auto}
+body[data-page=case]>.shop{min-height:0}
+body[data-page] a,body[data-page] button{scroll-margin-top:calc(var(--site-head) + 9px)}
+body[data-page=audience] .hall{min-height:calc(100svh - var(--site-head))}
+@media(max-width:690px){
+ body[data-page=case]>header{height:auto;padding:8px 0}
+ body[data-page=case]>header nav{gap:12px}
+ body[data-page=business] .topbar{align-items:center;justify-content:flex-start;gap:15px}
+ body[data-page=business] .topbar .mode{margin-left:0}
+}
+
+@media(min-width:731px) and (max-width:1210px){
+ body[data-page=scent] .hero{width:100%;min-width:0;max-width:100%}
+ body[data-page=scent] .feature h1{font-size:clamp(40px,5.6vw,68px)}
+ body[data-page=scent] .feature p:not(.eyebrow){max-width:24em;line-height:1.55}
+}

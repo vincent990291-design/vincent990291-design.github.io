@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雨夜，未说出口 · 音乐短片与剪辑台</title><link rel="stylesheet" href="assets/shorts.css"><script defer src="assets/rain.js"></script><script defer src="assets/file-link.js"></script><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/rain.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="雨夜，未说出口 · 音乐短片与剪辑台"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="rain" data-nav-tone="dark"><main id="night">
+<section class="window" aria-labelledby="nightname">
+<video id="cafe" aria-hidden="true" muted loop playsinline preload="none" poster="assets/storyboard.jpg"></video>
+<canvas id="glass" aria-label="用鼠标或手指擦开雨窗，也可用下方按钮"></canvas><canvas id="wet" aria-hidden="true"></canvas>
+<div class="nighttype"><div>AI MUSIC VIDEO　 /　 03:16</div>
+<h1 id="nightname">雨夜，<br>未说出口</h1><p id="nightline">他停在雨里。她留在那张照片里。</p>
+<button class="play" id="mv">▶ <b>播放原声 MV</b></button>
+</div>
+<div class="nfoot"><button id="clear"><i></i><span>擦开雨窗，回到那一天</span></button><button id="still" aria-label="暂停雨滴和背景">Ⅱ</button>
+<a href="#cut">看 190 帧剪辑对照　↓</a></div>
+</section>
+<section id="cut" class="cut" aria-labelledby="cuttitle">
+<header><div><small>02　 /　 EDITING ROOM</small><h2 id="cuttitle">快门只该闪一次。</h2></div><p>生成画面里，相机有一瞬间翻了面。<br>我把剪辑点移到闪光最亮的那一帧。</p></header>
+<div class="duocontrols" role="group" aria-label="放大任意一侧"><button class="old" aria-pressed="false">V10　早期剪辑 <i>＋</i></button><button id="duet" aria-label="并排对比" aria-pressed="true">并排</button><button class="new" aria-pressed="false">V14　最终版 <i>＋</i></button></div>
+<div id="dv"><video id="twin" playsinline muted preload="metadata" src="assets/edits.mp4" aria-label="V10 与 V14 逐帧对照，静音"></video></div>
+<div class="transport"><button id="run" aria-label="播放剪辑对比">▶</button><input type="range" id="frame" min="0" max="189" value="83" step="1" aria-label="对比第几帧"><output for="frame">00:48.958</output></div>
+<div class="markers"><button data-point="23">牵手</button><button data-point="83">举相机</button><button data-point="127">对视</button><button data-point="137">闪光</button><button data-point="138">下一帧</button></div>
+<div class="reason"><p aria-live="polite" id="note"></p><button id="follow">从这里听原声　↗</button></div>
+<footer class="nextreel"><a href="#night">回到雨窗 ↑</a><a href="comics.html">下一场　漫画放映机 ↗</a></footer>
+</section></main><dialog id="screen11" aria-labelledby="movie11-label"><header><b id="movie11-label"></b><button type="button" id="leave-film" aria-label="关闭放映">返回 <i>×</i></button></header><video playsinline controls preload="none" id="movie11"></video><p class="unavailable" hidden>浏览器没有自动播放。请按画面下方的播放键，或<a href="#" target="_blank" rel="noopener">直接打开影片</a>。</p></dialog></body></html>

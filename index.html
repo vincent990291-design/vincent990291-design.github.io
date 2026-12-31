@@ -1,0 +1,200 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vincent Tu 涂秉深 — AI 解决方案与商业策略</title>
+<meta name="description" content="涂秉深的互动作品集。从真实的第二大脑项目、AI 评测和商业汇报，到摄影、旅行与家里的四只猫。">
+<meta name="theme-color" content="#e7e9ee">
+<link rel="preload" as="image" imagesrcset="assets/qq-cover-s.webp 1020w, assets/qq-cover-l.webp 1536w" imagesizes="(max-width:760px) 340px, 1536px" fetchpriority="high">
+<link rel="stylesheet" href="assets/cover.css">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="Vincent Tu 涂秉深 — AI 解决方案与商业策略"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="index">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="vt" viewBox="0 0 78 44"><path fill="currentColor" d="M0 2h16l6 24L37 2h41l-4 12H62l-9 28H38l10-28h-4L26 42H11Z"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20m-8-8 8 8 8-8"/></symbol>
+ <symbol id="dl" viewBox="0 0 24 24"><path d="M3 17v4h18v-4M6 9l6 6 6-6M12 2v13"/></symbol>
+ <symbol id="rotate" viewBox="0 0 24 24"><path d="M4 5v6h6m3 5h6v6M19 9a8 8 0 0 0-14 0M5 15a8 8 0 0 0 14 1"/></symbol>
+ <symbol id="paw" viewBox="0 0 28 28"><g fill="currentColor" stroke="none"><ellipse cx="10.3" cy="6.4" rx="3.1" ry="4"/><ellipse cx="18.2" cy="6.5" rx="3.1" ry="4"/><ellipse cx="4.6" cy="12.5" rx="2.6" ry="3.7"/><ellipse cx="23.5" cy="12.5" rx="2.6" ry="3.7"/><path d="M8 16q6-10 12 0c6 6 3 12-4 9q-2-1-4 0c-7 3-10-3-4-9"/></g></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></symbol>
+</svg>
+<a class="skip" href="#hall">跳过封面，直接看作品</a>
+<header id="mast">
+ <a class="vt" href="#home" aria-label="Vincent Tu 首页"><svg><use href="#vt"/></svg></a>
+ <nav aria-label="主导航"><a href="#work">作品</a><a href="memory.html">第二大脑</a><a href="folios.html">提案馆</a><a href="#resume">履历</a><a href="#life">生活</a></nav>
+ <button id="motion" type="button" aria-label="暂停动效" title="暂停动效"><i></i></button>
+</header>
+<main>
+<section id="home" aria-labelledby="myname">
+ <div id="hero">
+  <div id="coverArt">
+   <div id="coverSheet">
+    <img id="portrait" src="assets/qq-cover-l.webp" srcset="assets/qq-cover-s.webp 1020w, assets/qq-cover-l.webp 1536w" sizes="(max-width:760px) 340px, 1536px" width="1536" height="1024" fetchpriority="high" draggable="false" alt="银色外套的涂秉深和银黑色缅因猫 QQ">
+    <img id="drawing" data-ink data-src="assets/qq-ink-l.webp" fetchpriority="low" alt="" draggable="false">
+    <canvas id="brush" aria-hidden="true"></canvas>
+   </div>
+   <div id="cursor" aria-hidden="true"><i></i><span>INK</span></div>
+  </div>
+  <div class="mainCopy">
+   <div class="label heroLabel">涂秉深<span class="hair"></span><small>AI SYSTEMS &amp; STRATEGY</small></div>
+   <h1 id="myname" aria-label="Vincent Tu"><span id="firstname">Vincent</span><span id="last">Tu<button id="draw" aria-label="星号去哪了？打开 QQ 的彩蛋" title="星号是谁藏的？"><canvas id="star" aria-hidden="true"></canvas><b>✳</b></button></span></h1>
+   <p>AI 解决方案 <i>/</i> 商业策略</p>
+   <div class="heroBar">
+    <a class="pill mainButton" href="memory.html">体验第二大脑 <svg><use href="#out"/></svg></a>
+    <a class="textbutton" href="#hall">逛立体展厅 <svg><use href="#down"/></svg></a>
+   </div>
+  </div>
+  <button type="button" class="qdoor" data-cat="qq" aria-label="看看 QQ、安安、Dollar 和 Lucky"><span>四只猫<small>CAT CLUB</small></span></button><div id="spot" aria-hidden="true" inert><button type="button" data-cat="qq" title="点一下 QQ" aria-label="看 QQ 的片场花絮"><svg><use href="#paw"/></svg><span>QQ</span></button></div>
+  <button class="toggle" id="ink" type="button" aria-pressed="false"><span class="inkStack"><img src="assets/qq-cover-chip.webp" alt=""><img src="assets/qq-ink-chip.webp" alt=""></span><span><b>滑过，显出漫画</b><small>PHOTO　/　INK</small></span></button>
+  <a class="credits" href="covers.html">封面幕后 <svg><use href="#out"/></svg></a>
+  <div id="flash" aria-hidden="true"></div>
+ </div>
+ <div class="contents" aria-label="本期精选">
+  <a class="lead" href="research.html"><span class="thumb"><img src="assets/study-a.svg" alt=""></span><span><em>01　竞品研究</em><strong>AI 写完，我改了哪四处？</strong></span><svg><use href="#out"/></svg></a>
+  <a class="lead" href="revenue.html"><span class="thumb"><img src="assets/study-b.svg" alt=""></span><span><em>02　营收复核</em><strong>5,726 条填满，能交吗？</strong></span><svg><use href="#out"/></svg></a>
+  <a class="seeSix" href="folios.html"><span><em>03　商业提案馆</em><strong>翻看 6 套汇报</strong></span><b><svg><use href="#go"/></svg></b></a>
+ </div>
+</section>
+
+<section id="work" role="region" aria-label="从第二大脑到立体展厅">
+ <div id="hall" class="hall-anchor" aria-hidden="true"></div>
+ <div id="vtstage">
+  <div class="set-wall"></div><div class="set-halo"></div>
+  <div class="set-floor"></div>
+  <div class="desk-header">
+    <div class="label"><i></i>第二大脑 <span class="hair"></span><small>SECOND BRAIN</small></div>
+    <h2>换了 AI，<br>还要<em>从头说？</em></h2>
+    <p>我让不同助手共用一套工作记忆。<br>换人后，原件、试算和决定都在。</p>
+    <div class="show-actions">
+      <a class="pill" href="memory.html">试着换一次助手 <svg><use href="#out"/></svg></a>
+      <a class="more" href="memory.html#evidence">看实测 <svg><use href="#out"/></svg></a>
+    </div>
+  </div>
+  <div class="desk-bg" aria-hidden="true">
+    <div class="table-shadow"></div>
+    <div class="prior add11"></div>
+    <div class="prior"><span>01　/　RESEARCH METHOD</span><i>可复用</i><b>核验服务访谈框架</b><small>资料示意</small><span class="redact"></span><span class="redact"></span><span class="redact"></span></div>
+  </div>
+  <div id="show-shadow" aria-hidden="true"></div>
+  <div id="theatre-models" aria-hidden="true">
+   <canvas id="rig"></canvas>
+  </div>
+  <div id="strike" aria-hidden="true"></div>
+  <a class="slide11" href="research.html" aria-label="看真实竞品研究"><img src="assets/study-a.svg" alt="跨境支付竞品研究"><div class="tag11">查看试点 ↗</div></a>
+  <div class="reform">情境演练　 /　 真实试点另列</div>
+  <a class="tape-link" href="memory.html" aria-label="拆开第二大脑，查看这份提案的依据"></a>
+  <nav class="desk-bottom" aria-label="交付过程">
+   <a href="memory.html#source"><code>01</code><b>核对来源</b><span>查原件</span><svg><use href="#out"/></svg></a>
+   <a href="memory.html#compare"><code>02</code><b>成本试算</b><span>情境试算</span><svg><use href="#out"/></svg></a>
+   <a href="research.html"><code>03</code><b>真实研究</b><span>4 处改稿</span><svg><use href="#out"/></svg></a>
+  </nav>
+  <div class="shelf-head">
+    <h2>立体展厅 <em>Selected Works</em></h2>
+    <span id="shelf-hint">左右拖动，点展品直接打开 <i>⟷</i></span>
+  </div>
+  <div id="shelf-zone" role="group" aria-label="展台，左右拖动切换作品，点一次打开。"></div>
+  <div class="shelf-copy">
+   <button aria-label="上一件作品" id="piece-prev" class="step11"><svg><use href="#go"/></svg></button>
+   <div id="shelf-label" aria-live="polite" aria-atomic="true"></div>
+   <a class="pill" id="enter11" href="memory.html">打开作品<svg><use href="#out"/></svg></a>
+   <button aria-label="下一件作品" id="piece-next" class="step11"><svg><use href="#go"/></svg></button>
+  </div>
+  <div class="shelf-foot"><code id="shelf-progress">01 / 10</code><nav aria-label="展品直达" id="shelf-index"></nav><button id="shelf-all">全部作品<svg><use href="#out"/></svg></button></div>
+  <button type="button" id="desk-skip"><span>跳到展厅</span><svg><use href="#down"/></svg></button>
+ </div>
+</section>
+<section id="cases" class="field12"><header class="sectionline"><div class="label"><i></i><b>企业 AI 试点</b> <span class="hair"></span> FIELD STUDIES</div><a href="#resume-pilot">总裁办经历 ↗</a></header>
+<div class="fieldLead"><h2>交给 AI 之后，<br>我还要<em>做什么？</em></h2><p>在总裁办，我做了两次试点。<br>一份研究要经得起追问，一张满表要经得起逐行核对。</p></div>
+<div class="fields"><a href="research.html"><div class="fieldCover"><img src="assets/study-a.svg" alt="跨境支付竞品研究"><i></i></div><div class="fcap"><span>01　/　研究判断</span><b>对照四处改稿 ↗</b></div><h3>数据多，就更值得买吗？</h3><p>从比较数据量，到比较同一次核验要花多少人工。一次试点约 2 小时完成，个人投入不到 1 小时。</p></a>
+<a href="revenue.html"><div class="fieldCover"><img src="assets/study-b.svg" alt="5,726 条营收复核"><i></i></div><div class="fcap"><span>02　/　数据验收</span><b>亲手查一行 ↗</b></div><h3>全部填满，为什么还要改？</h3><p>两版逐行比对，58 条记录的备注修订过。其中 21 条连营收数值也改了。你能找出原因吗？</p></a></div></section>
+<section id="business" class="business" aria-labelledby="businessTitle">
+ <header class="sectionline"><div class="label"><i></i>商业与汇报 <span class="hair"></span> BUSINESS EDITIONS</div><a href="folios.html#index">48 页总览 <svg><use href="#grid"/></svg></a></header>
+ <div class="businessBody">
+ <div>
+  <div class="editionNo">02 / <em>Six briefs</em></div>
+  <h2 id="businessTitle">商业提案馆<b>.</b></h2>
+  <p class="fine">六套改编汇报，展示我的决策分析方法。数字均为模拟。</p>
+ </div>
+ <nav id="issues" aria-label="打开可操作的商业案例">
+   <a data-key="motor" href="folios.html#motor"><span>01</span><strong>第 1,223 辆</strong><em>汽车定价</em><svg><use href="#out"/></svg></a>
+   <a data-key="agent" href="folios.html#agent"><span>02</span><strong>这封信，能发吗？</strong><em>AI 验收</em><svg><use href="#out"/></svg></a>
+   <a data-key="scent" href="folios.html#scent"><span>03</span><strong>香气停在哪一步？</strong><em>柜台转化</em><svg><use href="#out"/></svg></a>
+   <a data-key="ledger" href="folios.html#ledger"><span>04</span><strong>增长的背面</strong><em>经营复盘</em><svg><use href="#out"/></svg></a>
+   <a data-key="supper" href="folios.html#supper"><span>05</span><strong>半小时，面卡在哪一站？</strong><em>餐饮动线</em><svg><use href="#out"/></svg></a>
+   <a data-key="blueprint" href="folios.html#blueprint"><span>06</span><strong>研发中心，先建哪一层？</strong><em>投资决策</em><svg><use href="#out"/></svg></a>
+ </nav>
+ <div class="feature">
+   <div id="printDesk"><a id="printPhoto" href="folios.html#motor" aria-label="阅读第 1,223 辆"><span id="paperRack"></span></a></div>
+   <div class="rackTools"><button type="button" id="backIssue" aria-label="上一套"><svg><use href="#go"/></svg></button><a href="folios.html#motor" id="readIssue">看这套汇报 <svg><use href="#out"/></svg></a><button type="button" id="nextIssue" aria-label="下一套"><svg><use href="#go"/></svg></button></div>
+ </div>
+ </div>
+ <div class="businessFoot"><a class="pill" href="folios.html">进入提案馆 <svg><use href="#out"/></svg></a><a class="under" href="premiere.html">48 秒连映 <svg><use href="#out"/></svg></a><a class="under" href="ledger.html">动手算利润 <svg><use href="#out"/></svg></a><button type="button" data-cat="dd" aria-label="把 Dollar 从键盘上叫醒"><svg><use href="#paw"/></svg> 叫醒 Dollar</button></div>
+</section>
+<section id="experiments" class="experiments">
+ <header class="sectionline"><div class="label"><i></i>模型与判断 <span class="hair"></span> EXPERIMENTS</div><a href="lab.html">AI 回复验收 <svg><use href="#out"/></svg></a></header>
+ <div class="cinema">
+  <div class="cinemaCopy">
+   <div class="editionNo">03 / <em>The screening room</em></div>
+   <h2>百人试映厅</h2>
+   <p>同一段片子，只交换选项顺序。<br>AI 还会投出同一票吗？</p>
+   <a class="pill light" href="audience.html">坐进试映厅 <svg><use href="#out"/></svg></a>
+   <small>100 位模拟观众　/　对照真实播放数据</small>
+  </div>
+  <a class="auditorium" href="audience.html" aria-label="进入百人试映厅"><div class="cinemaScreen"><video id="sample" muted loop playsinline preload="none" data-poster="assets/sample.jpg" data-loop="assets/sample.mp4"></video><div><span>A</span><b>↔</b><span>B</span></div></div><div id="crowd"></div></a>
+ </div>
+ <div class="companion">
+  <a href="jobs.html"><em>01</em><span>上岸手记　/　AI 真的读懂了招聘要求吗？</span><svg><use href="#out"/></svg></a>
+  <a href="nearheart.html"><em>02</em><span>NearHeart　/　和另一个人共享一张画。</span><svg><use href="#out"/></svg></a>
+ </div>
+</section>
+<section id="resume" class="bio11" aria-labelledby="bio11-name"><div class="bio11-portrait"><div class="bio11-frames"><figure data-film="0"><img decoding="async" loading="lazy" src="portraits/working.webp" alt="涂秉深在工作台前翻阅样稿的创作肖像"></figure><figure data-film="1" hidden><img decoding="async" loading="lazy" src="portraits/reading.webp" alt="涂秉深在光影里侧身翻阅一本书，AI 创作肖像"></figure><figure data-film="2" hidden><img decoding="async" loading="lazy" src="portraits/planning.webp" alt="涂秉深拿着笔在工作台边听人说话，AI 创作肖像"></figure><figure data-film="3" hidden><img decoding="async" loading="lazy" src="portraits/moving.webp" alt="涂秉深带着文件夹在走廊上回头，AI 创作肖像"></figure></div><div class="bio11-sign"><h2 id="bio11-name" lang="en">Vincent <i>Tu</i></h2><div><strong>涂秉深</strong><small>AI SOLUTIONS　/　STRATEGY</small></div></div><span id="bio11-source">AI 肖像</span></div><div class="bio11-print"><header><span class="bio11-no">个人履历<i></i><small>IN PROFILE</small></span><a href="assets/resume-print.svg" data-cv-preview aria-haspopup="dialog" aria-label="查看简历 PDF">查看简历 <small>PDF</small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.1"/></svg></a></header><div class="bio11-content"><div class="bio11-head" aria-hidden="true">把业务经验，<br>做成 <em>AI</em> 工具。</div><div class="bio11-tabs" role="tablist" aria-label="职业经历，按年份切换"><button type="button" role="tab" aria-controls="bio11-0" id="job11-0" data-career="0" aria-selected="true" tabindex="0"><small>2026</small><b>独立项目</b></button><button type="button" role="tab" aria-controls="bio11-1" id="job11-1" data-career="1" aria-selected="false" tabindex="-1"><small>2025</small><b>总裁办</b></button><button type="button" role="tab" aria-controls="bio11-2" id="job11-2" data-career="2" aria-selected="false" tabindex="-1"><small>2023</small><b>销售运营</b></button><button type="button" role="tab" aria-controls="bio11-3" id="job11-3" data-career="3" aria-selected="false" tabindex="-1"><small>2021</small><b>战略咨询</b></button></div><div class="bio11-story"><article id="bio11-0" role="tabpanel" aria-labelledby="job11-0"><time>2026.04 — 至今　/　个人项目</time><h3>独立 AI 产品与系统实践</h3><b>第二大脑　/　模型评测　/　产品上线</b><p>我把检索、交接和复核接成一套工作系统，让不同助手能接续项目。测试中发现 AI 会因选项顺序改票，我停用了播放预测。另将双人画板 NearHeart 上线供人试用。</p><a href="practice.html" class="bio11-proof"><span>看 4 个项目的实测记录 <svg aria-hidden="true"><use href="#out"/></svg></span><div class="bio11-prop tape"><img loading="lazy" src="assets/model-0.webp" alt=""></div></a></article><article id="bio11-1" role="tabpanel" aria-labelledby="job11-1" hidden><time>2025.08 — 2026.04</time><h3>邓白氏</h3><b>总裁办主任 · Chief of Staff</b><p>为中国区总裁准备全球汇报，搭建五年期多情景估值模型。我协调三国团队梳理投标流程，周期从 7–10 天缩短至 2–4 天。另开展竞品研究、营收复核两项 AI 试点。</p><a href="brief.html" class="bio11-proof"><span>看我如何推进投标 <svg aria-hidden="true"><use href="#out"/></svg></span><div class="bio11-prop "><img loading="lazy" src="assets/bid.svg" alt=""></div></a><small class="bio11-method">岗位经历 · 脱敏复盘</small></article><article id="bio11-2" role="tabpanel" aria-labelledby="job11-2" hidden><time>2023.06 — 2024.11</time><h3>贝泰妮</h3><b>销售运营战略副经理兼副总裁助理</b><p>为管理层编写 15 份以上经营分析与月报，按渠道、区域和产品拆解销售与利润，也参与了客户账单解析和费用采集的自动化。</p><a href="brief.html#ops" class="bio11-proof"><span>拆解一页经营分析 <svg aria-hidden="true"><use href="#out"/></svg></span><div class="bio11-prop "><img loading="lazy" src="plates/ledger-1.webp" alt=""></div></a><small class="bio11-method">岗位经历 · 脱敏复盘</small></article><article id="bio11-3" role="tabpanel" aria-labelledby="job11-3" hidden><time>2021.12 — 2023.04</time><h3>安永帕特农</h3><b>高级顾问 · 汽车行业战略咨询</b><p>我对标十余家车企的新能源售后服务，结合问卷和专家访谈，追查车主离开 4S 店的原因，再把建议拆到价格、服务和渠道。</p><a href="brief.html#consult" class="bio11-proof"><span>看研究怎样变成建议 <svg aria-hidden="true"><use href="#out"/></svg></span><div class="bio11-prop "><img loading="lazy" src="plates/motor-1.webp" alt=""></div></a><small class="bio11-method">岗位经历 · 脱敏复盘</small></article></div></div><footer><div class="bio11-edu"><div><strong>复旦大学</strong><span>金融硕士</span></div><div><strong>政治大学</strong><span>哲学学士 · 经济二专资格</span></div></div><button id="bio11-next" aria-label="下一段履历"><span>01</span> / 04 <i><svg aria-hidden="true"><use href="#go"/></svg></i></button></footer></div></section>
+<section id="life" class="life">
+ <div class="rainscene">
+  <a class="rainimg" href="rain.html" aria-label="打开雨窗，划开玻璃"><video id="teaser" data-loop="assets/cafe.mp4" playsinline loop muted preload="none" data-poster="assets/storyboard.jpg"></video><canvas id="rainCover"></canvas><canvas id="wet"></canvas></a>
+  <header class="sectionline"><div class="label"><i></i>影像与生活 <span class="hair"></span> AFTER HOURS</div><a href="rain.html">打开雨窗 <svg><use href="#out"/></svg></a></header>
+  <div class="filmCopy">
+    <div class="editionNo">05 / <em>Music video</em></div>
+    <h2>雨夜，<br>未说出口</h2>
+    <div class="actions"><button type="button" class="pill light" id="watch"><span class="playIcon">▶</span> 播放正片 <small>03:16</small></button><a class="textbutton" href="rain.html">擦窗与分镜 <svg><use href="#out"/></svg></a></div>
+  </div>
+  <button class="rewet" type="button" id="rewet"><i></i><span>划开玻璃，看到另一个时间</span></button>
+ </div>
+ <div class="lifeEnds"><a href="comics.html">漫画放映机 <svg><use href="#out"/></svg></a><a href="nearheart.html">NearHeart 双人画板 <svg><use href="#out"/></svg></a><button type="button" data-cat="aa"><svg><use href="#paw"/></svg> 找安安</button></div>
+</section>
+<section id="travel" class="travel">
+ <header class="sectionline"><div class="label"><i></i>旅行特辑 <span class="hair"></span> POSTCARDS</div><a href="travel.html#atlas">照片地球 <svg><use href="#out"/></svg></a></header>
+ <div class="travelBody">
+  <div class="trCopy"><div class="editionNo">06 / <em>On the road</em></div><h2>从湖畔<br>到街角<b>.</b></h2><p>北疆的湖面，塞维利亚的拱门。<br>跟着红旋梯，走进波尔图。</p><a class="pill" href="travel.html#atlas">转动照片地球 <svg><use href="#out"/></svg></a></div>
+  <div class="postcards">
+   <a class="card" href="journey.html"><img alt="北疆禾木的草坡" loading="lazy" src="assets/hemu.jpg"><span>01　北疆原声手账 <svg><use href="#out"/></svg></span></a>
+   <a class="card" href="iberia.html"><img alt="西班牙塞维利亚的拱门" loading="lazy" src="assets/sevilla.jpg"><span>02　西班牙 <svg><use href="#out"/></svg></span></a>
+   <a class="card" href="portugal.html"><img alt="葡萄牙书店里的红色旋梯" loading="lazy" src="portraits/stairs.webp"><span>03　葡萄牙 <svg><use href="#out"/></svg></span></a>
+  </div>
+ </div>
+ <div class="tripFoot"><a href="journey.html">北疆 <svg><use href="#out"/></svg></a><a href="iberia.html">西班牙 <svg><use href="#out"/></svg></a><a href="portugal.html">葡萄牙 <svg><use href="#out"/></svg></a><button type="button" data-cat="lu"><svg><use href="#paw"/></svg> Lucky 的行李箱</button></div>
+</section>
+</main>
+<footer id="colophon">
+ <div class="fin"><a href="#home">Vincent Tu<span>.</span></a><a href="#home" aria-label="回到封面"><svg><use href="#down"/></svg></a></div>
+ <div class="bottomline"><span>© Vincent Tu　 /　 IN MOTION　 12</span><button id="family" type="button"><svg><use href="#paw"/></svg><span id="met">四只猫的合影</span></button><a href="folios.html">提案馆</a><a href="#resume">履历</a><a href="#work">作品</a></div>
+</footer>
+<dialog id="modal" aria-label="作品放映"><button type="button" class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button><div id="inside"></div></dialog>
+<script defer src="assets/main-app.js"></script>
+<script defer src="assets/file-link.js"></script><script defer src="assets/home12.js"></script><script>
+ (()=>{
+ const portrait=document.getElementById('portrait'),drawing=document.getElementById('drawing')
+ function ink(){
+    const file=matchMedia('(max-width:760px)').matches?'assets/qq-ink-s.webp':'assets/qq-ink-l.webp'
+    if(drawing.getAttribute('src')!==file)drawing.src=file
+ }
+ drawing.dataset.src=matchMedia('(max-width:760px)').matches?'assets/qq-ink-s.webp':'assets/qq-ink-l.webp'
+ portrait.decode().then(ink).catch(()=>portrait.addEventListener('load',ink,{once:true}))
+ const observer=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){const t=e.target;t.poster=t.dataset.poster;observer.unobserve(t)}}),{rootMargin:'350px'})
+ document.querySelectorAll('video[data-poster]').forEach(e=>observer.observe(e))
+ })()
+ </script></body>
+</html>

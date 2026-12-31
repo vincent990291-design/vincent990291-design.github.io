@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a92a17">
+<title>半小时，面卡在哪一站？｜晚市动线实验</title>
+<style>
+:root{--paper:#f2e5c8;--cream:#fff2d4;--ink:#12352d;--green:#205444;--red:#ab301a;--bright:#ffaf83;--line:#897a5d;--display:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+a{color:inherit}
+button,input{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(100%,1500px);margin-inline:auto;padding-inline:clamp(22px,5vw,75px)}
+.poster{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:360px;overflow:hidden;background:#ad2415;color:var(--cream)}
+.poster-image{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 27%}
+.head{min-height:73px;display:flex;align-items:center;padding-right:148px}
+.home{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:13px;font-weight:700;text-decoration:none}
+.home:hover{text-decoration:underline}
+.hero{flex:1;padding-top:8px;padding-bottom:27px}
+.hero p{margin:0;font-weight:700;font-size:13px}
+h1{margin:12px 0 14px;font:900 clamp(49px,6.2vw,90px)/.99 var(--display);letter-spacing:-.065em}
+h1 span{display:block}
+.hero .lead{font-weight:600;font-size:14px}
+.board{display:grid;grid-template-columns:minmax(265px,.64fr) minmax(0,1.36fr);gap:clamp(23px,4vw,68px);padding-top:27px;padding-bottom:24px;align-items:start}
+.controls h2,.floor-head h2{font:900 clamp(27px,3.1vw,47px)/1.05 var(--display);letter-spacing:-.055em;margin:0}
+.controls p,.floor-head p{margin:6px 0 0;font-size:13px}
+.options{display:grid;grid-template-columns:1fr;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+.mode{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:8px 8px 8px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font-size:13px;font-weight:700}
+.mode span{display:block;font-size:11px;font-weight:500;opacity:.88;text-align:right}
+.mode[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.mode:not([aria-pressed=true]):hover{background:#e9d7ae}
+.extra{margin-top:17px}
+.demand-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:700}
+.demand-label output{font:800 17px var(--mono)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--red);cursor:ew-resize}
+.run{margin-top:12px;display:flex;gap:8px}
+.run button{min-height:44px;padding:9px 14px;color:var(--ink);border:1px solid var(--ink);background:transparent;font-size:13px;font-weight:750}
+.run button:first-child{background:var(--red);color:var(--cream);border-color:var(--red)}
+.run button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.floor{min-width:0}
+.floor-head{display:flex;justify-content:space-between;align-items:end;gap:11px;margin-bottom:10px}
+.floor-head h2{font-size:clamp(25px,3.5vw,42px)}
+.clock{display:flex;align-items:center;gap:.65em;white-space:nowrap;font:700 11px var(--sans)}
+.clock output{font:800 17px var(--mono)}
+.kitchen{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);background:#f8ebcd}
+.station{position:relative;min-width:0;padding:9px 6px 8px;text-align:center}
+.station + .station{border-left:1px solid var(--ink)}
+.station + .station::before{content:"›";position:absolute;top:50%;left:-7px;transform:translateY(-50%);width:14px;border-radius:50%;background:var(--ink);color:var(--cream);font:700 12px/14px var(--mono)}
+.station b{font:750 19px var(--mono)}
+.station span{display:block;font-size:11px;font-weight:700}
+.station[data-bottleneck]{background:var(--red);color:var(--cream)}
+.station[data-bottleneck]::after{content:"瓶颈";display:inline-block;margin-left:4px;font-size:9px;font-weight:800;letter-spacing:.06em;vertical-align:top}
+.counter{position:relative;min-height:45px;padding:5px 7px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;border-inline:2px solid var(--ink);background:var(--ink);color:var(--cream)}
+.counter-text{display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap}
+.counter-text strong{font-size:13px}
+.counter-text span{white-space:nowrap;font-size:11px;color:#f7dab1}
+.dishes{position:absolute;left:15px;right:15px;bottom:-8px;z-index:2;display:flex;align-items:center;justify-content:center;gap:3px;pointer-events:none}
+.dish{display:block;width:15px;height:12px;border:2px solid var(--ink);border-radius:50%;background:#f1ca83;box-shadow:inset 0 0 0 2px #b84a25}
+.counter output{display:block;min-width:31px;white-space:nowrap;font:800 16px var(--mono);text-align:right}
+.dining{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(14px,5vw,80px);padding:18px clamp(10px,4vw,56px) 9px;background:#ddc79f;border:2px solid var(--ink);border-top:0;overflow:hidden}
+.dining::before{content:"";position:absolute;inset:-50%;z-index:-2;opacity:.25;transform:rotate(20deg);background-image:repeating-linear-gradient(0deg,transparent 0 26px,#815b42 26px 27px),repeating-linear-gradient(90deg,transparent 0 26px,#815b42 26px 27px)}
+.dining::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0;border-left:1px dashed #826144;z-index:-1}
+.zone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(9px,3.5vw,46px);align-items:center;min-width:0}
+.zone h3{margin:0;grid-column:1/-1;text-align:center;font-size:11px;letter-spacing:.14em}
+.dining[data-split] .zone h3{background:var(--ink);color:var(--cream)}
+.table{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,111px);justify-self:center;min-height:50px;padding:3px 1px;border:1.5px solid var(--red);border-radius:50%;background:#f5e7c4;color:var(--red);font-weight:750;min-width:0;box-shadow:inset 0 0 0 3px #ead5a6}
+.table::before,.table::after{content:"";position:absolute;left:32%;right:32%;height:5px;background:#837155;border:1px solid #574b34}
+.table::before{top:-6px;border-radius:9px 9px 0 0}
+.table::after{bottom:-6px;border-radius:0 0 9px 9px}
+.table .no{font:900 16px/1 var(--mono);letter-spacing:-.04em}
+.table .qty{font-size:10px;white-space:nowrap}
+.table[data-done]{background:#245746;color:var(--cream);border-color:var(--ink);box-shadow:inset 0 0 0 3px #35664f}
+.table[aria-pressed=true]{outline:2px dashed currentColor;outline-offset:2px}
+.table:hover{box-shadow:inset 0 0 0 2px currentColor}
+.table[data-flash]{background:#ffc95e;color:#2e3528}
+.entryway{grid-column:1/-1;margin:0 auto -9px;padding:3px 18px 2px;background:var(--ink);color:var(--cream);font-size:10px;font-weight:750;letter-spacing:.16em}
+.runner{position:absolute;top:0;left:0;z-index:3;width:18px;height:18px;border:2px solid #12352d;border-radius:50%;background:#fbc55c;box-shadow:0 0 0 2px #fff1d0;pointer-events:none}
+.runner::before{content:"";position:absolute;inset:3px;border:1px solid currentColor;border-radius:50%;color:#8c2717}
+.table-status{margin:7px 0 0;min-height:30px;font-size:12px;font-weight:700}
+.total{background:var(--ink);color:var(--cream)}
+.total .shell{display:grid;grid-template-columns:auto auto minmax(18ch,1fr);gap:clamp(17px,5vw,80px);align-items:center;padding-top:19px;padding-bottom:19px}
+.metric{display:grid;align-content:center;gap:3px}
+.metric span{font-size:12px;font-weight:700}
+.metric strong{font:800 clamp(29px,5.1vw,66px)/1 var(--mono);letter-spacing:-.065em}
+.metric--wait{color:var(--bright)}
+.metric--wait[data-clear]{color:#e7f19f}
+.diagnosis{margin:0;max-width:55ch;font-size:14px}
+.notes{padding-top:24px;padding-bottom:22px}
+.notes summary{min-height:44px;padding-top:10px;font-size:13px;font-weight:800;cursor:pointer}
+.notes p{line-height:1.6;font-size:13px;max-width:78ch;margin-top:0}
+.links{margin-top:17px;display:flex;justify-content:space-between;gap:9px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:7px;font-size:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;text-underline-offset:4px}
+.links span{align-self:center}
+@media(max-width:730px){
+  .shell{padding-inline:18px}
+  .poster{min-height:0;display:block}
+  .head{min-height:66px;padding-right:146px}
+  .hero{padding-top:5px;padding-bottom:0}
+  h1{font-size:clamp(45px,11vw,70px);margin:8px 0 8px}
+  .hero p,.hero .lead{font-size:12px}
+  .poster-image{position:relative;display:block;height:clamp(122px,39vw,220px);object-position:80% 44%;margin-top:7px}
+  .board{display:flex;flex-direction:column;gap:21px;padding-top:16px;padding-bottom:11px}
+  .board>*{width:100%}
+  .controls h2{font-size:29px}
+  .controls p{font-size:12px}
+  .options{margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode{display:block;padding-inline:7px;line-height:1.3;min-height:46px;border-left:1px solid var(--line)}
+  .mode:nth-child(even){border-right:1px solid var(--line)}
+  .mode span{text-align:left;margin-top:2px}
+  .extra{margin-top:12px;display:grid;grid-template-columns:1fr max-content;column-gap:12px;align-items:end}
+  .extra .demand-label{margin-bottom:-5px}
+  .extra input{grid-column:1}
+  .run{grid-row:1/3;grid-column:2;margin:0}
+  .run button{padding-inline:8px}
+  .dining{gap:13px;padding-inline:8px}
+  .zone{column-gap:11px}
+  .table{min-height:48px}
+  .total .shell{grid-template-columns:auto 1fr;gap:15px}
+  .diagnosis{grid-column:1/-1;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.runner{display:none}}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><style>body{--vtY:10px;--vtX:clamp(13px,2.7vw,65px);--vtBg:#ffefd0;--vtFg:#7b1c08}</style><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/supper.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="半小时，面卡在哪一站？｜晚市动线实验"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="supper" data-nav-tone="dark">
+<header class="poster">
+  <div class="head shell"><a class="home" href="index.html#work">← 返回作品</a></div>
+  <div class="hero shell">
+    <p>晚市动线实验</p>
+    <h1>半小时，<span>面卡在哪一站？</span></h1>
+    <p class="lead">十二桌等着开饭。该加炉，还是该换个送法？</p>
+  </div>
+  <img id="art" class="poster-image" src="art/supper.jpg" alt="丝网版画风格的晚市餐厅，跑堂托着两碗面穿过餐桌">
+</header>
+<main>
+  <div class="shell board">
+    <section class="controls" aria-labelledby="control-title">
+      <h2 id="control-title">晚市怎么跑？</h2>
+      <p>换一种跑法，重放同一批晚市订单。</p>
+      <div class="options" role="group" aria-label="晚市方案">
+        <button type="button" class="mode" data-mode="old" aria-pressed="true">原来跑法 <span>跑堂找餐、送餐</span></button>
+        <button type="button" class="mode" data-mode="stove" aria-pressed="false">只加灶台 <span>出锅能力升到 105 碗</span></button>
+        <button type="button" class="mode" data-mode="check" aria-pressed="false">只设核单岗 <span>专人核单、原路送餐</span></button>
+        <button type="button" class="mode" data-mode="split" aria-pressed="false">核单＋分区送餐 <span>两区各走各的</span></button>
+      </div>
+      <div class="extra">
+        <label for="demand" class="demand-label">半小时需求 <output id="demand-view" for="demand">72 碗</output></label>
+        <input type="range" id="demand" min="12" max="120" step="1" value="72" aria-valuetext="72 碗">
+        <div class="run">
+          <button type="button" id="replay">▶ 重跑半小时</button>
+          <button type="button" id="reset">复原</button>
+        </div>
+      </div>
+    </section>
+    <section class="floor" aria-labelledby="floor-title">
+      <div class="floor-head">
+        <h2 id="floor-title">餐厅平面图</h2>
+        <span class="clock">模拟进度 <output id="clock">30:00</output></span>
+      </div>
+      <div class="kitchen" aria-label="各环节半小时上限">
+        <div class="station" id="cook-station"><span>灶台上限</span><b id="cook-cap">90</b></div>
+        <div class="station" id="check-station" data-bottleneck><span>核单上限</span><b id="check-cap">54</b></div>
+        <div class="station" id="send-station"><span>送餐上限</span><b id="send-cap">60</b></div>
+      </div>
+      <div class="counter">
+        <div class="counter-text"><strong>后场出餐窗口</strong><span id="counter-state">18 待核 · 0 待送</span></div>
+        <output id="counter-output" aria-label="窗口积压碗数">18 碗</output>
+        <div class="dishes" id="dishes" aria-hidden="true"></div>
+      </div>
+      <div class="dining" id="dining">
+        <div class="zone" id="zone-west"><h3 id="name-west">靠窗六桌</h3></div>
+        <div class="zone" id="zone-east"><h3 id="name-east">靠墙六桌</h3></div>
+        <p class="entryway">入口</p>
+        <span id="runner" class="runner" hidden aria-hidden="true"></span>
+      </div>
+      <p class="table-status" id="table-status">点一张桌，看看还有几碗没送到。</p>
+    </section>
+  </div>
+  <section class="total" aria-label="半小时出餐结果">
+    <div class="shell">
+      <div class="metric"><span>已送上桌／碗</span><strong id="served">54</strong></div>
+      <div class="metric metric--wait" id="waiting"><span>尚未上桌／碗</span><strong id="unserved">18</strong></div>
+      <p class="diagnosis" id="diagnosis">灶台有余力，核单先到上限。18 碗已出锅，仍在窗口等核对。</p>
+    </div>
+  </section>
+  <div class="shell notes">
+    <details>
+      <summary>怎么算 · 模拟说明</summary>
+      <p>到桌碗数 = 需求、灶台、核单、送餐四者的最小值。尚未上桌 = 需求 − 到桌，包含未出锅、待核和待送。窗口积压只含待核和待送。</p>
+      <p>情景与数值为合成测算，统计窗口为晚市半小时。演示按桌号轮流分配需求，桌面与传菜动效仅表示流程和未交付数量。每桌展示还差几碗，不估算等待时间。</p>
+    </details>
+    <footer class="links">
+      <span>餐厅运营方法改编 · 合成情景</span>
+      <nav><a href="folios.html#supper">查看本套 PPT</a><a href="deck/supper.pptx" download>下载 PPTX ↓</a></nav>
+    </footer>
+  </div>
+  <p id="announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</main>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const format = number => String(number).padStart(2, '0');
+  const put = (id, value) => { get(id).textContent = value; };
+  const demandInput = get('demand');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const modes = { old: [90, 54, 60], stove: [105, 54, 60], check: [90, 81, 60], split: [90, 81, 78] };
+  const dishCount = 12;
+  const tableCount = 12;
+  const tables = [];
+  const dishIcons = [];
+  let mode = 'old';
+  let selected = 0;
+  let animation = 0;
+  let progress = 1;
+  let lastDelivered = 0;
+  let arrival = null;
+
+  for (let number = 1; number <= tableCount; number++) {
+    const table = document.createElement('button');
+    const label = document.createElement('span');
+    const quantity = document.createElement('span');
+    table.type = 'button';
+    table.className = 'table';
+    table.setAttribute('aria-pressed', 'false');
+    table.dataset.table = number;
+    label.className = 'no';
+    label.textContent = format(number);
+    quantity.className = 'qty';
+    table.append(label, quantity);
+    table.addEventListener('click', () => {
+      selected = number;
+      render(progress, false, true);
+    });
+    get(number <= 6 ? 'zone-west' : 'zone-east').append(table);
+    tables.push({ table, quantity, number });
+  }
+
+  for (let i = 0; i < dishCount; i++) {
+    const dish = document.createElement('span');
+    dish.className = 'dish';
+    get('dishes').append(dish);
+    dishIcons.push(dish);
+  }
+
+  const share = (total, table) => Math.floor((total + tableCount - table) / tableCount);
+
+  function animateRunner(target, instant, label) {
+    if (!target || reducedMotion.matches || instant || arrival?.playState === 'running') return;
+    const floor = get('dining');
+    const runner = get('runner');
+    const destination = target.getBoundingClientRect();
+    const bounds = floor.getBoundingClientRect();
+    const endX = destination.left - bounds.left + destination.width / 2 - 9;
+    const endY = destination.top - bounds.top + destination.height / 2 - 9;
+    const aisleX = mode === 'split' ? bounds.width * (label <= 6 ? .27 : .73) : bounds.width / 2;
+    runner.hidden = false;
+    arrival = runner.animate([
+      { transform: 'translate(' + (bounds.width / 2 - 9) + 'px, 1px)' },
+      { transform: 'translate(' + (aisleX - 9) + 'px, ' + endY + 'px)', offset: .62 },
+      { transform: 'translate(' + endX + 'px, ' + endY + 'px)' }
+    ], { duration: 280, easing: 'ease-out' });
+    const currentArrival = arrival;
+    arrival.onfinish = () => {
+      if (arrival === currentArrival) runner.hidden = true;
+    };
+  }
+
+  function render(fraction, announce = false, staticRunner = false) {
+    progress = fraction;
+    const demand = demandInput.valueAsNumber;
+    const limits = modes[mode];
+    const bottleneck = limits.indexOf(Math.min(...limits));
+    const cook = Math.min(demand, Math.floor(limits[0] * fraction));
+    const check = Math.min(cook, Math.floor(limits[1] * fraction));
+    const send = Math.min(check, Math.floor(limits[2] * fraction));
+    const pending = cook - send;
+    const waiting = demand - send;
+    const seconds = Math.floor(fraction * 1800);
+    put('clock', format(Math.floor(seconds / 60)) + ':' + format(seconds % 60));
+    put('demand-view', demand + ' 碗');
+    demandInput.setAttribute('aria-valuetext', demand + ' 碗');
+    ['cook', 'check', 'send'].forEach((stage, index) => {
+      put(stage + '-cap', limits[index]);
+      get(stage + '-station').toggleAttribute('data-bottleneck', index === bottleneck);
+    });
+    put('counter-state', (cook - check) + ' 待核 · ' + (check - send) + ' 待送');
+    put('counter-output', pending + ' 碗');
+    put('served', send);
+    put('unserved', waiting);
+    get('waiting').toggleAttribute('data-clear', waiting === 0);
+    get('dining').toggleAttribute('data-split', mode === 'split');
+    put('name-west', mode === 'split' ? '甲区 · 01–06' : '靠窗六桌');
+    put('name-east', mode === 'split' ? '乙区 · 07–12' : '靠墙六桌');
+
+    for (const [index, dish] of dishIcons.entries()) dish.hidden = index >= pending;
+    const latestTable = send > lastDelivered ? ((send - 1) % tableCount) + 1 : 0;
+    for (const { table, quantity, number } of tables) {
+      const wanted = share(demand, number);
+      const got = share(send, number);
+      quantity.textContent = got === wanted ? '齐 ' + wanted : '等 ' + (wanted - got);
+      table.setAttribute('aria-label', number + ' 桌，已送 ' + got + ' 碗，还等 ' + (wanted - got) + ' 碗');
+      table.setAttribute('aria-pressed', String(number === selected));
+      table.toggleAttribute('data-done', got === wanted);
+      table.toggleAttribute('data-flash', !staticRunner && fraction < 1 && latestTable === number && !reducedMotion.matches);
+      if (number === selected) {
+        put('table-status', format(number) + ' 桌 · 共点 ' + wanted + ' 碗 · 到桌 ' + got + ' 碗 · 还等 ' + (wanted - got) + ' 碗');
+      }
+    }
+    if (!selected) put('table-status', '点一张桌，看看还有几碗没送到。');
+    if (latestTable && fraction < 1) animateRunner(tables[latestTable - 1].table, staticRunner, latestTable);
+    lastDelivered = send;
+
+    if (fraction < 1) {
+      put('diagnosis', '正在跑晚市。窗口的餐碗先核单，再沿动线送到餐桌。');
+    } else {
+      const intro = {
+        old: '灶台有余力，核单先到上限。',
+        stove: '灶台上限升到了 105 碗，核单仍只能过 54 碗。',
+        check: '核单变快了，送餐最多只能送 60 碗。',
+        split: '核单与送餐分工后，半小时到桌上限提升到 78 碗。'
+      };
+      const summary = waiting === 0 ? '本轮全部送完。'
+        : (cook - check) + ' 碗待核，' + (check - send) + ' 碗待送，' + (demand - cook) + ' 碗未出锅。';
+      const explanation = waiting === 0 && mode !== 'split' ? '当前需求在各环节能力内。' : intro[mode];
+      put('diagnosis', explanation + summary);
+      if (announce) put('announcement', '已送上桌 ' + send + ' 碗，尚未上桌 ' + waiting + ' 碗。' + explanation);
+    }
+
+    for (const button of document.querySelectorAll('[data-mode]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    }
+  }
+
+  function stop() {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    if (arrival) arrival.cancel();
+    get('runner').hidden = true;
+    put('replay', '▶ 重跑半小时');
+  }
+
+  function play(event) {
+    stop();
+    if (event.detail > 0 && matchMedia('(max-width:730px)').matches) {
+      get('floor-title').scrollIntoView({block:'start', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    }
+    if (reducedMotion.matches) {
+      render(1, true, true);
+      return;
+    }
+    render(0);
+    put('replay', '■ 暂停演示');
+    const started = performance.now();
+    function step(now) {
+      const fraction = Math.min(1, Math.max(0, (now - started) / 3850));
+      render(fraction, fraction === 1);
+      if (fraction < 1) animation = requestAnimationFrame(step);
+      else stop();
+    }
+    animation = requestAnimationFrame(step);
+  }
+
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.addEventListener('click', event => {
+      mode = button.dataset.mode;
+      play(event);
+    });
+  }
+  get('replay').addEventListener('click', event => {
+    if (animation) {
+      stop();
+      put('diagnosis', '已暂停，可以重跑这半小时。');
+    } else {
+      play(event);
+    }
+  });
+  get('reset').addEventListener('click', () => {
+    stop();
+    mode = 'old';
+    selected = 0;
+    demandInput.value = 72;
+    render(1, true, true);
+  });
+  demandInput.addEventListener('input', () => {
+    stop();
+    render(1, false, true);
+  });
+  demandInput.addEventListener('change', () => render(1, true, true));
+  const art = get('art');
+  art.addEventListener('error', () => { art.hidden = true; });
+  if (art.complete && !art.naturalWidth) art.hidden = true;
+  render(1, false, true);
+})();
+</script>
+<script src="assets/labs-extra.js"></script></body></html>

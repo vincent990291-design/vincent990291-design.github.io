@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>研发中心，首期建什么？</title>
+<style>
+:root{--navy:#080f26;--base:#0b1734;--field:#112650;--ink:#eef5ff;--mute:#b4c6e7;--line:#42618d;--glow:#9ce5ff;--gold:#ffe39a;--warning:#ffa69c;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--ink);font:15px/1.6 var(--sans)}button,input{font:inherit;color:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer;min-height:44px}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}h1,h2,h3,p{margin:0}[hidden]{display:none!important}.wrap{width:min(1400px,calc(100% - 88px));margin:auto}.mono{font:500 .73rem/1.5 var(--mono);letter-spacing:.11em}.masthead{height:76px;display:flex;align-items:center;justify-content:space-between;padding-right:130px}.back{display:inline-flex;align-items:center;gap:11px;min-height:44px;text-decoration:none}.back span{font-size:20px;color:var(--glow)}.masthead .mono{color:var(--mute)}.hero{width:100%;min-height:500px;aspect-ratio:2.25;position:relative;isolation:isolate;background:#061033;overflow:hidden;border:1px solid var(--line)}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071337 2%,#081136e0 28%,transparent 53%);pointer-events:none}.hero .feature{position:absolute;top:11%;left:4.3%;right:55%;z-index:2}.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--glow)}.eyebrow::before{content:"";width:17px;height:8px;border:1px solid currentColor;border-right:0}.hero h1{font-size:clamp(43px,5.6vw,90px);line-height:1.035;letter-spacing:-.072em;font-weight:820;margin:16px 0 20px}.hero h1 span{display:block}.hero .feature>p:not(.eyebrow){max-width:28ch;color:#d5e4ff;font-size:clamp(15px,1.38vw,19px);line-height:1.55}.hero .feature .entry{min-height:44px;display:inline-flex;align-items:center;gap:13px;margin-top:17px;color:var(--glow);font-size:13px;text-decoration:none;border-bottom:1px solid #7ac4e4}.graphic{position:absolute;inset:0;pointer-events:none}.picture{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 52%;z-index:-2}.graphic:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 43px,#9fdcff12 43px 44px),repeating-linear-gradient(90deg,transparent 0 43px,#9fdcff12 43px 44px);mask-image:linear-gradient(90deg,transparent 31%,#000 59%);pointer-events:none}.pin{pointer-events:auto;position:absolute;right:8.5%;left:auto;top:var(--y);z-index:2;transform:translateY(-50%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-width:171px;padding:7px 9px;border:1px solid #80b5eb;background:#090f2ac9;color:#f1f8ff;backdrop-filter:blur(8px);font-size:13px;text-align:left}.pin:before{content:"";position:absolute;top:50%;right:100%;width:56px;height:1px;background:#9bc7f7}.pin b{font:700 12px var(--mono);letter-spacing:.06em;color:var(--glow)}.pin .sig{font:17px var(--mono);color:var(--glow)}.pin[aria-expanded=true]{background:#b5e8ff;color:#101b39;border-color:#e0f5ff;box-shadow:0 0 20px #7ccaff70}.pin[aria-expanded=true] b,.pin[aria-expanded=true] .sig{color:#203e62}.pin:hover,.floor-toggle:hover,.unit:hover{border-color:var(--gold)}.focus-plane{position:absolute;left:43%;right:0;top:var(--y,49%);height:23%;transform:translateY(-52%);background:linear-gradient(90deg,transparent,#97e8ff26);border-block:1px solid #83c6ff79;mix-blend-mode:screen;z-index:1;pointer-events:none;transition:top .32s,height .32s}.map-scale{position:absolute;left:4.3%;right:4.3%;bottom:4.5%;color:#b9d0f0;display:flex;justify-content:space-between;align-items:center;gap:9px;pointer-events:none}.map-scale .label{border-top:1px solid var(--glow);padding-top:2px}
+.worksheet{max-width:1270px;margin:52px auto 0;padding-bottom:30px}.section-head{border-top:1px solid var(--line);padding:12px 0 15px;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}.section-head h2,.milestones h2{font-size:clamp(31px,4.4vw,58px);line-height:1.09;letter-spacing:-.06em;font-weight:820}.section-head p{max-width:39ch;color:var(--mute);font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);border:1px solid var(--line)}.stack{min-width:0;background:radial-gradient(ellipse at 48% 47%,#173568,#0b1937 83%)}.floor+.floor{border-top:1px solid var(--line)}.floor-toggle{display:grid;grid-template-columns:63px 1fr auto auto;gap:8px;align-items:center;min-height:55px;width:100%;border:1px solid transparent;background:transparent;text-align:left;padding:8px 14px;position:relative}.floor-toggle small{color:var(--mute);font-size:11px;white-space:nowrap}.floor-toggle .code{color:var(--glow);border-right:1px solid var(--line);font:italic 21px/1.1 var(--mono);letter-spacing:-.05em}.floor-toggle .toggle-symbol{font:21px var(--mono);width:20px;text-align:center;color:var(--glow)}.floor-toggle[aria-expanded=true]{background:#152e5c}.blue-room{display:grid;grid-template-columns:repeat(auto-fit,minmax(174px,1fr));gap:7px;padding:10px 14px 15px;background:repeating-linear-gradient(0deg,transparent 0 17px,#9acfff12 17px 18px),repeating-linear-gradient(90deg,transparent 0 17px,#9acfff12 17px 18px)}.unit{min-height:81px;width:100%;border:1px dashed #6388b7;background:#0a1731d9;padding:8px 9px;display:grid;grid-template-columns:25px 1fr 25px;gap:5px;align-items:start;text-align:left}.unit[aria-pressed=true]{border:1px solid var(--glow);background:#173865}.unit .unit-code{font:800 16px var(--mono);color:var(--glow)}.unit .unit-name{font-size:14px;white-space:normal}.unit .unit-notes{grid-column:2 / 4;font-size:11px;color:var(--mute)}.unit .unit-state{font:700 15px var(--mono);color:var(--glow);justify-self:end}.notice{padding:12px 15px;border-top:1px solid var(--line);min-height:68px;color:#d8e7ff;font-size:13px}.notice strong{color:var(--glow);display:block}.stack .guide{padding:8px 15px 12px;color:var(--mute);font-size:12px}
+.ledger{min-width:0;padding:16px 19px 18px;border-left:1px solid var(--line);background:#111f3d}.ledger h3{font-size:19px;font-weight:760}.budget-field{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:10px 0 12px;font-size:13px;color:#e0ebff}.budget-field input{min-height:44px;width:101px;padding:4px 7px;border-radius:0;border:1px solid #80afdd;background:#091431;appearance:textfield;color:var(--ink);font:700 18px var(--mono)}.budget-field input::-webkit-outer-spin-button,.budget-field input::-webkit-inner-spin-button{appearance:none;margin:0}.budget-error{color:var(--warning);font-size:12px;margin-bottom:5px}.tally{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.tally output{font:700 clamp(35px,5vw,65px)/1 var(--mono);letter-spacing:-.09em;color:var(--ink)}.tally .balance{font-size:13px;color:var(--glow)}.ledger.over .tally .balance,.ledger.over .bar-legend{color:var(--warning)}.budget-bar{height:10px;margin-top:8px;position:relative;background:#09132c;border:1px solid #5c7ba8}.spent{position:absolute;top:0;bottom:0;left:0;background:repeating-linear-gradient(125deg,#8fceef 0 6px,#a6def9 6px 10px);width:var(--spent,0%)}.ledger.over .spent{background:repeating-linear-gradient(125deg,#d26670 0 6px,#ee9c93 6px 10px)}.limit{position:absolute;left:var(--limit,100%);top:-4px;height:16px;border-left:2px solid var(--gold)}.bar-legend{font-size:11px;color:var(--mute);margin-top:3px}.hours{margin-top:9px;display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--mute)}.hours output{font:700 25px var(--mono);color:var(--glow)}.pickline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#e2eeff;margin-top:4px;font-size:12px}.pickline output{font:700 13px var(--mono);color:var(--gold)}.ledger-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.ledger-actions button,.compare button{border:1px solid #83b1d9;background:transparent;color:#eff8ff;padding:7px 10px;font-size:12px;font-weight:630}.ledger-actions button:first-child{background:var(--glow);color:#10234a}.ledger-actions button:hover,.compare button:hover{background:#c7ecff;color:#142646}.recommendation{margin-top:12px;padding-top:8px;border-top:1px dashed #6b88b1;color:var(--mute);font-size:12px}.recommendation b{color:var(--glow)}
+.compare{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.compare button{text-align:left;border-color:var(--line)}.compare button b{font-family:var(--mono);color:var(--glow);margin-right:5px}.compare button:hover b{color:inherit}.milestones{margin-top:41px;border-top:1px solid var(--line);padding-top:12px}.milestones h2{font-size:clamp(28px,3.6vw,46px)}.gates{margin:9px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}.gates li{position:relative;padding:11px 13px 13px;min-width:0}.gates li+li{border-left:1px solid var(--line)}.gates h3{font-size:15px;margin-bottom:4px}.gates h3 span{font:700 12px var(--mono);color:var(--glow);margin-right:5px}.gates p,.disclaimer{font-size:12px;color:var(--mute)}.disclaimer{margin-top:10px}.footer{max-width:1270px;margin:0 auto;display:flex;gap:15px 22px;flex-wrap:wrap;border-top:1px solid var(--line);padding:15px 0 22px;font-size:13px}.footer a{text-underline-offset:4px}.footer small{margin-left:auto;color:var(--mute)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1000px){.wrap{width:calc(100% - 52px)}.hero{min-height:463px}.hero .feature{right:51%}.pin{right:5%}}@media(max-width:700px){.wrap{width:calc(100% - 34px)}.masthead{height:65px}.masthead>.mono{display:none}.hero{aspect-ratio:auto;min-height:0}.hero:after{display:none}.hero .feature{position:relative;inset:auto;padding:15px 13px 4px;background:#0c1a3a}.hero h1{font-size:clamp(37px,9vw,56px);margin:10px 0}.hero h1 span{display:inline}.hero .feature>p:not(.eyebrow){font-size:13px;max-width:39ch}.hero .feature .entry{margin-top:3px;min-height:39px}.graphic{position:relative;height:278px;inset:auto;isolation:isolate}.graphic:after{mask-image:none}.picture{object-position:right 52%}.pin{right:3%;min-width:135px;font-size:11px;gap:6px;padding-inline:5px}.pin:before{width:22px}.pin b{font-size:11px}.focus-plane{left:7%}.map-scale{left:7px;right:7px;bottom:4px;font-size:9px}.worksheet{margin-top:26px;padding-bottom:20px}.section-head{display:block;padding:11px 0 12px}.section-head p{margin-top:6px;font-size:13px}.workspace{grid-template-columns:1fr}.ledger{border-left:0;border-top:1px solid var(--line);padding:12px 13px}.floor-toggle{grid-template-columns:48px 1fr auto auto;padding:7px 9px;gap:5px;min-height:47px;font-size:13px}.floor-toggle .code{font-size:16px}.blue-room{padding:7px 7px 9px;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:4px}.unit{padding:6px 5px;grid-template-columns:17px 1fr 20px;gap:3px;min-height:78px}.unit .unit-name{font-size:12px}.unit .unit-notes{font-size:10px}.notice{padding:8px 9px;min-height:64px;font-size:12px}.stack .guide{padding:4px 9px 10px;font-size:11px}.gates{grid-template-columns:1fr}.gates li+li{border-left:0;border-top:1px solid var(--line)}.gates li{padding:7px 9px 9px}.milestones{margin-top:28px}.footer small{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><style>body{--vtY:10px;--vtX:clamp(13px,2.7vw,65px);--vtBg:#e5efff;--vtFg:#0f1e61}</style><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/blueprint.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="研发中心，首期建什么？"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="blueprint">
+<header class="masthead wrap">
+  <a class="back" href="index.html#work"><span aria-hidden="true">←</span> 作品展厅</a>
+  <span class="mono" lang="en">R&amp;D CENTRE / INVESTMENT STUDY</span>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="feature">
+      <p class="eyebrow">研发中心 · 首期投资</p>
+      <h1 id="title"><span>600 万，</span><span>先建什么？</span></h1>
+      <p>四项全建要 800 万。点开楼层，把预算投给能一起落地、预计省时最多的项目。</p>
+      <a class="entry" href="#design" id="map-link">进入首期图纸 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="graphic">
+      <img id="blueprint-image" class="picture" alt="" src="art/blueprint.jpg" onerror="if (!this.dataset.local) { this.dataset.local = 'true'; this.src = '../art/blueprint.jpg' }">
+      <div class="focus-plane" id="focus-plane" aria-hidden="true" hidden></div>
+      <button type="button" class="pin" data-floor="analysis" style="--y:20%" aria-controls="room-analysis" aria-expanded="false"><b>03F</b><span>预测层</span><span class="sig" aria-hidden="true">+</span></button>
+      <button type="button" class="pin" data-floor="operations" style="--y:49%" aria-controls="room-operations" aria-expanded="true"><b>02F</b><span>业务层</span><span class="sig" aria-hidden="true">−</span></button>
+      <button type="button" class="pin" data-floor="foundation" style="--y:79%" aria-controls="room-foundation" aria-expanded="false"><b>01F</b><span>基础层</span><span class="sig" aria-hidden="true">+</span></button>
+      <div class="map-scale mono"><span class="label">楼层剖面</span><span>结构示意</span></div>
+    </div>
+  </section>
+
+  <article class="worksheet" id="design">
+    <header class="section-head">
+      <h2>把方案落在图纸上</h2>
+      <p>选中项目会加入必要的前置项。改预算能看到超支额，再按可行组合重选。</p>
+    </header>
+    <div class="workspace">
+      <div class="stack">
+        <section class="floor">
+          <button type="button" class="floor-toggle" data-floor="analysis" id="floor-analysis" aria-controls="room-analysis" aria-expanded="false"><span class="code">03F</span><strong>预测层</strong><small id="amount-analysis"></small><span class="toggle-symbol" aria-hidden="true">+</span></button>
+          <div class="blue-room" id="room-analysis" aria-labelledby="floor-analysis" role="group" hidden></div>
+        </section>
+        <section class="floor">
+          <button type="button" class="floor-toggle" data-floor="operations" id="floor-operations" aria-controls="room-operations" aria-expanded="true"><span class="code">02F</span><strong>业务层</strong><small id="amount-operations"></small><span class="toggle-symbol" aria-hidden="true">−</span></button>
+          <div class="blue-room" id="room-operations" aria-labelledby="floor-operations" role="group"></div>
+        </section>
+        <section class="floor">
+          <button type="button" class="floor-toggle" data-floor="foundation" id="floor-foundation" aria-controls="room-foundation" aria-expanded="false"><span class="code">01F</span><strong>基础层</strong><small id="amount-foundation"></small><span class="toggle-symbol" aria-hidden="true">+</span></button>
+          <div class="blue-room" id="room-foundation" aria-labelledby="floor-foundation" role="group" hidden></div>
+        </section>
+        <p class="notice" id="notice" role="status"><strong id="notice-title">按当前预算选出首期</strong><span id="notice-detail">点建设项改一版。隐藏楼层只收起图纸，保留选项。</span></p>
+        <p class="guide">依赖关系 · P → D → A，同时 P → Q。</p>
+      </div>
+
+      <section class="ledger" id="ledger" aria-labelledby="ledger-title">
+        <h3 id="ledger-title">首期投资核算</h3>
+        <label class="budget-field" for="budget">可用预算 <input type="number" id="budget" min="0" step="1" required aria-describedby="budget-error" value="600" inputmode="numeric"> 万元</label>
+        <p class="budget-error" id="budget-error" hidden>请输入非负整数。核算沿用上一次的有效预算。</p>
+        <div class="tally"><output id="cost" aria-label="已选投资万元"></output><span>万元</span><strong id="balance" class="balance"></strong></div>
+        <div class="budget-bar" id="budget-bar" aria-hidden="true"><div class="spent"></div><div class="limit"></div></div>
+        <p class="bar-legend">细线对应预算上限，色带对应已选投资。</p>
+        <p class="hours">预计每周节省 <output id="hours"></output> 小时</p>
+        <p class="pickline">已选 <output id="pickline"></output></p>
+        <div class="ledger-actions">
+          <button type="button" id="optimize">选预算内最省时方案</button>
+          <button type="button" id="select-all">全选核算</button>
+        </div>
+        <p class="recommendation" id="recommendation"></p>
+      </section>
+    </div>
+    <div class="compare" role="group" aria-label="对照两套建设方案">
+      <button type="button" id="first-phase"><b>P+D+Q</b> 试算首期 560 万</button>
+      <button type="button" id="advanced"><b>P+D+A</b> 试算预测优先 620 万</button>
+    </div>
+
+    <section class="milestones" aria-labelledby="gates-title">
+      <h2 id="gates-title">试点过关，再开下一层</h2>
+      <ol class="gates">
+        <li><h3><span>01F</span> 统一编号</h3><p>抽查 20 个项目，核对编号唯一、旧编号可回查。映射失败先修复。</p></li>
+        <li><h3><span>02F</span> 数据与审批</h3><p>抽查 10 份记录，核对来源、版本与审批人。选同类单据对照工时和返工。</p></li>
+        <li><h3><span>03F</span> 预测分析</h3><p>试验数据能追溯后，再用留出的历史样本验证预测误差和回退流程。</p></li>
+      </ol>
+      <p class="disclaimer">过往研发规划方法改编｜演示数据。工时为待试点验证的估算，暂按各项节省时间无重叠相加。</p>
+    </section>
+  </article>
+</main>
+<footer class="footer wrap">
+  <a href="folios.html#blueprint">查看本套 PPT ↗</a>
+  <a href="deck/blueprint.pptx" download>下载演示文稿 ↓</a>
+  <small>研发中心投资演示</small>
+</footer>
+<script>
+"use strict";
+const get = (id) => document.getElementById(id);
+const projects = {
+  P:{name:"统一项目编号",cost:120,hours:20,floor:"foundation",requires:[]},
+  D:{name:"试验数据追溯",cost:260,hours:45,floor:"operations",requires:["P"]},
+  Q:{name:"并行审批",cost:180,hours:35,floor:"operations",requires:["P"]},
+  A:{name:"预测分析",cost:240,hours:50,floor:"analysis",requires:["D"]}
+};
+const projectIds = Object.keys(projects);
+const floors = {
+  foundation:{number:"01F",name:"基础层",mark:"79%"},
+  operations:{number:"02F",name:"业务层",mark:"49%"},
+  analysis:{number:"03F",name:"预测层",mark:"20%"}
+};
+const formatter = new Intl.NumberFormat("zh-CN");
+const budgetInput = get("budget");
+let budget = 600;
+let currentFloor = "operations";
+const openFloors = new Set([currentFloor]);
+let selected = bestPlan(budget).ids;
+
+function totals(ids) {
+  return [...ids].reduce((sum,id)=>({
+    cost:sum.cost+projects[id].cost,hours:sum.hours+projects[id].hours
+  }),{cost:0,hours:0});
+}
+function bestPlan(limit) {
+  const plans = [];
+  for (let bits=0;bits<2**projectIds.length;bits++) {
+    const ids = new Set(projectIds.filter((_,index)=>(bits & (1 << index))!==0));
+    const sum = totals(ids);
+    const feasible = [...ids].every((id)=>projects[id].requires.every((required)=>ids.has(required)));
+    if (sum.cost<=limit && feasible) plans.push({...sum,ids});
+  }
+  plans.sort((a,b)=>b.hours-a.hours||a.cost-b.cost);
+  return plans[0];
+}
+function pretty(ids) {
+  return projectIds.filter((id)=>ids.has(id)).join(" + ") || "尚未选项";
+}
+function announce(title,detail) {
+  get("notice-title").textContent = title;
+  get("notice-detail").textContent = detail;
+}
+function addWithRequirements(id,chosen) {
+  for (const dependency of projects[id].requires) addWithRequirements(dependency,chosen);
+  chosen.add(id);
+}
+
+function switchProject(id) {
+  const before = new Set(selected);
+  const project = projects[id];
+  if (selected.has(id)) {
+    selected.delete(id);
+    let removed;
+    do {
+      removed = false;
+      for (const option of selected) {
+        if (projects[option].requires.some((required)=>!selected.has(required))) {
+          selected.delete(option);
+          removed = true;
+        }
+      }
+    } while (removed);
+    const cascaded = projectIds.filter((option)=>option!==id && before.has(option) && !selected.has(option));
+    announce("移除 "+id+" "+project.name,
+      cascaded.length?"一并移除依赖此项的 "+cascaded.join("、")+"。":"其它建设项仍可单独执行。");
+  } else {
+    addWithRequirements(id,selected);
+    const added = projectIds.filter((option)=>option!==id && !before.has(option) && selected.has(option));
+    announce("加入 "+id+" "+project.name,
+      added.length?"已补齐前置项 "+added.join("、")+"。":"已具备所需前置项。");
+  }
+  renderPlan();
+}
+
+function renderFloors() {
+  for (const trigger of document.querySelectorAll("[data-floor]")) {
+    const open = openFloors.has(trigger.dataset.floor);
+    trigger.setAttribute("aria-expanded",String(open));
+    trigger.querySelector(".sig, .toggle-symbol").textContent = open ? "−" : "+";
+  }
+  for (const name of Object.keys(floors)) get("room-"+name).hidden=!openFloors.has(name);
+  const focus = get("focus-plane");
+  focus.hidden = !currentFloor;
+  if (currentFloor) {
+    focus.style.setProperty("--y",floors[currentFloor].mark);
+    get("map-link").href = "#floor-"+currentFloor;
+    get("map-link").firstChild.textContent = "进入"+floors[currentFloor].name+"图纸 ";
+  } else {
+    get("map-link").href = "#design";
+    get("map-link").firstChild.textContent = "进入首期图纸 ";
+  }
+}
+for (const trigger of document.querySelectorAll("[data-floor]")) {
+  trigger.addEventListener("click",()=>{
+    const id = trigger.dataset.floor;
+    if (openFloors.has(id)) {
+      openFloors.delete(id);
+      if (currentFloor===id) currentFloor=[...openFloors].at(-1) || null;
+    } else {
+      openFloors.add(id);
+      currentFloor=id;
+    }
+    renderFloors();
+  });
+}
+
+function renderPlan() {
+  const sum = totals(selected);
+  const best = bestPlan(budget);
+  const balance = budget-sum.cost;
+  get("cost").textContent = formatter.format(sum.cost);
+  get("hours").textContent = sum.hours;
+  get("balance").textContent = balance>=0?"余 "+formatter.format(balance)+" 万":"超支 "+formatter.format(-balance)+" 万";
+  get("ledger").classList.toggle("over",balance<0);
+  get("pickline").textContent = pretty(selected);
+  const scale = Math.max(1,budget,sum.cost);
+  get("budget-bar").style.setProperty("--spent",sum.cost/scale*100+"%");
+  get("budget-bar").style.setProperty("--limit",budget/scale*100+"%");
+  const recommendation = get("recommendation");
+  recommendation.textContent = best.ids.size?"预算内工时最多："+pretty(best.ids)+" · "+best.cost+" 万 · "+best.hours+" 小时/周。":"当前预算内没有可建项目。基础 P 需 120 万。";
+  for (const [id,project] of Object.entries(projects)) {
+    const button = document.querySelector('[data-project="'+id+'"]');
+    const on = selected.has(id);
+    button.setAttribute("aria-pressed",String(on));
+    button.querySelector(".unit-state").textContent = on ? "✓" : "+";
+  }
+  for (const floor of Object.keys(floors)) {
+    const items = [...selected].filter((id)=>projects[id].floor===floor);
+    const cost = totals(items).cost;
+    get("amount-"+floor).textContent = items.length ? "已选 "+items.length+" 项 · "+cost+" 万" : "尚未选择";
+  }
+}
+
+for (const [id,project] of Object.entries(projects)) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "unit";
+  button.dataset.project=id;
+  button.innerHTML = '<span class="unit-code"></span><strong class="unit-name"></strong><span class="unit-state" aria-hidden="true"></span><small class="unit-notes"></small>';
+  button.querySelector(".unit-code").textContent = id;
+  button.querySelector(".unit-name").textContent = project.name;
+  const dependency = project.requires.length?" · 前置 "+project.requires.join("、"):"";
+  button.querySelector(".unit-notes").textContent = project.cost+" 万 · 估省 "+project.hours+" 小时/周"+dependency;
+  button.addEventListener("click",()=>switchProject(id));
+  get("room-"+project.floor).append(button);
+}
+function updateBudget() {
+  if (!budgetInput.validity.valid || !Number.isFinite(budgetInput.valueAsNumber)) {
+    budgetInput.setAttribute("aria-invalid","true");
+    get("budget-error").hidden=false;
+    return;
+  }
+  budgetInput.removeAttribute("aria-invalid");
+  get("budget-error").hidden=true;
+  budget=budgetInput.valueAsNumber;
+  renderPlan();
+}
+budgetInput.addEventListener("input",updateBudget);
+budgetInput.addEventListener("blur",()=>{
+  if (budgetInput.hasAttribute("aria-invalid")) {
+    budgetInput.value=String(budget);
+    budgetInput.removeAttribute("aria-invalid");
+    get("budget-error").hidden=true;
+    announce("已恢复有效预算","请输入非负整数，当前预算仍为 "+budget+" 万。");
+  }
+});
+
+function apply(ids,title,note) {
+  selected = new Set(ids);
+  renderPlan();
+  announce(title,note);
+}
+get("optimize").addEventListener("click",()=>{
+  const best = bestPlan(budget);
+  apply(best.ids,"已按 "+budget+" 万预算重选","逐一比较 16 种组合。符合依赖且在预算内，先取预计工时最多，同分取投资更少。");
+});
+get("select-all").addEventListener("click",()=>{
+  apply(projectIds,"已加入四项建设","全选共 800 万，预计每周节省 150 小时。");
+});
+get("first-phase").addEventListener("click",()=>{
+  apply(["P","D","Q"],"已载入首期方案","先铺好项目编号，再建设追溯与并行审批。");
+});
+get("advanced").addEventListener("click",()=>{
+  apply(["P","D","A"],"已载入预测优先方案","预测分析之前需要统一编号与试验数据追溯，当前组合共 620 万。");
+});
+
+renderFloors();
+renderPlan();
+</script>
+<script src="assets/labs-extra.js"></script></body></html>

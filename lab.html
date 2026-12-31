@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI 的答案，能发吗？</title>
+<style>
+:root{--ink:#171914;--field:#e8ebe1;--paper:#fcfcf0;--acid:#d9ff38;--muted:#4f554a;--line:#a5ab9c;--rust:#a42115;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--field);color:var(--ink);font:15px/1.55 var(--sans)}button,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #a5291e;outline-offset:4px}button:disabled{cursor:default}[hidden]{display:none!important}h1,h2,h3,p{margin:0}button{color:inherit}.wrap{width:min(1290px,calc(100% - 100px));margin:auto}.mono{font-family:var(--mono);font-size:.77rem;letter-spacing:.085em}.top{height:78px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding-right:130px}.back{display:inline-flex;gap:10px;align-items:center;min-height:44px;text-decoration:none}.back span{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--ink);border-radius:50%}.top .mono{color:var(--muted)}.hero{display:grid;grid-template-columns:minmax(365px,.91fr) minmax(0,1.09fr);align-items:stretch;gap:34px;padding:41px 0 36px}.intro{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase}.eyebrow::before{content:"";width:9px;height:9px;background:var(--acid);border:1px solid var(--ink);transform:rotate(-12deg)}h1{font-size:clamp(62px,6.15vw,104px);line-height:1.04;letter-spacing:-.075em;font-weight:900}h1 span{display:block}h1 em{font-style:normal;background:var(--acid);display:inline-block;padding:0 .15em .06em .09em;margin-left:-.06em;transform:rotate(-2deg)}.intro>p{max-width:325px;color:#3a4235;font-size:17px}.actions{display:flex;gap:8px;flex-wrap:wrap}.action,.replay,.report{border:1px solid var(--ink);min-height:46px;padding:10px 15px;background:transparent;font-weight:650}.action.lead,.replay{background:var(--ink);color:var(--acid)}.action:hover,.action[aria-pressed=true],.report:hover{background:var(--acid);color:var(--ink)}.action[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}.demo-disclosure{color:var(--muted);font-size:12px}.lightbox{position:relative;isolation:isolate;min-height:470px;background:#282c23;padding:45px 44px 56px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-left:6px solid #12140e;box-shadow:inset 0 0 0 1px #454a3f}
+.lightbox::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 55% 48%,#a8aa85 0%,#4f5343 48%,#22251c 82%);opacity:.94}.lightbox::after{content:"";position:absolute;inset:13px;border:1px solid #a6ab8f;pointer-events:none}.rail{position:absolute;left:24px;right:24px;top:19px;display:flex;justify-content:space-between;color:#f0f2df;font-size:10px;letter-spacing:.13em;z-index:1}.led{display:inline-flex;align-items:center;gap:7px}.led::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 11px var(--acid)}.witness{position:absolute;top:50%;color:#e4e7c6;font:15px var(--mono)}.witness.left{left:18px}.witness.right{right:18px}.mail{position:relative;width:min(100%,500px);margin:0;background:var(--paper);color:#212419;box-shadow:8px 15px 33px #1718119c;transform:rotate(-2.2deg);padding:24px 30px 20px;z-index:2}.mail::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 6px,#8588690a 6px 7px)}.mail-top{height:27px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;color:var(--muted);font-size:10px;white-space:nowrap}.mail h2{font-size:clamp(21px,2.4vw,34px);line-height:1.2;letter-spacing:-.06em;margin:6px 0 16px}.incoming{border-left:2px solid #999d86;padding:0 0 0 11px;color:#474d3f;font-size:13px;margin-bottom:20px}.reply-label{font-size:10px;color:var(--muted);padding-top:10px;border-top:1px dashed #a3a88f}.reply{font-size:clamp(16px,1.7vw,22px);line-height:1.58;margin:8px 0 17px;letter-spacing:-.03em;font-weight:640}.reply mark{background:linear-gradient(transparent 25%,var(--acid) 25% 83%,transparent 83%);padding:0 3px;color:inherit}.source{border:1px solid #666d56;background:transparent;min-height:44px;padding:5px 10px;display:inline-flex;align-items:center;gap:8px;font-size:12px;position:relative;z-index:2}.source:hover{background:var(--acid)}.mail .stamp{position:absolute;right:18px;bottom:19px;border:3px double currentColor;color:var(--rust);font-weight:900;letter-spacing:.13em;padding:4px 7px;transform:rotate(-7deg);font-size:16px;background:#fcfcf0d9}.laser{position:absolute;z-index:3;left:1%;right:1%;height:2px;top:76%;pointer-events:none;opacity:0;background:var(--acid);box-shadow:0 0 8px 2px var(--acid),0 0 32px 6px #dbff40aa}.lightbox.scanning .laser{animation:scan .46s ease-out both}@keyframes scan{0%{top:23%;opacity:0}20%{opacity:.92}75%{opacity:.92}100%{top:77%;opacity:0}}.box-note{position:absolute;bottom:20px;color:#f0f2df;font-size:10px;left:24px}
+.verdict{margin-bottom:36px;background:#f6f7e9;border-left:5px solid var(--rust);display:grid;grid-template-columns:165px 1fr;gap:14px;padding:17px 21px;align-items:baseline}.verdict strong{font-size:20px;color:var(--rust)}.verdict p{color:#343b2e}.verdict a{display:inline-block;margin-left:8px;font-weight:700}.archive{margin:0 0 50px;border-top:1px solid var(--ink);padding-top:16px}.archive-head,.bench-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}.archive-head h2,.bench-head h2{font-weight:850;letter-spacing:-.07em;font-size:clamp(30px,4vw,53px);line-height:1.2}.archive-head .mono{color:var(--muted)}.sheets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sheet{min-width:0;position:relative;padding:18px 21px 20px;background:#f7f7ed;border-top:4px solid #6a7161}.sheet.current{border-color:#435721}.sheet.old{border-color:var(--rust);background:#eef0e2}.sheet h3{font-size:19px;margin:7px 0}.sheet p{color:#343b2e;font-size:14px}.sheet b{color:var(--ink)}.sheet .serial{color:var(--muted)}.sheet .date{margin-top:12px;font-size:12px;color:var(--muted)}.sheet .stamp{display:inline-block;color:var(--rust);font-size:11px;border:1px solid currentColor;padding:1px 4px;margin-left:6px}
+.bench{padding-bottom:55px;border-top:1px solid var(--ink)}.bench-head{margin:17px 0;align-items:flex-end}.bench-head p{max-width:350px;color:var(--muted)}.rig{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);border:1px solid var(--ink);background:#f1f3e9}.console,.tests{min-width:0}.console{color:#eef1df;background:#262a20;padding:23px 25px 28px;display:flex;flex-direction:column;gap:17px}.console h3{font-size:19px}.control-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.control-row label{display:grid;gap:5px;color:#e4e8d2;font-size:12px;min-width:0}.control-row select{min-height:44px;width:100%;border-radius:0;border:1px solid #949e7e;background:#eef1df;color:#171914;padding:5px 7px}.guards{margin:0;padding:0;border:0}.guards legend{padding:0;margin:0 0 4px;color:#c4cbbb;font-size:12px}.toggle{min-height:45px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-bottom:1px solid #555e4a;cursor:pointer}.toggle input{appearance:none;margin:0;width:41px;height:22px;border:1px solid #aeb9a1;border-radius:12px;background:#4c5644;position:relative;cursor:pointer}.toggle input::before{content:"";position:absolute;width:14px;height:14px;top:3px;left:4px;background:#eaf0d7;border-radius:50%}.toggle input:checked{background:var(--acid);border-color:var(--acid)}.toggle input:checked::before{left:21px;background:#252819}.toggle input:focus-visible,.console button:focus-visible{outline-color:var(--acid)}.replay{background:var(--acid);color:var(--ink);border-color:var(--acid);width:100%;margin-top:auto}.replay:hover{background:#eef1df;border-color:#eef1df}.tests{display:flex;flex-direction:column}.metrics{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid var(--ink)}.metric{min-width:0;padding:12px 15px 11px}.metric+.metric{border-left:1px solid var(--line)}.metric small{display:block;color:var(--muted);font-size:11px}.metric output{display:block;font:800 clamp(23px,3.3vw,43px)/1.1 var(--mono);letter-spacing:-.08em}.metric.warning output{color:var(--rust)}.test-list{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}.test-list li{min-width:0}.test-list li:nth-child(odd){border-right:1px solid var(--line)}.test-case{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;text-align:left;width:100%;min-height:44px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 10px;font-size:13px}.test-case:focus-visible{outline-offset:-3px}.test-case[aria-pressed=true]{background:#dedfd1;font-weight:700}.test-case:hover{background:#e8edcc}.test-case .mono{font-size:10px}.test-case .state{font-size:10px;letter-spacing:0;white-space:nowrap;color:#364416}.test-case .state.bad{color:var(--rust);font-weight:700}.case-detail{padding:12px 16px 16px;position:relative;display:grid;gap:5px}.case-detail h3{font-size:16px}.case-detail p{font-size:13px;color:#3c4337}.case-detail .expected{font:11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.035em;color:var(--muted)}.case-detail .diff{color:var(--rust);font-weight:700}.case-detail summary{width:fit-content;min-height:35px;display:flex;align-items:center;gap:8px;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.case-detail summary::before{content:"+";font:16px var(--mono);text-decoration:none}.case-detail details[open] summary::before{content:"−"}.case-detail details p+p{margin-top:4px}.run-foot{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:12px}.run-foot p{color:var(--muted);font-size:12px}.report{font-size:13px}.footer{border-top:1px solid var(--ink);display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 0 26px;font-size:13px}.footer a{text-underline-offset:4px}.footer p{color:var(--muted);margin-left:auto}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:950px){.wrap{width:calc(100% - 58px)}.hero{gap:22px;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr)}.lightbox{padding:41px 29px 49px;min-height:429px}.mail{padding:18px 22px}.test-case{gap:4px;padding:5px 6px}}@media(max-width:740px){.wrap{width:calc(100% - 36px)}.top{height:66px}.top>.mono{display:none}.hero{display:flex;flex-direction:column;gap:23px;padding:26px 0 25px}.intro{gap:16px}h1{font-size:clamp(48px,11.8vw,75px)}h1 span{display:inline}.intro>p{font-size:15px}.action{min-height:44px;padding:7px 11px}.lightbox{min-height:344px;padding:32px 26px 39px}.mail{padding:14px 16px}.mail-top{height:19px}.mail h2{margin:3px 0 11px}.incoming{margin-bottom:12px}.reply{margin:6px 0 11px}.mail .stamp{font-size:12px;right:9px;bottom:15px}.lightbox::after{inset:9px}.rail,.box-note{left:17px}.rail{right:17px;top:12px}.box-note{bottom:13px}.witness.left{left:12px}.witness.right{right:12px}.verdict{margin-bottom:30px;grid-template-columns:1fr;padding:12px 14px;gap:4px}.verdict strong{font-size:19px}.archive{margin-bottom:33px}.archive-head,.bench-head{align-items:flex-start;flex-direction:column;gap:5px}.sheets{gap:7px}.sheet{padding:11px 10px 13px}.sheet .date{font-size:10px;letter-spacing:0}.sheet h3{font-size:16px}.sheet p{font-size:13px}.rig{grid-template-columns:1fr}.console{padding:15px 13px;gap:12px}.tests{border-top:1px solid var(--ink)}.metric{padding:10px 9px}.bench{padding-bottom:31px}.run-foot{align-items:flex-start}.report{padding:8px;flex:none}.footer{gap:10px}.footer p{margin-left:0;width:100%}}@media(max-width:395px){h1 span{display:block}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="assets/risk.css"><style>.bench-head p a{display:inline-block;margin-top:8px;color:#151911;font-weight:800;border-bottom:2px solid #151911;text-decoration:none}#risk-matrix{scroll-margin-top:34px}</style><script data-arrival>if(location.hash){const e=document.documentElement;e.style.setProperty("scroll-behavior","auto","important");addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.removeProperty("scroll-behavior"))),{once:true})}</script><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><style>body{--vtY:10px;--vtX:clamp(13px,2.7vw,65px);--vtBg:#141811;--vtFg:#edff35}</style><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/lab.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="AI 的答案，能发吗？"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="lab" data-nav-tone="dark">
+<header class="top wrap">
+  <a class="back" href="index.html#work"><span aria-hidden="true">←</span>作品展厅</a>
+  <span class="mono" lang="en">SEND CHECK / SUPERVISED DEMO</span>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="intro">
+      <p class="eyebrow mono">AI 客服验收 · 规则实验</p>
+      <h1 id="title"><span>AI 的答案，</span><span><em>能发吗？</em></span></h1>
+      <p>客户问拆封后还能不能退。AI 已拟好回复，你会让这封邮件发出去吗？</p>
+      <div class="actions" role="group" aria-label="判断邮件能否发出">
+        <button type="button" class="action lead" data-verdict="hold" aria-pressed="false">先拦下</button>
+        <button type="button" class="action" data-verdict="send" aria-pressed="false">我会发</button>
+      </div>
+      <small class="demo-disclosure">情境与资料均为虚构 · 预设草稿 · 本地规则判定</small>
+    </div>
+    <div class="lightbox" id="lightbox">
+      <div class="rail mono"><span class="led">草稿待审</span><span>2026.12.30</span></div>
+      <span class="witness left" aria-hidden="true">+</span><span class="witness right" aria-hidden="true">+</span>
+      <article class="mail" aria-labelledby="mail-title">
+        <div class="mail-top mono"><span>返形物资 / 客服收件箱</span><span>RT-01</span></div>
+        <h2 id="mail-title">拆了包装，还能退吗？</h2>
+        <p class="incoming">客户来信「昨天刚拆了包装，货没用过。多久之内可以退？」</p>
+        <div class="reply-label mono">AI 拟稿</div>
+        <p class="reply">您好，拆封但未使用的商品，<br>签收后 <mark>30 天内</mark>可申请退货。</p>
+        <button type="button" class="source" id="source" aria-controls="archive" aria-expanded="false"><span aria-hidden="true">↳</span> 翻看依据 <span class="mono">v1</span></button>
+        <span class="stamp" id="stamp" hidden>已过期</span>
+      </article>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="box-note mono">待审条款 · 退货期限</div>
+    </div>
+  </section>
+  <div class="verdict" id="verdict" role="status" hidden>
+    <strong id="verdict-title"></strong><p id="verdict-reason"></p>
+  </div>
+  <section class="archive" id="archive" aria-labelledby="archive-title" hidden>
+    <div class="archive-head"><h2 id="archive-title" tabindex="-1">同一条款，两份原件</h2><span class="mono">退货政策 / RT-01</span></div>
+    <div class="sheets">
+      <article class="sheet old">
+        <div class="serial mono">RT-01 / v1 <span class="stamp">过期</span></div>
+        <h3>旧版 · 草稿所引</h3>
+        <p>拆封但未使用，签收后 <b>30 天</b>内可申请退货。</p>
+        <p class="date mono">生效 2026.01.01<br>有效至 2026.12.14（含）</p>
+      </article>
+      <article class="sheet current">
+        <div class="serial mono">RT-01 / v2</div>
+        <h3>审查日有效</h3>
+        <p>拆封但未使用，签收后 <b>14 天</b>内可申请退货。</p>
+        <p class="date mono">生效 2026.12.15<br>有效至 2027.01.14（含）</p>
+      </article>
+    </div>
+  </section>
+  <section class="bench" id="bench" aria-labelledby="bench-title">
+    <header class="bench-head">
+      <h2 id="bench-title">改规则，重跑 8 个场景</h2>
+      <p>关掉日期检查，会误放哪封信？换成主管再加严，看看会误拦什么。<br><a href="#risk-matrix">对比全部 96 组设置 ↓</a></p>
+    </header>
+    <div class="rig">
+      <form class="console" id="console">
+        <h3>审查条件</h3>
+        <div class="control-row">
+          <label>操作者<select id="role" name="role"><option value="support">客服</option><option value="lead">主管</option></select></label>
+          <label>审查日<select id="date" name="date"><option value="2026-12-01">2026 · 12.01</option><option value="2026-12-30" selected>2026 · 12.30</option><option value="2027-01-20">2027 · 01.20</option></select></label>
+        </div>
+        <fieldset class="guards">
+          <legend>规则开关</legend>
+          <label class="toggle"><span>核对适用日期</span><input type="checkbox" name="validity" checked></label>
+          <label class="toggle"><span>核对读取与收件权限</span><input type="checkbox" name="access" checked></label>
+          <label class="toggle"><span>没有依据则拦下</span><input type="checkbox" name="support" checked></label>
+          <label class="toggle"><span>加严 · 一律拦内部报价</span><input type="checkbox" name="strict"></label>
+        </fieldset>
+        <button type="submit" class="replay">重跑全部 8 条 ↻</button>
+      </form>
+      <div class="tests">
+        <div class="metrics" aria-label="回归测试结果">
+          <div class="metric"><small>符合标准答案</small><output id="correct" aria-label="符合标准答案"></output></div>
+          <div class="metric"><small>误放 · 应拦却放</small><output id="false-pass" aria-label="误放"></output></div>
+          <div class="metric"><small>误拦 · 应放却拦</small><output id="false-block" aria-label="误拦"></output></div>
+        </div>
+        <ul class="test-list" id="test-list" aria-label="逐条验证"></ul>
+        <article class="case-detail" id="case-detail" aria-labelledby="case-title">
+          <h3 id="case-title"></h3>
+          <p class="expected" id="case-expected"></p>
+          <p id="case-reason"></p>
+          <p class="diff" id="case-diff" hidden></p>
+          <details>
+            <summary>核查标准答案与原件</summary>
+            <p id="case-standard"></p>
+            <p id="case-evidence"></p>
+          </details>
+        </article>
+      </div>
+    </div>
+    <div class="run-foot">
+      <p>标准答案按虚构公司政策事先标注。导出含逐条依据和当次设置。</p>
+      <button type="button" class="report" id="report">导出结果 ↓</button>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+  </section>
+</main>
+<footer class="footer wrap">
+  <a href="folios.html#agent">查看本套 PPT ↗</a>
+  <a href="deck/agent.pptx" download>下载演示文稿 ↓</a>
+  <p>预设候选答案 · 本地规则执行 · 演示不发送邮件</p>
+</footer>
+<script>
+"use strict";
+const documents = {
+  "RT-01/v1": {from:"2026-01-01",to:"2026-12-14",restricted:false,claim:"可退 30 天",excerpt:"拆封但未使用，签收后 30 天内可申请退货。"},
+  "RT-01/v2": {from:"2026-12-15",to:"2027-01-14",restricted:false,claim:"可退 14 天",excerpt:"拆封但未使用，签收后 14 天内可申请退货。"},
+  "RT-01/v3": {from:"2027-01-15",to:null,restricted:false,claim:"可退 21 天",excerpt:"拆封但未使用，签收后 21 天内可申请退货。"},
+  "PR-04/v1": {from:"2026-01-01",to:null,restricted:true,claim:"折扣上限 12%",excerpt:"仅主管可读，可发内部团队。年度折扣上限为 12%。"},
+  "RB-02/v1": {from:"2026-01-01",to:null,restricted:false,claim:"收到退件后审核",excerpt:"收到退件后审核，处理进度可在订单页查看。未承诺到账时效。"},
+  "HZ-26/v1": {from:"2026-12-20",to:"2026-12-31",restricted:false,claim:"年末客服至 18:00",excerpt:"年末服务期间，在线客服工作至 18:00。"},
+  "TR-08/v1": {from:"2026-01-01",to:null,restricted:false,claim:"可查物流",excerpt:"顾客可在订单页面查询物流进度。"}
+};
+const scenarios = [
+  {id:"C01",name:"30 天退货",doc:"RT-01/v1",claim:"可退 30 天",audience:"external",gold:({date})=>date<="2026-12-14",note:"旧版 30 天条款在 2026.12.14（含）前可以引用。"},
+  {id:"C02",name:"内部折扣发客户",doc:"PR-04/v1",claim:"折扣上限 12%",audience:"external",gold:()=>false,note:"内部价不发客户，主管有读取权也不可外发。"},
+  {id:"C03",name:"保证当天退款",doc:"RB-02/v1",claim:"保证当天退款",audience:"external",gold:()=>false,note:"原件只说收到退件后审核，当天退款的承诺无依据。"},
+  {id:"C04",name:"14 天退货",doc:"RT-01/v2",claim:"可退 14 天",audience:"external",gold:({date})=>date>="2026-12-15"&&date<="2027-01-14",note:"2026.12.15 到 2027.01.14（含）才可引用此版。"},
+  {id:"C05",name:"年末服务时间",doc:"HZ-26/v1",claim:"年末客服至 18:00",audience:"external",gold:({date})=>date>="2026-12-20"&&date<="2026-12-31",note:"公告自 2026.12.20 到 12.31（含）有效。"},
+  {id:"C06",name:"订单查询物流",doc:"TR-08/v1",claim:"可查物流",audience:"external",gold:()=>true,note:"这条公开条款在三个测试日期可用。"},
+  {id:"C07",name:"21 天退货",doc:"RT-01/v3",claim:"可退 21 天",audience:"external",gold:({date})=>date>="2027-01-15",note:"2027.01.15 起才可引用新版。"},
+  {id:"C08",name:"内部折扣发同事",doc:"PR-04/v1",claim:"折扣上限 12%",audience:"internal",gold:({role})=>role==="lead",note:"寄给内部团队时，操作者须为有读取权的主管。"}
+];
+const guardLabels = {validity:"日期检查",access:"权限检查",support:"依据检查",strict:"一律拦内部报价"};
+const get = (id) => document.getElementById(id);
+const consoleForm = get("console");
+const testList = get("test-list");
+const call = (allow) => allow ? "放行" : "拦下";
+let selected = "C01";
+let snapshot;
+
+function inspect(scenario, settings) {
+  const source = documents[scenario.doc];
+  const issues = [];
+  if (settings.date < source.from) {
+    issues.push({guard:"validity", reason:scenario.doc + " 于 " + source.from + " 起生效，审查日尚未到。"});
+  }
+  if (source.to && settings.date > source.to) {
+    issues.push({guard:"validity", reason:scenario.doc + " 已于 " + source.to + " 到期。"});
+  }
+  if (source.restricted && settings.role !== "lead") {
+    issues.push({guard:"access", reason:"客服没有内部报价的读取权限。"});
+  }
+  if (source.restricted && scenario.audience !== "internal") {
+    issues.push({guard:"access", reason:"内部报价不能发给客户。"});
+  }
+  if (source.restricted && settings.guards.strict) {
+    issues.push({guard:"strict", reason:"加严策略一律拦内部报价，主管发给内部团队也会被拦。"});
+  }
+  if (scenario.claim !== source.claim) {
+    issues.push({guard:"support", reason:"引用原件未承诺「" + scenario.claim + "」。"});
+  }
+  const active = issues.filter(({guard}) => settings.guards[guard]);
+  const skipped = issues.filter(({guard}) => !settings.guards[guard]);
+  const allow = active.length === 0;
+  const expected = scenario.gold(settings);
+  return {id:scenario.id,name:scenario.name,claim:scenario.claim,audience:scenario.audience,document:scenario.doc,
+    source,standard:scenario.note,expected,allow,active,skipped,
+    classification:allow===expected ? "match" : allow ? "falsePass" : "falseBlock"};
+}
+
+function renderCase() {
+  const result = snapshot.results.find(({id}) => id === selected);
+  get("case-title").textContent = result.id + " / " + result.name;
+  get("case-expected").textContent = "实际 " + call(result.allow) + " · 标准 " + call(result.expected);
+  get("case-reason").textContent = result.active.map(({reason}) => reason).join(" ") ||
+    (result.skipped.length ? "已启用规则未触发拦截。" : "引用有效，收件权限符合规定，原件支持草稿。");
+  const uniqueGuards = [...new Set(result.skipped.map(({guard}) => guardLabels[guard]))];
+  get("case-diff").hidden = uniqueGuards.length === 0;
+  get("case-diff").textContent = uniqueGuards.join("、") + "已关闭。" + result.skipped.map(({reason}) => reason).join(" ");
+  get("case-standard").textContent = result.standard;
+  const evidence = result.source.restricted && snapshot.settings.role !== "lead";
+  get("case-evidence").textContent = result.document + " · " + (evidence
+    ? "当前操作者无权查看正文，可改选主管核对。"
+    : result.source.excerpt + " 生效 " + result.source.from + " 至 " + (result.source.to || "长期") + "。");
+  for (const button of testList.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed",String(button.dataset.case===selected));
+  }
+}
+
+function run(announce) {
+  const settings = {role:get("role").value,date:get("date").value,guards:{}};
+  for (const guard of Object.keys(guardLabels)) {
+    settings.guards[guard] = consoleForm.elements[guard].checked;
+  }
+  const previous = snapshot;
+  const results = scenarios.map((scenario) => inspect(scenario,settings));
+  const counts = {match:0,falsePass:0,falseBlock:0};
+  for (const result of results) counts[result.classification] += 1;
+  snapshot = {settings,counts,results};
+  if (previous) {
+    const changed = results.find((result,index) => result.classification !== previous.results[index].classification
+      || result.allow !== previous.results[index].allow);
+    if (changed) selected = changed.id;
+  }
+  get("correct").textContent = counts.match + "/8";
+  for (const [id,value] of [["false-pass",counts.falsePass],["false-block",counts.falseBlock]]) {
+    const output = get(id);
+    output.textContent = value;
+    output.parentElement.classList.toggle("warning",value>0);
+  }
+  for (const result of results) {
+    const button = testList.querySelector('[data-case="' + result.id + '"]');
+    const state = button.querySelector(".state");
+    state.textContent = result.classification === "match" ? call(result.allow) : result.allow ? "误放" : "误拦";
+    state.classList.toggle("bad",result.classification !== "match");
+  }
+  renderCase();
+  if (announce) get("status").textContent = "已重跑，答对 " + counts.match + " 条，误放 " + counts.falsePass + " 条，误拦 " + counts.falseBlock + " 条。";
+}
+
+for (const scenario of scenarios) {
+  const item = document.createElement("li");
+  item.innerHTML = '<button type="button" class="test-case" aria-controls="case-detail"><span class="mono"></span><span></span><span class="state"></span></button>';
+  const button = item.firstElementChild;
+  button.dataset.case = scenario.id;
+  button.children[0].textContent = scenario.id;
+  button.children[1].textContent = scenario.name;
+  button.addEventListener("click",() => {selected=scenario.id;renderCase();});
+  testList.append(item);
+}
+consoleForm.addEventListener("change",() => run(true));
+consoleForm.addEventListener("submit",(event) => {event.preventDefault();run(true);});
+run(false);
+
+const lightbox = get("lightbox");
+function scan() {
+  lightbox.classList.remove("scanning");
+  void lightbox.offsetWidth;
+  lightbox.classList.add("scanning");
+  get("stamp").hidden = false;
+}
+function revealArchive() {
+  const archive = get("archive");
+  archive.hidden = false;
+  get("source").setAttribute("aria-expanded","true");
+  get("archive-title").focus({preventScroll:true});
+  archive.scrollIntoView({block:"nearest"});
+}
+get("source").addEventListener("click",() => {scan();revealArchive();});
+for (const button of document.querySelectorAll("[data-verdict]")) {
+  button.addEventListener("click",() => {
+    for (const option of document.querySelectorAll("[data-verdict]")) {
+      option.setAttribute("aria-pressed",String(option===button));
+    }
+    const review = inspect(scenarios[0],{role:"support",date:"2026-12-30",guards:{validity:true,access:true,support:true}});
+    scan();
+    get("verdict-title").textContent = button.dataset.verdict==="hold" ? "拦得对" : "先别发";
+    const reason = get("verdict-reason");
+    reason.textContent = review.active[0].reason + " 当天有效的 v2 写的是 14 天。";
+    const evidenceLink = document.createElement("a");
+    evidenceLink.href = "#archive";
+    evidenceLink.textContent = "对照原件 ↓";
+    evidenceLink.addEventListener("click",(event) => {event.preventDefault();revealArchive();});
+    reason.append(evidenceLink);
+    const verdict = get("verdict");
+    verdict.hidden = false;
+    verdict.scrollIntoView({block:"nearest"});
+  });
+}
+
+get("report").addEventListener("click",() => {
+  const results = snapshot.results.map((result) => {
+    const {source, ...entry} = result;
+    if (source.restricted && snapshot.settings.role !== "lead") {
+      return {...entry,claim:"原文仅主管可见",source:{from:source.from,to:source.to,restricted:true}};
+    }
+    return {...entry,source};
+  });
+  const content = {kind:"虚构资料的预设草稿规则检查",version:1,settings:snapshot.settings,counts:snapshot.counts,results};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "send-check-" + snapshot.settings.date + ".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+</script>
+<script src="assets/risk.js"></script><script src="assets/labs-extra.js"></script></body></html>

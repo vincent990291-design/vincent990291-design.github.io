@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211927">
+<title>跨境支付竞品研究｜Vincent Tu</title>
+<style>
+:root {
+  --paper:#fcf8ef;--ink:#221a26;--muted:#62586a;--night:#211927;--night-line:#4d3c56;
+  --cream:#fdf3e7;--plum:#692451;--accent:#faaacc;--rule:#d7c9d6;--chart-accent:#ffb7ce;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --body:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body[data-page="research"] {margin:0;padding-top:var(--site-head,62px);background:var(--night);color:var(--ink);font:16px/1.6 var(--body)}
+.rs-page * {box-sizing:border-box}
+.rs-page h1,.rs-page h2,.rs-page h3,.rs-page p,.rs-page figure {margin:0}
+.rs-page a {color:inherit}
+.rs-page button {font:inherit;color:inherit;cursor:pointer}
+.rs-page a:focus-visible,.rs-page button:focus-visible {outline:3px solid #da458b;outline-offset:4px}
+.rs-page strong {font-weight:740}
+.rs-shell {max-width:1440px;padding-inline:clamp(24px,6.25vw,112px);margin-inline:auto}
+.rs-hero {background:var(--night);color:var(--cream);overflow:hidden}
+.rs-mast {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 0 15px;border-bottom:1px solid var(--night-line)}
+.rs-mast p {display:flex;align-items:center;gap:11px}
+.rs-mast b {width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #faaacc91}
+.rs-label {font:600 12px/1.45 var(--mono);letter-spacing:.105em}
+.rs-mast span,.rs-chart-foot {color:#d9c9da}
+.rs-hero-main {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4.5vw,68px);align-items:center;padding-block:clamp(20px,6.7vh,70px)}
+.rs-hero h1 {font-size:clamp(34px,5.35vw,81px);line-height:1.12;letter-spacing:-.054em;font-weight:760}
+.rs-hero h1 span {display:block}
+.rs-hero h1 .rs-reframe {color:var(--accent)}
+.rs-hero .rs-dek {margin-top:24px;max-width:34em;color:#e7d8e8;font-size:clamp(13px,1.3vw,18px);text-wrap:pretty}
+.rs-actions {display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:25px}
+.rs-actions a {padding:10px 14px;min-height:44px;display:inline-flex;gap:10px;align-items:center;text-decoration:none;font-size:14px;font-weight:650}
+.rs-actions a:first-child {background:var(--accent);color:var(--night)}
+.rs-actions a:first-child:hover {background:#ffd4e8}
+.rs-actions a:last-child {padding-inline:0;border-bottom:1px solid var(--night-line)}
+.rs-actions a:last-child:hover {border-color:var(--accent)}
+.rs-chart {position:relative;padding:12px 0 9px;isolation:isolate}
+.rs-chart::before {position:absolute;inset:5% -20% 0 -20%;background:radial-gradient(ellipse at 56% 50%,#6a335d90,transparent 67%);content:"";z-index:-1;pointer-events:none}
+.rs-chart-head,.rs-chart-foot {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rs-chart-head {color:#eddce9;margin-bottom:9px}
+.rs-chart svg {display:block;width:100%;height:auto;overflow:visible}
+.rs-chart-foot {margin-top:10px;font-size:11px;letter-spacing:.01em}
+.rs-chart-foot span {display:flex;align-items:center;gap:6px}
+.rs-key {width:13px;height:0;border-top:1.5px dashed #bf9cb5}
+.rs-key-active {border-top:2px solid var(--accent)}
+.rs-route {stroke-dasharray:1;stroke-dashoffset:0;animation:rs-draw 1250ms cubic-bezier(.22,.75,.23,1) both}
+.rs-node-pulse {transform-box:fill-box;transform-origin:center;animation:rs-pulse 2400ms .65s ease-out 2 both}
+.rs-dark-metrics {border-top:1px solid var(--night-line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:10px 17px}
+.rs-metric {padding:2px clamp(8px,1.6vw,23px) 0;border-left:1px solid var(--night-line)}
+.rs-metric:first-child {padding-left:0;border-left:0}
+.rs-metric strong {display:block;font-family:Georgia,"Songti SC",serif;font-size:clamp(25px,4.1vw,62px);font-weight:400;line-height:.99;letter-spacing:-.04em;white-space:nowrap}
+.rs-metric strong small {font:600 clamp(12px,1.4vw,19px)/1.3 var(--body);letter-spacing:0}
+.rs-metric:nth-child(2) strong {color:var(--accent)}
+.rs-metric span {display:block;margin-top:8px;color:#e2d1e1;font-size:12px}
+.rs-paper {background:var(--paper);color:var(--ink);padding-block:clamp(46px,7vw,104px)}
+.rs-paper section {scroll-margin-top:90px}
+.rs-kicker {color:var(--plum);display:flex;align-items:center;gap:8px}
+.rs-kicker::before {content:"";display:block;width:18px;border-top:1px solid currentColor}
+.rs-heading {display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end;margin:0 0 24px}
+.rs-heading h2 {font-size:clamp(35px,5.1vw,74px);letter-spacing:-.065em;line-height:1.05;margin-top:9px}
+.rs-heading p:last-child {max-width:33em;color:var(--muted);font-size:15px;text-wrap:pretty}
+.rs-switches {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--ink)}
+.rs-switches button {text-align:left;border:0;border-right:1px solid var(--rule);background:transparent;min-height:53px;padding:8px clamp(7px,1.6vw,22px);font-weight:720}
+.rs-switches button:last-child {border-right:0}
+.rs-switches button[aria-selected=true] {background:var(--ink);color:var(--cream)}
+.rs-switches button:not([aria-selected=true]):hover {background:#f3e6ee}
+.rs-switches em {font:600 11px var(--mono);font-style:normal;margin-right:7px;color:#9a426f}
+.rs-switches [aria-selected=true] em {color:var(--accent)}
+.rs-compare {display:grid;grid-template-columns:1fr 1.24fr;position:relative;border-bottom:1px solid var(--ink)}
+.rs-compare section {padding:clamp(18px,3.1vw,48px);min-width:0}
+.rs-compare .rs-v1 {background:#f4ebeb}
+.rs-compare .rs-v2 {background:#f9e1ec;border-left:1px solid #ccb5c4}
+.rs-compare .rs-label {color:var(--plum);margin-bottom:14px}
+.rs-compare h3 {font-size:clamp(20px,2.64vw,40px);letter-spacing:-.05em;line-height:1.19}
+.rs-compare .rs-explainer {margin-top:13px;color:#4d3b51;font-size:clamp(13px,1.35vw,17px)}
+.rs-compare .rs-implication {margin-top:18px;font-size:13px;font-weight:700;color:var(--plum)}
+.rs-compare[data-play] section > * {animation:rs-reveal 380ms cubic-bezier(.2,.75,.3,1) both}
+.rs-compare[data-play] .rs-v2 > * {animation-delay:60ms}
+.rs-handoff {display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;padding-block:16px;margin-bottom:0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.rs-handoff strong {color:var(--ink)}
+.rs-decision {margin-top:clamp(54px,11vw,156px)}
+.rs-brief {position:relative;background:var(--night);color:var(--cream);overflow:hidden;padding:clamp(24px,4.8vw,72px);border-top:4px solid #d05e9a}
+.rs-brief::after {position:absolute;content:"";right:-110px;top:-158px;width:435px;height:435px;border:1px solid #774160;border-radius:50%;pointer-events:none;box-shadow:0 0 0 28px #512a47,0 0 0 56px #3c253d,0 0 0 86px #302032}
+.rs-brief > * {position:relative;z-index:1}
+.rs-brief .rs-kicker {color:var(--accent)}
+.rs-brief h2 {font-size:clamp(27px,4.2vw,60px);line-height:1.14;letter-spacing:-.053em;text-wrap:balance;margin:10px 0 21px}
+.rs-brief > p:last-of-type {color:#ebd7e7;max-width:48em}
+.rs-brief-list {padding:0;margin:25px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;border-block:1px solid var(--night-line)}
+.rs-brief-list li {padding:18px 13px 19px 0}
+.rs-brief-list li+li {border-left:1px solid var(--night-line);padding-left:20px}
+.rs-brief-list span {display:block;color:var(--accent);font-weight:700;margin-bottom:5px}
+.rs-brief-list p {font-size:14px;color:#f4e2ef}
+.rs-disclosure {margin-top:16px!important;color:#e4ccdf!important;font-size:12px}
+.rs-controls {display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.rs-controls button,.rs-controls a {min-height:44px;padding:10px 15px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid #8a6785;background:transparent}
+.rs-controls button {background:var(--accent);color:var(--night);border-color:var(--accent);font-weight:700}
+.rs-controls button:hover {background:#ffd4e8}
+.rs-controls a:hover {border-color:#ffd4e8}
+.rs-next {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--ink);padding-top:18px;margin-top:clamp(32px,7vw,96px);font-size:14px}
+.rs-next a {text-underline-offset:5px}
+.rs-print {display:none}
+@keyframes rs-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes rs-pulse {from {transform:scale(.56);opacity:.8} to {transform:scale(2.4);opacity:0}}
+@keyframes rs-reveal {from {opacity:.42;transform:translateY(6px)} to {opacity:1;transform:translateY(0)}}
+@media(max-width:850px) {
+  .rs-hero-main {gap:24px}
+  .rs-hero h1 {font-size:clamp(34px,6vw,61px)}
+  .rs-heading {gap:12px}
+}
+@media(max-width:690px) {
+  .rs-shell {padding-inline:20px}
+  .rs-mast {padding-block:13px}
+  .rs-mast .rs-label {font-size:10px;letter-spacing:.04em}
+  .rs-hero-main {grid-template-columns:1fr;gap:22px;padding-top:28px;padding-bottom:16px}
+  .rs-hero h1 {font-size:clamp(36px,10vw,62px)}
+  .rs-hero .rs-dek {font-size:14px;margin-top:15px}
+  .rs-actions {margin-top:13px}
+  .rs-actions a {font-size:13px}
+  .rs-chart {padding-top:2px}
+  .rs-chart svg {max-height:220px}
+  .rs-chart-foot {margin-top:6px;font-size:10px}
+  .rs-dark-metrics {grid-template-columns:1fr 1fr;row-gap:13px}
+  .rs-metric:nth-child(3) {border-left:0;padding-left:0}
+  .rs-metric strong {font-size:34px}
+  .rs-heading,.rs-handoff {grid-template-columns:1fr}
+  .rs-switches button {font-size:12px;line-height:1.35}
+  .rs-switches em {display:block;margin-bottom:3px}
+  .rs-compare {grid-template-columns:1fr}
+  .rs-compare .rs-v2 {border-left:0;border-top:1px solid #ccb5c4}
+  .rs-compare .rs-label {font-size:10px;margin-bottom:8px}
+  .rs-compare .rs-explainer {margin-top:8px}
+  .rs-compare .rs-implication {margin-top:10px}
+  .rs-brief-list {grid-template-columns:1fr}
+  .rs-brief-list li+li {padding-left:0;border-left:0;border-top:1px solid var(--night-line)}
+  .rs-brief::after {opacity:.52}
+}
+@media(min-width:691px) and (max-height:640px) {
+  .rs-mast {padding-block:10px}
+  .rs-hero-main {padding-block:18px}
+  .rs-hero h1 {font-size:clamp(34px,5vw,65px)}
+  .rs-hero .rs-dek {margin-top:12px}
+  .rs-actions {margin-top:12px}
+  .rs-chart svg {max-height:212px}
+  .rs-dark-metrics {padding-block:10px 12px}
+  .rs-metric strong {font-size:clamp(25px,3.8vw,49px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .rs-page *,.rs-page *::before,.rs-page *::after {animation:none!important;transition:none!important}
+}
+@media print {
+  @page {size:A4;margin:18mm}
+  body[data-page="research"] {margin:0!important;padding:0!important;background:#fff!important;color:#161316!important}
+  body[data-page="research"] > :not(.rs-print) {display:none!important}
+  .rs-print {display:block!important;font:11pt/1.5 var(--body);color:#161316}
+  .rs-print h1 {font-size:29pt;line-height:1.18;margin:.35em 0}
+  .rs-print h2 {font-size:14pt;margin:1.1em 0 .3em;padding-top:.45em;border-top:1px solid #ad98a7}
+  .rs-print p {margin:.35em 0}
+  .rs-print ul {padding-left:1.4em;margin:.35em 0}
+  .rs-print small {display:block;margin-top:1.3em}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><script defer src="assets/file-link.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/research.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="跨境支付竞品研究｜Vincent Tu"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="research" data-nav-tone="dark">
+<main id="research" class="rs-page">
+  <section class="rs-hero" aria-labelledby="rs-title">
+    <div class="rs-shell">
+      <div class="rs-mast">
+        <p class="rs-label"><b aria-hidden="true"></b> 跨境支付行业竞品研究</p>
+        <span class="rs-label">VINCENT TU &nbsp; / &nbsp; 2026.03</span>
+      </div>
+      <div class="rs-hero-main">
+        <div>
+          <h1 id="rs-title"><span>企业核验，</span><span class="rs-reframe">凭什么赢？</span></h1>
+          <p class="rs-dek">跨境支付服务商（PSP）做企业核验时，我们的数据服务能赢在哪？Vincent 把问题从“谁的数据更多”改成“谁能让核验做得更准、返工更少”。</p>
+          <div class="rs-actions">
+            <a href="#rs-edits">查看四处纠偏 <span aria-hidden="true">↓</span></a>
+            <a href="#rs-decision">直接看决策 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <figure class="rs-chart">
+          <div class="rs-chart-head"><span class="rs-label">研究路径</span><span class="rs-label">覆盖盘点 → 任务验证</span></div>
+          <svg viewBox="0 0 570 313" role="img" aria-labelledby="rs-svg-title rs-svg-description">
+            <title id="rs-svg-title">Vincent 将研究从盘点数据覆盖转向核验任务</title>
+            <desc id="rs-svg-description">第一稿依据数据覆盖推测竞争力。Vincent 将支付流程、风险识别成本和客户采购要求纳入研究，把待验证的优势改为核验质量和复核成本。</desc>
+            <defs>
+              <pattern id="rs-grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M 29 0 H 0 V 29" fill="none" stroke="#824f78" stroke-width=".65" opacity=".55"/></pattern>
+              <linearGradient id="rs-stream" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#a0559d"/><stop offset=".48" stop-color="#ff99c7"/><stop offset="1" stop-color="#ffe2d8"/></linearGradient>
+              <linearGradient id="rs-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d56da6" stop-opacity=".24"/><stop offset="1" stop-color="#e08bb5" stop-opacity=".015"/></linearGradient>
+            </defs>
+            <rect x="0" y="1" width="570" height="311" fill="url(#rs-grid)" stroke="#865e81" stroke-opacity=".6"/>
+            <path d="M33 228 C92 240 118 192 185 192 S254 187 295 148 S353 112 392 103 S447 57 511 56 L511 289 H33 Z" fill="url(#rs-fill)"/>
+            <path d="M33 228 C92 240 118 192 185 192 S257 166 308 166 S395 192 511 192" fill="none" stroke="#d1a9c6" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+            <path d="M33 228 C92 240 118 192 185 192 S254 187 295 148 S353 112 392 103 S447 57 511 56" fill="none" stroke="#eb79b6" stroke-width="13" opacity=".14"/>
+            <path class="rs-route" pathLength="1" d="M33 228 C92 240 118 192 185 192 S254 187 295 148 S353 112 392 103 S447 57 511 56" fill="none" stroke="url(#rs-stream)" stroke-width="3.2" stroke-linecap="round"/>
+            <g stroke="#ee9fca" stroke-width="1" fill="none" opacity=".85">
+              <path d="M185 192 V100 H93"/><path d="M295 148 V247 H321"/><path d="M392 103 V146 H414"/>
+              <circle cx="511" cy="56" r="12"/><circle class="rs-node-pulse" cx="511" cy="56" r="16" opacity="0"/>
+            </g>
+            <g fill="#ffc1da"><circle cx="33" cy="228" r="3"/><circle cx="185" cy="192" r="4.5"/><circle cx="295" cy="148" r="4.5"/><circle cx="392" cy="103" r="4.5"/><circle cx="511" cy="56" r="5.5"/></g>
+            <g fill="#f7e7f0" font-size="17" font-family="PingFang SC, Microsoft YaHei, sans-serif"><text x="94" y="90">界定竞品范围</text><text x="326" y="253">拆分收款与付款</text><text x="415" y="150">比较复核成本</text><text x="33" y="262">数据覆盖</text></g>
+            <text x="513" y="35" text-anchor="end" fill="#ffe1e9" font-size="21" font-weight="700" font-family="PingFang SC, Microsoft YaHei, sans-serif">核验任务</text>
+          </svg>
+          <figcaption class="rs-chart-foot">
+            <span><i class="rs-key" aria-hidden="true"></i> 第一稿</span>
+            <span><i class="rs-key rs-key-active" aria-hidden="true"></i> Vincent 复审后</span>
+            <span>示意图 · 无数值轴</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="rs-dark-metrics" aria-label="研究时间与产出">
+        <div class="rs-metric"><strong>3–5<small> 天</small></strong><span>常规做法 · 当时估计</span></div>
+        <div class="rs-metric"><strong>≈2<small> 小时</small></strong><span>这一次试点 · 总用时</span></div>
+        <div class="rs-metric"><strong>&lt;1<small> 小时</small></strong><span>Vincent 实际投入</span></div>
+        <div class="rs-metric"><strong>2.9<small> 万字</small> <small> / </small> 9<small> 页</small></strong><span>约数 · 研究正文与汇报</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rs-paper">
+    <div class="rs-shell">
+      <section id="rs-edits" aria-labelledby="rs-edits-title">
+        <div class="rs-heading">
+          <div><p class="rs-label rs-kicker">研究复盘</p><h2 id="rs-edits-title">四处纠偏</h2></div>
+          <p>切换议题，对照第一稿的判断和 Vincent 的改法。内容为脱敏的方法复原。</p>
+        </div>
+        <div class="rs-switches" role="tablist" aria-label="纠偏议题">
+          <button type="button" id="rs-tab-names" role="tab" aria-selected="true" aria-controls="rs-comparison"><em>01</em>产品与来源</button>
+          <button type="button" id="rs-tab-market" role="tab" aria-selected="false" aria-controls="rs-comparison" tabindex="-1"><em>02</em>竞品范围</button>
+          <button type="button" id="rs-tab-edge" role="tab" aria-selected="false" aria-controls="rs-comparison" tabindex="-1"><em>03</em>竞争优势</button>
+          <button type="button" id="rs-tab-buyer" role="tab" aria-selected="false" aria-controls="rs-comparison" tabindex="-1"><em>04</em>场景与买方</button>
+        </div>
+        <div class="rs-compare" id="rs-comparison" role="tabpanel" aria-labelledby="rs-tab-names" tabindex="0">
+          <section class="rs-v1">
+            <p class="rs-label">AI 第一稿 · 复原</p>
+            <h3 id="rs-first">把相近的产品叫法当成同一种能力</h3>
+            <p class="rs-explainer" id="rs-first-note">资料里的简称、对外卖点和实际交付混在一起，比较表容易把不同对象放在同一行。</p>
+          </section>
+          <section class="rs-v2">
+            <p class="rs-label">Vincent 复审</p>
+            <h3 id="rs-after">先核对叫法，再确认资料支持什么</h3>
+            <p class="rs-explainer" id="rs-after-note">纠正产品叫法。对照官方产品说明和技术文档，区分公开声明、可核实能力与未知项。</p>
+            <p class="rs-implication" id="rs-impact">这样比较 · 同一核验任务、同一口径，缺证据就留空。</p>
+          </section>
+        </div>
+        <div class="rs-handoff">
+          <p><strong>Vincent</strong> 定义问题、校准比较范围和证据口径、改写管理层判断。</p>
+          <p><strong>AI</strong> 辅助资料整理、起草和按复审意见迭代。</p>
+        </div>
+      </section>
+
+      <section class="rs-decision" id="rs-decision" aria-labelledby="rs-decision-title">
+        <div class="rs-brief">
+          <p class="rs-label rs-kicker">管理层决策</p>
+          <h2 id="rs-decision-title">先测一个核验任务，再决定是否扩大投入</h2>
+          <p>挑一个高频、复核开销可见的任务，例如收款商户入驻时识别企业主体不一致。用同一批经人工复核的可比样本，让当前流程和候选方案各跑一遍。</p>
+          <ul class="rs-brief-list">
+            <li><span>对齐比较条件</span><p>固定客户层级、数据可用范围和判定口径。付款任务另做一组验证。</p></li>
+            <li><span>看三项结果</span><p>记录漏判、误报和每百单人工复核成本，同时保留两套方案出错的样本。</p></li>
+            <li><span>事先定扩投门槛</span><p>先约定可接受的漏判上限。候选方案达标且复核更省，才扩大样本。</p></li>
+          </ul>
+          <p class="rs-disclosure">以上为验证建议。2026 年 3 月试点交付的是研究与汇报。</p>
+          <div class="rs-controls">
+            <button type="button" id="rs-print-button">打印 / 存为 PDF</button>
+            <a id="rs-download" href="rsch12-brief.txt" download="跨境支付研究判断-Vincent.txt">下载纯文本</a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="rs-next" aria-label="继续浏览作品">
+        <a href="index.html#work">← 回作品集</a>
+        <a href="revenue.html">经营试算 →</a>
+      </nav>
+    </div>
+  </div>
+</main>
+<article class="rs-print" aria-label="打印版研究判断">
+  <p>VINCENT TU　｜　2026.03　｜　脱敏研究判断</p>
+  <h1>跨境支付企业核验，先验证任务价值</h1>
+  <p>跨境支付服务商（PSP）做企业核验时，我们的数据服务能赢在哪？值得验证的优势是数据处理成本、算法和业务流程结合后，能否改善核验质量和人工复核成本。</p>
+  <h2>第一稿如何改</h2>
+  <ul>
+    <li>纠正产品叫法，同一任务下对齐产品能力和公开证据，缺证据就记待核实。</li>
+    <li>把本地企业查询平台和互联网大厂纳入比较，检验客户真正可选的替代方案。</li>
+    <li>把数据量从核心判断改成背景条件，比较处理成本、算法和实际核验结果。</li>
+    <li>分开收款和付款，按客户层级看接入、覆盖、价格和采购要求，并保留反例。</li>
+  </ul>
+  <h2>管理层下一步</h2>
+  <p>先试一个核验任务，例如识别收款商户入驻时的企业主体不一致。固定客户层级、数据可用范围和判定口径，用同一批经人工复核的样本跑当前流程和候选方案。</p>
+  <p>记录漏判、误报、每百单人工复核成本以及错误样本。预先约定漏判上限，候选方案达标且复核更省时再扩大样本。付款任务另测。</p>
+  <h2>投入与试点边界</h2>
+  <p>常规 3–5 天是当时估计。2026 年 3 月一次试点总用时约 2 小时，Vincent 投入少于 1 小时。研究正文约 2.9 万字，汇报 9 页。</p>
+  <p>Vincent 定问题、核来源、改结论。AI 辅助整理资料、起草和迭代。</p>
+  <small>本页为方法复原。验证任务和扩投门槛为建议。</small>
+</article>
+<script>
+(() => {
+  const comparisons = [
+    {
+      first: "把相近的产品叫法当成同一种能力",
+      firstNote: "资料里的简称、对外卖点和实际交付混在一起，比较表容易把不同对象放在同一行。",
+      after: "先核对叫法，再确认资料支持什么",
+      afterNote: "纠正产品叫法。对照官方产品说明和技术文档，区分公开声明、可核实能力与未知项。",
+      impact: "这样比较 · 同一核验任务、同一口径，缺证据就留空。"
+    },
+    {
+      first: "主要对比同类别的专业数据商",
+      firstNote: "按行业标签找同行，容易漏掉采购时可以直接替用的方案。",
+      after: "把客户可选的替代方案补进来",
+      afterNote: "加入本地企业查询平台和互联网大厂。沿核验任务查它们解决了哪一步，按地区和覆盖对象核对资料。",
+      impact: "决策影响 · 先看客户能替换哪一步，再判断差异。"
+    },
+    {
+      first: "把数据量当成护城河",
+      firstNote: "覆盖更广能提供线索，但有多少记录能用于判定、要人工复核几次，第一稿解释不了。",
+      after: "比处理成本、算法和任务结果",
+      afterNote: "问数据接入、清洗和匹配之后，算法能否在真实流程里稳定识别风险。把错误判定和人工返工一起算进去。",
+      impact: "反例 · 覆盖更广的方案，可能因噪声多而增加复核。"
+    },
+    {
+      first: "给所有跨境支付服务商同一套判断",
+      firstNote: "把收款和付款合并，用一张能力表解释不同客户为什么买。",
+      after: "拆开收付款，再按客户层级看采购",
+      afterNote: "收款可看商户入驻，付款可看企业收款方核验。再分别检查覆盖、接入、成本以及合规与采购门槛。",
+      impact: "反例 · 识别效果更好的方案，也可能卡在接入或采购条件上。"
+    }
+  ];
+  const tabs = Array.from(document.querySelectorAll(".rs-switches button"));
+  const panel = document.getElementById("rs-comparison");
+  const fields = {
+    first: document.getElementById("rs-first"),
+    firstNote: document.getElementById("rs-first-note"),
+    after: document.getElementById("rs-after"),
+    afterNote: document.getElementById("rs-after-note"),
+    impact: document.getElementById("rs-impact")
+  };
+
+  function select(index, focus = false) {
+    tabs.forEach((tab, tabIndex) => {
+      tab.setAttribute("aria-selected", String(tabIndex === index));
+      tab.tabIndex = tabIndex === index ? 0 : -1;
+    });
+    panel.setAttribute("aria-labelledby", tabs[index].id);
+    Object.entries(fields).forEach(([key, field]) => {
+      field.textContent = comparisons[index][key];
+    });
+    panel.removeAttribute("data-play");
+    void panel.offsetWidth;
+    panel.setAttribute("data-play", "");
+    if (focus) tabs[index].focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", event => {
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+  document.getElementById("rs-print-button").addEventListener("click", () => window.print());
+
+  const brief = document.querySelector(".rs-print");
+  const lines = Array.from(brief.children, block => {
+    if (block.tagName === "UL") {
+      return Array.from(block.children, item => "· " + item.textContent.trim()).join("\n");
+    }
+    return block.textContent.trim();
+  });
+  const briefBlob = new Blob([lines.join("\n\n") + "\n"], {type:"text/plain;charset=utf-8"});
+  const downloadUrl = URL.createObjectURL(briefBlob);
+  document.getElementById("rs-download").href = downloadUrl;
+})();
+</script>
+</body>
+</html>

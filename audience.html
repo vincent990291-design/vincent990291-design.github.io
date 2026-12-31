@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>百人试映厅 · VT</title>
+<style>
+:root{color-scheme:dark;--bg:#151118;--panel:#211923;--text:#fff2dc;--muted:#c7acb6;--soft:#e5b4b1;--pink:#ff9d9e;--orange:#ffc081;--lav:#c9b5fa;--line:#5c424d;--ui:system-ui,-apple-system,"PingFang SC",sans-serif;--serif:"Songti SC","Noto Serif CJK SC",serif;--mono:ui-monospace,SFMono-Regular,monospace}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;min-width:280px;font-family:var(--ui);background:radial-gradient(ellipse at 71% 22%,#392537 0,transparent 55%),var(--bg);color:var(--text)}
+a,button{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit;cursor:pointer}button:disabled{cursor:default}a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.top{height:63px;display:flex;align-items:center;gap:22px;padding:0 max(17px,3.2vw);padding-right:max(110px,8vw);border-bottom:1px solid #7a57664f;background:#1a141cbb}
+.vt{display:inline-flex;align-items:center;gap:11px;text-decoration:none;white-space:nowrap}.vt b{font:italic 900 31px/.8 Georgia,serif;letter-spacing:-.13em;padding-right:.13em}.vt span{color:var(--muted);font-size:11px;letter-spacing:.07em}
+.series{margin-left:auto;color:var(--soft);font:10px var(--mono);letter-spacing:.13em;white-space:nowrap}
+.hall{width:min(1530px,100%);margin:auto;display:grid;grid-template-columns:minmax(205px,.34fr) minmax(0,1fr);gap:clamp(24px,3.2vw,57px);padding:clamp(19px,3vw,49px) max(17px,3.2vw) 38px;align-items:start}
+.info{min-width:0;padding-top:clamp(5px,3vw,47px)}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:11px;letter-spacing:.11em}.eyebrow::before{content:"";width:21px;height:1px;background:#d58b92}
+h1{font:800 clamp(38px,5.3vw,87px)/.98 var(--serif);letter-spacing:-.09em;margin:16px 0 15px;text-wrap:balance}.eng{font:italic 17px Georgia,serif;color:var(--soft);margin:0 0 25px}
+.ticket{width:min(255px,100%);min-height:74px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;padding:11px 16px;position:relative;background:linear-gradient(105deg,#faad9b,#ffcc9c 80%,#f4ae8b);color:#47262d;clip-path:polygon(0 0,100% 0,100% 40%,97% 50%,100% 60%,100% 100%,0 100%,0 60%,3% 50%,0 40%);transform:rotate(-2deg)}
+.ticket::after{content:"";position:absolute;inset:5px;border:1px solid #854d5580;pointer-events:none}.ticket-code{font:700 9px var(--mono);letter-spacing:.12em}.ticket small{display:block;font-size:12px;margin-top:3px;font-weight:650}.ticket-no{padding-left:11px;border-left:1px dashed #9e584f;font:italic bold 35px/.94 Georgia,serif}
+.intro{color:var(--muted);font-size:13px;line-height:1.65;margin:19px 0 15px;max-width:245px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 13px;border-radius:5px;border:1px solid #8c586a;background:#2a1e2b;color:var(--text);font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:#563347;border-color:#cd8a9b}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.67}.primary{background:#ffa394;color:#401f25;border-color:#ffbcaa;box-shadow:0 3px 22px #e1746230}.primary:hover{background:#ffc1ab;border-color:#ffd2bb}.btn[aria-pressed=true]{border-color:#ffbcb3;background:#6a354b}
+.quick{color:#d9bdc1;display:flex;gap:8px;align-items:center;margin-top:17px;font-size:11px}.quick::before{content:"";width:6px;height:6px;border-radius:50%;background:#ffaf91;box-shadow:0 0 9px #f47c76}.stage{min-width:0}
+.theater{width:100%;position:relative;isolation:isolate;aspect-ratio:1.30;overflow:hidden;border:1px solid #aa737c80;border-radius:9px;background:#1b121d;box-shadow:0 24px 48px #08040ba6,0 0 0 4px #1a121c,0 0 0 5px #6e4c5f64}
+#room{display:block;width:100%;height:100%;position:absolute;inset:0}
+.screen{position:absolute;z-index:2;left:14%;width:72%;top:4.8%;height:45%;display:grid;place-items:center;overflow:hidden;background:#180f19;border:1px solid #eab8a0;border-radius:3px;box-shadow:0 0 0 3px #2b17274f,0 0 46px #f4b18338;isolation:isolate}
+.screen[data-view="film"]{touch-action:none}.screen::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 20px #12091439}
+.wash{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 36%,#b36c6b55,transparent 63%),linear-gradient(120deg,#3d2338,#1b1426 39%,#482c44);overflow:hidden}
+.wash::before{content:"";position:absolute;inset:-12%;background:url("assets/sample.jpg") center 44%/cover no-repeat;filter:blur(22px) saturate(.7);opacity:.38}.wash::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#221124cf,transparent 44%,transparent 56%,#221124d9)}
+.screen[data-view="experiment"] .wash::before{display:none}
+#film{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;opacity:0;background:transparent}
+.screen[data-view="film"] #film{opacity:1}
+.slate{position:relative;z-index:1;text-align:center;align-self:center;justify-self:center;text-shadow:0 4px 18px #1f112a;pointer-events:none}
+.slate small{display:block;color:#ffd7bf;font-size:clamp(10px,1.06vw,15px);letter-spacing:.29em}.slate strong{display:block;font:italic 700 clamp(41px,9.4vw,146px)/.94 Georgia,serif;letter-spacing:-.08em;color:#fff1d5;margin:8px 0 12px;padding-right:.08em}.slate span{font-size:clamp(11px,1.2vw,16px);letter-spacing:.12em;color:#ffd6c8}.screen[data-view="film"] .slate{display:none}.screen[data-view="experiment"] .slate strong{color:#e3d0ff}
+.film-label{position:absolute;z-index:2;bottom:10px;left:10px;color:#f8d2bd;font:10px var(--mono);letter-spacing:.08em;pointer-events:none}
+#sound{position:absolute;z-index:5;right:8px;bottom:8px;min-width:38px;min-height:38px;border:1px solid #f8b6ac87;border-radius:4px;background:#261629d9;color:#ffdec6;display:grid;place-items:center;padding:5px 8px;font-size:11px}
+#sound:hover{background:#5a3049}.chrono{position:absolute;z-index:3;top:50.6%;left:14%;width:72%;display:flex;align-items:center;gap:9px;color:#ffdbba;font:10px var(--mono);font-variant-numeric:tabular-nums;text-shadow:0 2px 9px #000}
+.track{display:block;height:2px;flex:1;background:#ba87704f;overflow:hidden}.track i{display:block;width:var(--position,0%);height:100%;background:#ffd0a0;box-shadow:0 0 8px #ffa388}
+.screen[data-view="experiment"] ~ .chrono{visibility:hidden}
+.stage-label{position:absolute;z-index:1;bottom:1%;font:9px var(--mono);letter-spacing:.06em;color:#ffd9c396;text-shadow:0 1px 6px #000;pointer-events:none}.left-label{left:1.5%}.right-label{right:1.5%}
+.understage{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:11px 1px 0;color:var(--muted);font-size:11px;min-height:61px}.counter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.counter strong{color:var(--orange);font:700 29px/.85 var(--mono);letter-spacing:-.1em}.counter .counter-caption{color:#f7d7c3}.seatmark{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 9px #f9728d}.subcount{text-align:right}.seat-note{font-size:inherit;color:inherit}
+#choice{margin-top:12px;min-width:0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:255px}.choices .btn{justify-content:space-between}
+.choice-label{font-size:11px;color:#eac6c9;display:block;min-height:30px;line-height:1.35;margin:0 0 5px}.key{font:15px var(--mono);color:#ffbbb2}
+.readout{grid-column:1/-1;margin-top:1px;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(195px,.34fr) minmax(0,1fr);gap:clamp(22px,3.2vw,57px)}
+.readout h2{font:700 clamp(24px,3.1vw,44px)/1.02 var(--serif);letter-spacing:-.04em;margin:0 0 12px}.readout p{font-size:13px;color:var(--muted);line-height:1.65;margin:8px 0 0}.readout strong.verdict{display:block;color:#ffe3bc;font-weight:750;margin-top:12px;font-size:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:13px}.metric{border:1px solid #785063;background:#2b1d2e;padding:14px 15px;border-radius:8px;min-width:0}.metric h3{color:var(--text);font-size:13px;margin:0 0 13px;font-weight:700}.metric .delta{margin-top:11px;color:#ffd0ab;font-size:11px}.metric-line{display:grid;grid-template-columns:31px 1fr 60px;gap:5px;align-items:center;font-size:11px;color:#d9b9c3;margin:7px 0}.metric-line i{height:6px;background:#57384d;border-radius:3px;overflow:hidden}.metric-line i b{display:block;width:var(--v);height:100%;background:#ff9d9e;border-radius:3px;animation:grow .75s cubic-bezier(.14,.74,.33,1) both;transform-origin:left}
+.metric-line.real i b{background:#ffc081;animation-delay:.1s}.metric-line strong{text-align:right;font:700 14px var(--mono);color:#ffe6d4}#five-metric{background:linear-gradient(142deg,#472a3a,#2b1d2e);border-color:#d18b9a}#five-metric .delta{font-weight:750}
+.case-viz{display:grid;gap:7px}.sequence{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:8px 12px;border:1px solid #72546a;border-radius:7px;color:#cdb8cc;background:#291d2d;font-size:12px}
+.sequence.current{border-color:#e6adc1;background:#462c43;color:#fff0dd;animation:select .45s ease-out}.sequence .outcome{margin-left:auto;color:#e1c5ff;font-weight:750}.slots{display:flex;gap:5px;align-items:center}.slots b{padding:4px 8px;background:#5e415a;border-radius:3px;font-size:13px;color:#fff2df}.sequence.current .slots b:first-child{background:var(--lav);color:#2e1e3a}.scope{grid-column:1/-1;color:#cfb2c4!important}
+.experiment-tag{color:var(--lav);font-size:11px;letter-spacing:.07em;margin:0 0 8px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes select{from{background:#755064}}
+@media(max-width:750px){
+.top{height:53px;padding-inline:13px 107px}.vt span{font-size:10px}.series{font-size:9px}.hall{display:flex;flex-direction:column;gap:14px;padding:14px 12px 30px}.info,.stage,.readout{width:100%}.info{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:0}.eyebrow{grid-column:1;align-self:end;font-size:9px}.eyebrow::before{width:11px}.info h1{grid-row:2;margin:6px 0 2px;font-size:clamp(34px,8.7vw,55px);line-height:1.04}.info h1 br,.eng,.quick{display:none}.ticket{grid-row:1/4;grid-column:2;min-height:53px;width:auto;padding:7px 10px;gap:5px}.ticket-code{font-size:7px}.ticket small{font-size:10px}.ticket-no{font-size:27px;padding-left:5px}.intro{grid-column:1/-1;font-size:11px;margin:5px 0 8px;max-width:none}.actions{grid-column:1/-1}.btn{font-size:12px;min-height:41px}.theater{aspect-ratio:.79}.screen{top:4.5%;height:43%;left:10%;width:80%}.chrono{top:48.4%;left:10%;width:80%;font-size:9px}.film-label{font-size:8px;left:5px;bottom:6px}.stage-label{font-size:7px}.subcount{font-size:9px}.understage{min-height:42px;padding-top:4px}.counter{gap:6px;font-size:10px}.counter strong{font-size:22px}.readout{display:grid;grid-template-columns:1fr;gap:12px;padding-top:15px}.metric{padding:10px 8px}.metric-line{grid-template-columns:26px 1fr 51px;gap:3px;font-size:10px}.metric-line strong{font-size:12px}.metric .delta{font-size:10px}.metrics{gap:7px}#choice{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;margin-top:7px}.choice-label{margin:0;min-height:0}.choices{gap:4px}.choices .btn{min-height:35px;padding:3px 6px}.key{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#readMore{display:block;cursor:pointer;border:0;border-top:1px solid var(--line);padding:14px 0 5px;margin:12px 0 0;color:var(--orange);background:none;font-size:13px;text-align:left;font-weight:650}#readMore b{color:var(--text);font:600 clamp(18px,1.7vw,32px) var(--mono);letter-spacing:-.06em;display:block;margin-bottom:6px}#readMore:hover{color:white} @media(max-width:750px){#readMore{grid-column:1/-1;width:100%;margin:8px 0 0;padding:8px 0 0;display:flex;align-items:center;justify-content:space-between;font-size:12px}#readMore b{font-size:15px;margin:0}}@media(max-width:360px){.series{display:none}}
+</style>
+<style>.vtIndexOpen{overflow:hidden!important}.top .series{margin-right:40px}body{--vtY:14px;--vtBg:#fffdeb;--vtFg:#171617}@media(max-width:760px){.top .series{margin-right:0}body{--vtY:9px;--vtX:12px}}</style><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/audience.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="百人试映厅 · VT"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="audience" data-nav-tone="dark">
+<header class="top">
+  <a class="vt" href="index.html#work" aria-label="VT，返回展厅"><b>VT</b><span>← 返回展厅</span></a>
+  <span class="series">EP02 / 05 SEC</span>
+</header>
+<main class="hall">
+  <section class="info" aria-labelledby="title">
+    <div class="eyebrow">模拟观众　/　与真实留存对照</div>
+    <h1 id="title">百人<br>试映厅</h1>
+    <p class="eng" lang="en">The Screening Room</p>
+    <div class="ticket" aria-label="第101席入场券"><div><div class="ticket-code">ADMIT ONE</div><small>你的座位</small></div><b class="ticket-no">101</b></div>
+    <p class="intro">100 席已就座。看完这五秒，或者随时划走。</p>
+    <div class="actions">
+      <button class="btn primary" id="start" type="button"><span id="start-label">开映</span><span aria-hidden="true">▶</span></button>
+      <button class="btn" id="swap" type="button"><span aria-hidden="true">⇄</span><span id="swap-label">换序实验</span></button>
+    </div>
+    <div class="quick" id="quick">历史数据回放 · 100 席是模拟示意</div>
+    <button type="button" id="readMore" hidden></button>
+    <div id="choice" hidden>
+      <span class="choice-label" id="choice-label">在银幕上滑动，或按键选择。</span>
+      <div class="choices" role="group" aria-labelledby="choice-label">
+        <button class="btn" id="stay" type="button" aria-pressed="false">留下 <span class="key" aria-hidden="true">↓</span></button>
+        <button class="btn" id="leave" type="button" aria-pressed="false">划走 <span class="key" aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="stage" aria-label="银幕和 100 个模拟座席">
+    <div class="theater" id="theater">
+      <canvas id="room" aria-hidden="true"></canvas>
+      <div class="screen" id="screen" data-view="ready">
+        <div class="wash" aria-hidden="true"></div>
+        <video id="film" src="assets/sample.mp4" poster="assets/sample.jpg" playsinline preload="metadata" aria-label="EP02 开场五秒"></video>
+        <div class="slate" aria-hidden="true"><small id="slate-over">今夜试映</small><strong id="slate-number">EP02</strong><span id="slate-under">开映后，银幕照亮观众席</span></div>
+        <span class="film-label" aria-hidden="true">EP02</span>
+        <button type="button" id="sound" aria-pressed="false" aria-label="静音">声音开</button>
+      </div>
+      <div class="chrono" aria-hidden="true"><span id="clock">0.0</span><span class="track" id="track"><i></i></span><span>5.0 秒</span></div>
+      <span class="stage-label left-label">A—J</span>
+      <span class="stage-label right-label">10 × 10</span>
+    </div>
+    <div class="understage">
+      <span class="counter"><i class="seatmark" aria-hidden="true"></i><strong id="seat-count">100</strong><span class="counter-caption" id="seat-caption">模拟席在座</span></span>
+      <span class="subcount" id="seat-note">点一位观众，看看谁会回头</span>
+    </div>
+  </section>
+  <section class="readout" id="history" aria-labelledby="history-title" hidden>
+    <div><h2 id="history-title">五秒过后</h2><p id="personal"></p><strong class="verdict" id="verdict" hidden>只用来挑值得试剪的镜头。</strong></div>
+    <div class="metrics">
+      <article class="metric" id="two-metric" aria-label="2 秒跳出率">
+        <h3>2 秒跳出率</h3>
+        <div class="metric-line"><span>模拟</span><i aria-hidden="true"><b style="--v:29%"></b></i><strong>29%</strong></div>
+        <div class="metric-line real"><span>实测</span><i aria-hidden="true"><b style="--v:28.65%"></b></i><strong>28.65%</strong></div>
+        <div class="delta">相差 0.35 个百分点</div>
+      </article>
+      <article class="metric" id="five-metric" aria-label="5 秒完播率" hidden>
+        <h3>5 秒完播率</h3>
+        <div class="metric-line"><span>模拟</span><i aria-hidden="true"><b style="--v:64%"></b></i><strong>64%</strong></div>
+        <div class="metric-line real"><span>实测</span><i aria-hidden="true"><b style="--v:38.20%"></b></i><strong>38.20%</strong></div>
+        <div class="delta">相差 25.8 个百分点</div>
+      </article>
+    </div>
+  </section>
+  <section class="readout" id="experiment" aria-labelledby="experiment-title" hidden>
+    <div><div class="experiment-tag">独立于 EP02 首轮回看</div><h2 id="experiment-title">只换次序，结果全翻</h2><p>3 条片 × 每条 500 对</p><strong class="verdict">只用来挑值得试剪的镜头。</strong></div>
+    <div class="case-viz">
+      <div class="sequence" id="watch-first"><div class="slots"><b>看</b><span aria-hidden="true">→</span><b>划</b></div><span>看在前</span><strong class="outcome">全偏看</strong></div>
+      <div class="sequence" id="skip-first"><div class="slots"><b>划</b><span aria-hidden="true">→</span><b>看</b></div><span>划在前</span><strong class="outcome">全偏划</strong></div>
+      <p class="scope">其余条件不变，1,500 组配对结果全部反转。限于当次本地 Qwen3-0.6B 的题面和读分方式。座席仅演示次序效应。</p>
+    </div>
+  </section>
+  <div id="announce" class="sr" role="status" aria-live="polite"></div>
+</main>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const theater = $("theater");
+const room = $("room");
+const ctx = room.getContext("2d");
+const set = (id, value) => { $(id).textContent = value; };
+const scene = document.createElement("canvas");
+const base = scene.getContext("2d");
+// Mean RGB sampled from the supplied clip at 5 Hz. File URLs can block canvas readback.
+const projectionFrames = [
+  [158,147,144],[160,150,148],[155,146,145],[154,142,141],[155,142,141],
+  [158,144,143],[158,144,143],[157,144,142],[157,144,143],[157,144,143],
+  [156,144,142],[156,143,142],[157,144,143],[159,146,144],[160,147,145],
+  [158,146,144],[161,150,149],[161,150,148],[161,150,149],[160,150,149],
+  [162,150,148],[163,151,150],[168,157,155],[168,160,158],[175,167,165]
+];
+const film = $("film");
+const screen = $("screen");
+const start = $("start");
+const swap = $("swap");
+const choice = $("choice");
+const history = $("history");
+const experiment = $("experiment");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const compact = matchMedia("(max-width:750px)");
+const clamp = value => Math.max(0, Math.min(1, value));
+const ease = value => {
+  const p = clamp(value);
+  return p * p * (3 - 2 * p);
+};
+let width = 0, height = 0, seats = [], dust = [];
+let mode = "ready", frame = 0, lastPaint = 0, caseBegan = 0, elapsed = 0;
+let light = [245,168,145], brightness = .49;
+let vote = null, counted = 100, twoReported = false, watchFirst = true, playToken = 0;
+let muted = false, gesture = null, endAge = 0, activeUntil = 0, selectedSeat = null, peekedSeat = null;
+
+function random(initial) {
+  let seed = initial;
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+const colors = {
+  hair: [["#432737","#bd775b"],["#392531","#b1685f"],["#201e33","#676998"],["#532e31","#f79d6b"],["#2e243f","#b693bc"],["#67424a","#b68a80"],["#2b2636","#746679"],["#734333","#e9a581"]],
+  skin: [["#ac6566","#e9a18c"],["#7e4b54","#c67c70"],["#cd8373","#ffc4a0"],["#bf7264","#eeab86"],["#925255","#da8d7b"]],
+  coat: [["#4d3a66","#9481b4"],["#814654","#e39891"],["#3d4b67","#93a5ba"],["#79524e","#e6af80"],["#4d545f","#8eaaa1"],["#64404a","#cb8580"],["#4a354f","#a47caa"],["#695668","#c19cae"]],
+  hat: [["#a484ae","#e4b9cb"],["#b6656a","#f9a99b"],["#536a81","#9eb7bc"],["#997254","#ecca9f"]]
+};
+const rand = random(83);
+const people = Array.from({length:100}, (_, id) => ({
+  id, hair:colors.hair[id % colors.hair.length], skin:colors.skin[Math.floor(rand() * colors.skin.length)],
+  coat:colors.coat[Math.floor(rand() * colors.coat.length)], hat:colors.hat[Math.floor(rand() * colors.hat.length)],
+  style:(id + Math.floor(id / 9)) % 12, collar:Math.floor(rand() * 4), phase:rand() * Math.PI * 2,
+  turn:5 + rand() * 9, tilt:(rand()-.5)*.19, height:.93+rand()*.14, width:.89+rand()*.17,
+  rank:rand(), cue:Infinity
+}));
+const exits = [...people].sort((a,b) => a.rank-b.rank);
+exits.forEach((person, rank) => {
+  if (rank < 29) person.cue = .63 + (rank / 28) * 1.37;
+  else if (rank < 36) person.cue = 2.6 + (rank-29) * .38;
+});
+
+function shape(painter, path, fill, edge, weight) {
+  if (fill) {
+    painter.fillStyle = fill;
+    painter.fill(path);
+  }
+  if (edge) {
+    painter.strokeStyle = edge;
+    painter.lineWidth = weight;
+    painter.stroke(path);
+  }
+}
+
+const outline = definition => new Path2D(definition);
+const body = outline("M-24 2 Q-24 -12 -18 -17 Q-13 -21 -6 -22 L6 -22 Q14 -21 20 -16 Q24 -11 24 2 Z");
+const neck = outline("M-7 -32 Q-6 -26 -8 -21 Q0 -16 8 -21 Q6 -27 7 -32 Z");
+const skull = outline("M-4 -60 Q-21 -59 -19 -42 Q-18 -34 -15 -30 Q-11 -27 0 -26 Q11 -26 15 -32 Q20 -37 19 -46 Q18 -59 6 -60 Z");
+const hair = [
+  "M0 -27 C-8 -27 -12 -32 -16 -36 C-19 -38 -22 -43 -20 -47 C-24 -54 -17 -61 -12 -60 C-8 -66 -1 -63 2 -62 C9 -65 16 -61 17 -57 C23 -55 24 -47 20 -43 C21 -37 16 -35 13 -35 C9 -33 8 -28 0 -27Z",
+  "M0 -28 C-4 -33 -10 -27 -13 -34 C-21 -33 -22 -41 -20 -43 C-26 -46 -23 -53 -19 -54 C-20 -60 -13 -64 -10 -60 C-8 -66 0 -67 4 -62 C10 -65 16 -62 17 -57 C25 -56 25 -50 22 -46 C24 -43 22 -36 16 -35 C12 -31 8 -31 0 -28Z",
+  "M1 -29 C-5 -34 -14 -32 -17 -39 C-23 -42 -21 -55 -17 -57 C-13 -62 -1 -64 7 -61 C15 -63 23 -53 20 -45 C20 -38 15 -35 11 -33 Q6 -30 1 -29Z",
+  "M-1 -28 C-8 -26 -15 -32 -16 -36 C-22 -37 -23 -47 -19 -51 C-22 -54 -19 -60 -12 -60 C-11 -65 -6 -66 -1 -62 C5 -68 10 -63 12 -61 C20 -61 23 -54 20 -51 C25 -47 23 -40 18 -38 C19 -33 12 -27 8 -31Z",
+  "M0 -28 C-4 -27 -14 -30 -15 -37 C-21 -43 -22 -54 -16 -58 Q-11 -65 3 -62 C10 -63 21 -59 21 -48 Q22 -38 16 -34 Q11 -29 0 -28Z",
+  "M0 -24 Q-6 -24 -12 -32 C-17 -26 -21 -29 -20 -37 C-24 -41 -22 -47 -19 -48 C-22 -58 -13 -63 -6 -63 Q7 -66 17 -58 Q24 -52 19 -45 Q22 -37 19 -30 Q14 -23 9 -30 Q7 -24 0 -24Z",
+  "M0 -28 C-8 -28 -19 -36 -20 -45 Q-25 -53 -16 -57 Q-14 -64 -5 -62 Q1 -68 5 -63 Q13 -65 16 -58 Q25 -56 21 -47 C24 -41 20 -33 10 -31Z",
+  "M0 -27 Q-9 -26 -16 -36 Q-23 -42 -20 -52 C-18 -61 -8 -65 0 -63 C9 -64 19 -60 21 -52 Q23 -42 14 -34 Q6 -29 0 -27Z"
+].map(outline);
+const bun = outline("M-12 -57 C-16 -61 -13 -70 -9 -72 Q-2 -76 5 -72 C13 -72 16 -64 12 -58 Q0 -53 -12 -57Z");
+const pony = outline("M8 -49 C14 -54 24 -48 24 -40 C28 -35 22 -19 15 -17 C17 -24 11 -28 11 -32 Q11 -42 8 -49Z");
+const beanie = outline("M-21 -43 C-24 -55 -17 -65 -7 -66 C7 -72 21 -62 22 -49 L20 -43 Q1 -47 -21 -42Z");
+const hatLoop = outline("M-22 -46 C-11 -44 10 -48 21 -47 L24 -41 C14 -37 -12 -38 -22 -40Z");
+const cap = outline("M-22 -45 Q-19 -62 -8 -65 Q9 -68 18 -56 Q22 -52 20 -46 C9 -42 -8 -43 -22 -45Z");
+const capBand = outline("M-22 -47 Q-8 -42 20 -47 L22 -42 Q7 -38 -22 -42Z");
+const hood = outline("M-18 -39 Q-25 -47 -21 -57 C-12 -69 5 -68 14 -63 C23 -59 25 -49 21 -40 Q16 -28 7 -28 L6 -23 Q0 -20 -6 -23 L-8 -29 Q-14 -29 -18 -39Z");
+const hairThreads = [
+  "M-13 -53 Q-16 -46 -9 -41 M-5 -56 Q-10 -47 -3 -40 M4 -55 Q7 -49 4 -45 M11 -52 Q17 -46 12 -41",
+  "M-14 -49 Q-19 -45 -12 -44 Q-7 -43 -12 -39 M-7 -56 Q-14 -53 -5 -50 Q1 -46 -6 -44 M6 -55 Q13 -52 7 -49 M14 -44 Q18 -40 12 -37",
+  "M-13 -55 Q4 -59 13 -49 Q16 -44 11 -38 M-15 -50 Q-6 -54 1 -47 Q7 -42 1 -36 M-14 -44 Q-10 -48 -6 -41",
+  "M-14 -54 Q-8 -58 -9 -52 Q-13 -49 -9 -46 M-3 -56 Q4 -60 5 -54 Q3 -49 8 -48 M11 -56 Q17 -54 14 -50 M9 -44 Q5 -43 7 -38",
+  "M-13 -55 Q-4 -60 12 -54 M-15 -49 Q-5 -55 12 -48 Q18 -44 14 -40 M-13 -44 Q-3 -48 4 -43 Q9 -40 7 -35",
+  "M-13 -53 Q-16 -45 -13 -37 M-5 -55 Q-11 -43 -7 -34 M4 -56 Q8 -46 5 -36 M11 -53 Q16 -46 13 -39",
+  "M-12 -55 Q-16 -50 -9 -48 Q-3 -44 -9 -41 M-3 -55 Q4 -59 5 -53 M8 -48 Q15 -48 11 -43 Q10 -41 8 -40",
+  "M-11 -54 Q-18 -48 -12 -39 M-2 -56 Q-9 -48 -4 -37 M7 -55 Q5 -48 9 -43 M15 -50 Q17 -46 14 -41"
+].map(outline);
+const collars = [
+  outline("M-16 -18 Q0 -2 16 -18 Q7 -24 0 -18 Q-6 -23 -16 -18Z"),
+  outline("M-12 -19 L-9 -23 Q0 -17 10 -22 L14 -17 Q0 -9 -12 -19Z"),
+  outline("M-14 -18 Q0 -19 14 -16 L8 -13 L0 -16 L-6 -10Z"),
+  outline("M-11 -21 Q0 -16 11 -21 L9 -17 Q0 -12 -9 -17Z")
+];
+const back = outline("M-23 -2 Q-24 -13 -17 -15 Q0 -19 17 -15 Q24 -13 23 -2 L21 6 Q0 9 -21 6Z");
+const seam = outline("M-19 -8 Q0 -13 19 -8");
+const vacantTrim = outline("M-11 -3 Q0 0 11 -3");
+const shoulderTrim = outline("M-21 -3 Q-21 -12 -13 -17 M21 -3 Q21 -12 13 -17");
+const hoodTrim = outline("M-17 -47 Q-19 -57 -10 -61 Q1 -67 13 -59 Q19 -55 18 -45 M-8 -30 Q0 -26 9 -29");
+const hoodStitch = outline("M-14 -50 Q-13 -60 -4 -60 Q3 -63 10 -57 M0 -60 Q-3 -49 0 -31 M-9 -52 Q-10 -47 -8 -40");
+const arms = outline("M-28 -3 Q-25 -4 -22 -3 L-22 4 L-28 5Z M22 -3 Q25 -4 28 -3 L28 5 L22 4Z");
+const dustSeed = random(1856);
+dust = Array.from({length:33}, () => ({x:dustSeed(),y:dustSeed(),radius:.4+dustSeed()*1.2,phase:dustSeed()*7}));
+
+function line(painter, ax, ay, bx, by, color, weight=1) {
+  painter.beginPath();
+  painter.moveTo(ax, ay); painter.lineTo(bx, by);
+  painter.strokeStyle = color; painter.lineWidth = weight; painter.stroke();
+}
+function polygon(painter, points, fill) {
+  painter.beginPath();
+  points.forEach(([x,y], index) => index ? painter.lineTo(x,y) : painter.moveTo(x,y));
+  painter.closePath();
+  painter.fillStyle = fill; painter.fill();
+}
+function oval(painter, x,y,rx,ry,fill) {
+  painter.beginPath(); painter.ellipse(x,y,rx,ry,0,0,2*Math.PI);
+  painter.fillStyle = fill; painter.fill();
+}
+function vertical(painter, y1, y2, top, bottom) {
+  const g = painter.createLinearGradient(0,y1,0,y2);
+  g.addColorStop(0,top); g.addColorStop(1,bottom); return g;
+}
+function resize() {
+  const bounds = theater.getBoundingClientRect();
+  width = bounds.width;
+  height = bounds.height;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  for (const surface of [room, scene]) {
+    surface.width = Math.round(width * ratio);
+    surface.height = Math.round(height * ratio);
+    surface.getContext("2d").setTransform(ratio,0,0,ratio,0,0);
+  }
+  seats = people.map(person => {
+    const row = Math.floor(person.id/10), col = person.id % 10;
+    const depth = row/9, stretch = depth ** 1.15;
+    const spacing = width * ((compact.matches ? .052 : .051) + stretch * (.079-(compact.matches ? .052 : .051)));
+    const shift = col - 4.5 + (col > 4 ? .57 : -.57);
+    const y = height * (.621 + stretch * .348 - .007 * Math.abs(shift)/5);
+    const x = width * .5 + shift * spacing + (row % 2 ? .13 : -.13) * spacing;
+    const sy = Math.max(spacing/61,height*(.00043+stretch*.00021));
+    return {person,row,col,x,y,sx:spacing/60,sy};
+  });
+  paintBackdrop();
+  animateFor(mode === "ready" ? 18000 : 1000);
+}
+
+function paintBackdrop() {
+  const w = width, h = height;
+  base.fillStyle = vertical(base,0,h,"#170f1e","#271623"); base.fillRect(0,0,w,h);
+  const wall = base.createRadialGradient(w*.5,h*.24,2,w*.5,h*.24,w*.59);
+  wall.addColorStop(0,"#967280"); wall.addColorStop(.52,"#543348"); wall.addColorStop(1,"#1d1123");
+  base.fillStyle = wall; base.fillRect(0,0,w,h*.56);
+  base.fillStyle = vertical(base,h*.47,h,"#634152","#271626");
+  base.fillRect(0,h*.47,w,h*.53);
+  for (const side of [1,-1]) {
+    base.save();
+    if (side < 0) {base.translate(w,0);base.scale(-1,1);}
+    const wallFace = base.createLinearGradient(0,0,w*.21,h*.22);
+    wallFace.addColorStop(0,"#38202f"); wallFace.addColorStop(.42,"#775063"); wallFace.addColorStop(1,"#31182d");
+    polygon(base,[[0,0],[w*.167,0],[w*.243,h*.54],[0,h*.77]],wallFace);
+    for (let i=0;i<9;i++) {
+      const offset=i*.016;
+      const fold=base.createLinearGradient(w*offset,0,w*(offset+.043),h*.16);
+      fold.addColorStop(0,"#191021bc");fold.addColorStop(.46,"#c2878a65");fold.addColorStop(.57,"#c2878a55");fold.addColorStop(1,"#20132300");
+      base.beginPath();base.moveTo(w*offset,0);
+      base.bezierCurveTo(w*(offset+.013),h*.13,w*(offset-.036),h*.37,w*(offset+.095),h*.595);
+      base.lineTo(w*(offset+.11),h*.574);
+      base.bezierCurveTo(w*(offset+.018),h*.33,w*(offset+.039),h*.17,w*(offset+.017),0);
+      base.closePath();base.fillStyle=fold;base.fill();
+    }
+    polygon(base,[[0,h*.759],[w*.223,h*.551],[w*.235,h*.56],[0,h*.804]],"#b1746469");
+    for(let i=0;i<6;i++){
+      const x=w*(.009+i*.031),y=h*(.755-i*.032);
+      const glow=base.createRadialGradient(x,y,0,x,y,w*.022);
+      glow.addColorStop(0,"#ffc88d9f");glow.addColorStop(.2,"#ed87664c");glow.addColorStop(1,"#ed876600");
+      oval(base,x,y,w*.023,w*.023,glow);
+      oval(base,x,y,Math.max(1.5,w*.0024),Math.max(.75,w*.0012),"#ffbe91");
+    }
+    base.restore();
+  }
+  const carpet = vertical(base,h*.52,h,"#805568","#402638");
+  polygon(base,[[w*.457,h*.528],[w*.543,h*.528],[w*.556,h],[w*.444,h]],carpet);
+  line(base,w*.458,h*.526,w*.444,h,"#d99b8a6e",1);
+  line(base,w*.542,h*.526,w*.556,h,"#d99b8a6e",1);
+  for(let i=0;i<10;i++){
+    const y=seats[i*10].y+height*.01;
+    const lip=width*(.044+i*.0014);
+    line(base,width*.5-lip,y,width*.5+lip,y,"#e8a7847a",Math.max(.8,width*.0012));
+    line(base,width*.5-lip,y+height*.003,width*.5+lip,y+height*.003,"#241523c0",Math.max(1,width*.0018));
+    const gold=base.createRadialGradient(width*.5,y,0,width*.5,y,width*.05);
+    gold.addColorStop(0,"#f3a17648");gold.addColorStop(1,"#f3a17600");
+    oval(base,width*.5,y,lip*.78,height*.012,gold);
+  }
+  const grain = random(623);
+  for(let i=0;i<width*height/23;i++){
+    base.fillStyle = grain()>.5 ? "#ffcda015" : "#12091628";
+    base.fillRect(grain()*width,grain()*height,grain()*1.4+.4,grain()*1.2+.3);
+  }
+}
+
+function projected(rgb, alpha) {
+  return "rgba("+rgb.map(Math.round).join(",")+","+alpha+")";
+}
+function updateLight() {
+  if(mode==="play" || mode==="results"){
+    const position=Math.min(projectionFrames.length-1,elapsed*5);
+    const first=projectionFrames[Math.floor(position)];
+    const second=projectionFrames[Math.ceil(position)];
+    const mix=position-Math.floor(position);
+    const mean=first.map((value,i)=>value+(second[i]-value)*mix);
+    const luminous=(mean[0]*.21+mean[1]*.72+mean[2]*.07)/255;
+    brightness=.30+Math.max(0,luminous-.52)*2.7;
+    light=mean.map((value,i)=>Math.max(0,Math.min(255,value*1.53+(i===2?0:-13))));
+  } else if(mode==="experiment"){
+    light=watchFirst?[221,174,246]:[255,152,193]; brightness=.5;
+  } else {
+    light=[255,175,153]; brightness=.46;
+  }
+}
+
+function chair(seat, y, bounce, covered) {
+  ctx.save(); ctx.translate(seat.x,y); ctx.scale(seat.sx,seat.sy);
+  if(bounce) ctx.transform(1,0,0,1+bounce*.38,0,bounce*3);
+  shape(ctx,arms,"#593044","#b87d75",.8);
+  shape(ctx,back,vertical(ctx,-17,8,covered ? "#a05b65" : "#724557","#3b2237"),covered ? "#b97578" : "#a46b70",.8);
+  shape(ctx,seam,null,projected(light,.34+brightness*.25),.95);
+  if (!covered) {
+    shape(ctx,vacantTrim,null,"#b882881f",1);
+  }
+  ctx.restore();
+}
+
+function character(seat, x, y, time, standing, shrink, walking, turned) {
+  const p=seat.person;
+  const trace=p.style<8?p.style:p.style%8;
+  const turnWave = Math.max(0, Math.sin(time*.67/p.turn+p.phase)) ** 9;
+  const turn = turned ? (p.id%2 ? .95 : -.95) : (reduceMotion.matches ? 0 : turnWave*(p.id%2 ? -1 : 1));
+  const bob = reduceMotion.matches ? 0 : Math.sin(time*2.1+p.phase)*.8;
+  const stride = walking ? Math.sin(time*18+p.phase) : 0;
+  ctx.save();
+  ctx.translate(x, y + (bob+stride)*seat.sy);
+  ctx.scale(seat.sx*p.width*shrink,seat.sy*p.height*shrink);
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  if (standing) {
+    const legA = -7+stride*3, legB = 7-stride*3;
+    line(ctx,legA,-1,legA+stride*5,20,"#33263c",7);
+    line(ctx,legB,0,legB-stride*5,20,"#423047",7);
+    line(ctx,legA+stride*5,20,legA+2+stride*5,21,"#a27372",3);
+    line(ctx,legB-stride*5,20,legB+2-stride*5,21,"#a27372",3);
+  }
+  const coat=vertical(ctx,-24,8,p.coat[1],p.coat[0]);
+  shape(ctx,body,coat,"#2a1b2e",1.8);
+  shape(ctx,shoulderTrim,null,projected(light,.3+brightness*.25),1);
+  shape(ctx,neck,vertical(ctx,-32,-17,p.skin[1],p.skin[0]),"#623742",.9);
+  shape(ctx,collars[p.collar],p.collar===0?p.coat[0]:p.coat[1],"#332338",.9);
+  ctx.translate(turn*3.2,0); ctx.rotate(p.tilt+turn*.19+stride*.05);
+  const head = vertical(ctx,-61,-26,p.skin[1],p.skin[0]);
+  oval(ctx,-18+turn*2,-39,3.9+Math.max(0,-turn),5.4,head);
+  oval(ctx,18+turn*2,-39,3.8+Math.max(0,turn),5.2,head);
+  shape(ctx,skull,head,"#4f2b38",1.1);
+  if(Math.abs(turn)>.38){
+    oval(ctx,Math.sign(turn)*19.2,-38.5,1.55,2.3,p.skin[0]);
+    oval(ctx,Math.sign(turn)*18.9,-35.8,1.15,1.1,"#ffc79d");
+  }
+  const hairTone=vertical(ctx,-65,-28,p.hair[1],p.hair[0]);
+  if(p.style===2||p.style===4){
+    shape(ctx,p.style===2?bun:pony,hairTone,"#422b3d",1.4);
+    shape(ctx,p.style===2?outline("M-8 -68 Q-2 -72 7 -67"):outline("M17 -44 Q23 -43 18 -31"),null,projected(light,.35),1);
+  }
+  if (p.style===11) {
+    shape(ctx,hood,coat,"#493048",1.6);
+    shape(ctx,hoodTrim,null,projected(light,.56),1.2);
+    shape(ctx,hoodStitch,null,projected(light,.31),1.1);
+  } else {
+    shape(ctx,hair[trace],hairTone,"#3c2435",1.3);
+    shape(ctx,hair[trace],null,projected(light,.25+brightness*.38),.82);
+    shape(ctx,hairThreads[trace],null,projected(light,.24+brightness*.24),1.05);
+  }
+  if(p.style===8){
+    shape(ctx,beanie,vertical(ctx,-66,-43,p.hat[1],p.hat[0]),"#56384d",1.3);
+    shape(ctx,hatLoop,p.hat[1],"#5e3a4b",1);
+    shape(ctx,outline("M-14 -52 Q-15 -57 -9 -62 M-5 -53 Q-6 -60 -1 -64 M4 -53 Q8 -60 8 -64 M12 -51 Q17 -56 14 -59"),null,"#ffd2b37b",1.1);
+  } else if(p.style===9){
+    shape(ctx,cap,vertical(ctx,-65,-41,p.hat[1],p.hat[0]),"#66454e",1.3);
+    shape(ctx,capBand,p.hat[0],"#704b55",1);
+    shape(ctx,outline("M-15 -49 Q-13 -59 -4 -64 M8 -61 Q13 -55 13 -49"),null,projected(light,.53),1.05);
+  } else if(p.style===10){
+    shape(ctx,outline("M-14 -55 Q-6 -64 11 -55"),null,p.hat[1],2.5);
+    oval(ctx,13,-55,3.1,2.8,"#ffd19e");
+    oval(ctx,16,-56.5,2.9,2.7,p.hat[1]);
+  }
+  ctx.restore();
+}
+
+function paint(now) {
+  frame = 0;
+  if (!width || !height) return;
+  const active = mode==="play" || now<activeUntil;
+  if(active && now-lastPaint < 32){request();return;}
+  lastPaint = now;
+  const time=reduceMotion.matches?0:now/1000;
+  const age=(now-caseBegan)/1000;
+  if(mode==="play" && film.readyState>=2) elapsed=Math.min(5,film.currentTime);
+  updateLight();
+  ctx.clearRect(0,0,width,height);
+  ctx.drawImage(scene,0,0,width,height);
+  const glow = ctx.createLinearGradient(0,height*.41,0,height);
+  glow.addColorStop(0,projected(light,.22+brightness*.22));
+  glow.addColorStop(.47,projected(light,.087+brightness*.08));glow.addColorStop(1,projected(light,.015));
+  polygon(ctx,[[width*.16,height*.40],[width*.84,height*.40],[width*.95,height],[width*.05,height]],glow);
+  for(const d of dust){
+    const y=(d.y+time*.016)%1;
+    oval(ctx,width*(.23+(d.x-.15)*(.55+y*.1)),height*(.515+y*.36),d.radius*.68,d.radius,projected(light,.15+Math.sin(time+d.phase)**2*.23));
+  }
+  const motion= !reduceMotion.matches;
+  const playback = mode==="play"||mode==="results";
+  const animTime = mode==="results" ? 5+Math.min(.62,(now-endAge)/1000) : elapsed;
+  let visible=0;
+  const walkers=[];
+  for (const seat of seats) {
+    const cue=seat.person.cue;
+    const change=(seat.row*.035+Math.abs(seat.col-4.5)*.017);
+    const release= mode==="experiment" && !watchFirst ? caseBegan : 0;
+    const moment=playback?animTime-cue : (release ? age-change-.18 : -1);
+    const isOut=moment>=0;
+    const entering=mode==="experiment" && watchFirst && motion && age<.47+change;
+    const lift=entering ? ease(1-(age-change)/.43) : (isOut && motion ? ease(moment/.14)*(1-ease((moment-.24)/.75)) : 0);
+    const walking=isOut&&motion&&moment>.10&&moment<.92;
+    const moving=entering || walking;
+    const occupants=!isOut&&!entering;
+    if((playback && elapsed<cue+.000001) || (!playback && (mode!=="experiment"||watchFirst))) visible++;
+    if (occupants || (isOut && motion && moment<.14) || (entering && lift<.3)){
+      character(seat,seat.x,seat.y-lift*height*.024,time,lift>.5,1,false,selectedSeat===seat.person.id||peekedSeat===seat.person.id);
+    }
+    chair(seat,seat.y,isOut&&motion&&moment<.58 ? Math.sin(moment*19)*Math.exp(-moment*6)*.33 : 0,occupants);
+    if(moving && (walking || lift>=.3)){
+      const p=walking?ease((moment-.09)/.83):ease(1-(age-change)/.45);
+      const lane=width*(seat.col<5?.475:.525);
+      const x=seat.x+(lane-seat.x)*p;
+      const y=seat.y-lift*height*.025-height*.047*p;
+      walkers.push({seat,x,y,p,walking});
+    }
+  }
+  walkers.sort((a,b)=>a.y-b.y);
+  for(const actor of walkers){
+    ctx.globalAlpha=1-ease((actor.p-.77)/.23);
+    character(actor.seat,actor.x,actor.y,time,true,1-actor.p*.33,actor.walking,false);
+  }
+  ctx.globalAlpha=1;
+  if(playback){
+    if(elapsed>=2&&!twoReported) showTwo();
+    if (mode==="play") {
+      set("clock",elapsed.toFixed(1));
+      $("track").style.setProperty("--position",elapsed*20+"%");
+      updateCount(elapsed>=2 && elapsed<2.6 ? 71 : visible);
+    }
+  }
+  if(active || (!reduceMotion.matches&&now<activeUntil)) request();
+}
+
+function request(){
+  if(!frame) frame=requestAnimationFrame(paint);
+}
+function animateFor(length){
+  activeUntil=performance.now()+(reduceMotion.matches?0:length);
+  request();
+}
+function say(text){set("announce",text);}
+function updateCount(quantity,force=false){
+  if(force||counted!==quantity){counted=quantity;set("seat-count",String(quantity));}
+}
+function showTwo(){
+  twoReported=true;
+  history.hidden=false;
+  $("five-metric").hidden=true;
+  $("verdict").hidden=true;
+  set("history-title","两秒读数");
+  set("personal","29 个模拟席离场。");
+  set("seat-note","2 秒 · 29 个模拟席离场");
+  say("2 秒，模拟跳出率 29%，历史实测 28.65%。");
+}
+
+$("readMore").onclick=()=>{(mode==="experiment"?experiment:history).scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'nearest'})};
+function finish(){
+  if(mode!=="play") return;
+  elapsed=5;
+  if(!twoReported) showTwo();
+  mode="results";
+  endAge=performance.now();
+  film.pause();
+  start.disabled=false;
+  set("start-label","重放");
+  if(choice.contains(document.activeElement)) start.focus({preventScroll:true});
+  choice.hidden=true;
+  history.hidden=false;
+  $("five-metric").hidden=false;
+  $("verdict").hidden=false;
+  set("history-title","五秒过后");
+  set("personal",vote ? "第 101 席在 "+vote.seconds+" 秒选择"+(vote.value==="watch"?"「留下」。":"「划走」。") : "第 101 席尚未选择，可重放再试。");
+  set("clock","5.0");
+  $("track").style.setProperty("--position","100%");
+  set("seat-note","实测 38.20% · 差 25.8 个百分点");
+  set("quick","相差 25.8 个百分点 · 只用来挑试剪镜头");
+  $("readMore").hidden=false;$("readMore").innerHTML="<b>64% → 38.20%</b>看模拟与实测 ↓";
+  updateCount(64);
+  say("放映结束。5 秒完播，模拟 64%，实测 38.20%，相差 25.8 个百分点。");
+  animateFor(1100);
+}
+
+function playbackError(token){
+  if(token!==playToken||mode!=="play") return;
+  film.pause();
+  mode="error";screen.dataset.view="error";
+  set("slate-over","片源无法读取");set("slate-number","EP02");set("slate-under","重试开映");
+  choice.hidden=true;
+  start.disabled=false;
+  set("start-label","重试");
+  say("片源无法读取。可重试开映。");
+}
+
+function play(){
+  if(mode==="play")return;
+  const token=++playToken;
+  $("readMore").hidden=true;
+  mode="play"; elapsed=0; vote=null; twoReported=false; selectedSeat=null; peekedSeat=null;
+  screen.dataset.view="film";
+  history.hidden=true; experiment.hidden=true; choice.hidden=false;
+  $("stay").setAttribute("aria-pressed","false");$("leave").setAttribute("aria-pressed","false");
+  set("choice-label","在银幕上滑动，或按键选择。");
+  set("start-label","放映中");set("swap-label","换序实验");
+  set("quick","历史数据回放 · 100 席是模拟示意");
+  set("seat-caption","模拟席在座");set("seat-note","100 席 · 历史比例的逐席演示");
+  set("clock","0.0");$("track").style.setProperty("--position","0%");
+  start.disabled=true; updateCount(100,true);
+  if (film.readyState>0) film.currentTime=0;
+  film.muted=muted;
+  film.play().catch(()=>playbackError(token));
+  say("开映。五秒内可选择留下或划走。");
+  request();
+}
+
+function choose(value){
+  if(mode!=="play"||vote||elapsed>=5) return;
+  vote={value,seconds:elapsed.toFixed(1)};
+  const isWatch=value==="watch";
+  $("stay").setAttribute("aria-pressed",String(isWatch));$("leave").setAttribute("aria-pressed",String(!isWatch));
+  const picked="第 101 席 · "+(isWatch?"留下":"划走");
+  set("choice-label",picked);
+  say(picked);
+}
+
+function exchange(){
+  const already=mode==="experiment";
+  ++playToken;
+  film.pause();
+  mode="experiment";watchFirst=already ? !watchFirst : false;caseBegan=performance.now();selectedSeat=null;peekedSeat=null;
+  screen.dataset.view="experiment";
+  $("readMore").hidden=false;
+  $("readMore").innerHTML="<b>"+(watchFirst?"看　→　划":"划　→　看")+"</b>查看换序结果 ↓";
+  set("slate-over","另一次独立实验");set("slate-number","1,500");set("slate-under","组配对结果全部反转");
+  set("start-label","重放首轮");set("swap-label","交换「看 / 划」");
+  set("seat-caption",watchFirst?"席示意偏看":"席示意偏划");
+  set("seat-note","换序示意 · 3 条片的历史实验");
+  set("quick",watchFirst?"看在前 → 全偏看":"划在前 → 全偏划");
+  updateCount(100,true);
+  choice.hidden=true; history.hidden=true; experiment.hidden=false; start.disabled=false;
+  $("watch-first").classList.toggle("current",watchFirst);
+  $("skip-first").classList.toggle("current",!watchFirst);
+  say(watchFirst?"看在前，1,500 对读分全偏看。":"划在前，1,500 对读分全偏划。");
+  animateFor(1400);
+}
+
+film.addEventListener("ended",finish);
+film.addEventListener("error",()=>playbackError(playToken));
+start.addEventListener("click",play);
+swap.addEventListener("click",exchange);
+$("sound").addEventListener("click",()=>{
+  muted=!muted; film.muted=muted;
+  $("sound").setAttribute("aria-pressed",String(muted));
+  $("sound").setAttribute("aria-label",muted?"开启声音":"静音");
+  set("sound",muted?"已静音":"声音开");
+});
+$("stay").addEventListener("click",()=>choose("watch"));
+$("leave").addEventListener("click",()=>choose("skip"));
+screen.addEventListener("pointerdown",event=>{
+  if(mode==="play"&&event.target!==$("sound")){
+    gesture={id:event.pointerId,y:event.clientY}; screen.setPointerCapture(event.pointerId);
+  }
+});
+screen.addEventListener("pointerup",event=>{
+  if(gesture?.id!==event.pointerId) return;
+  const delta=event.clientY-gesture.y; gesture=null;
+  if(Math.abs(delta)>25) choose(delta<0?"skip":"watch");
+});
+screen.addEventListener("pointercancel",()=>{gesture=null;});
+function locateSeat(event){
+  const p=room.getBoundingClientRect();
+  const x=event.clientX-p.left,y=event.clientY-p.top;
+  return seats.slice().reverse().find(seat=>
+    Math.abs(seat.x-x)<seat.sx*22&&y>seat.y-seat.sy*63&&y<seat.y-seat.sy*18&&
+    ((mode!=="play"&&mode!=="results")||elapsed<seat.person.cue)
+  );
+}
+room.addEventListener("pointermove",event=>{
+  if(reduceMotion.matches||mode==="experiment")return;
+  const target=locateSeat(event);
+  room.style.cursor=target?"pointer":"";
+  if(selectedSeat!==(target?.person.id??null)){
+    selectedSeat=target?.person.id??null;animateFor(900);
+  }
+});
+room.addEventListener("pointerleave",()=>{selectedSeat=null;request();});
+room.addEventListener("click",event=>{
+  if(mode==="experiment")return;
+  const target=locateSeat(event);
+  if(!target)return;
+  peekedSeat=target.person.id===peekedSeat?null:target.person.id;
+  if(mode==="ready"){
+    const seatName=String.fromCharCode(65+target.row)+(target.col+1);
+    const note=peekedSeat!==null?seatName+" 席朝你回了头":"点一位观众，看看谁会回头";
+    set("seat-note",note);say(note);
+  }
+  animateFor(3000);
+});
+document.addEventListener("keydown",event=>{
+  if(event.altKey||event.metaKey||event.ctrlKey||event.repeat)return;
+  if(mode==="play" && (event.key==="ArrowUp"||event.key==="ArrowDown")){
+    event.preventDefault();choose(event.key==="ArrowUp"?"skip":"watch");
+  }
+});
+new ResizeObserver(resize).observe(theater);
+reduceMotion.addEventListener("change",request);
+})();
+</script>
+</body></html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5ede0">
+<title>收入涨了，赚得更少｜季度经营复盘</title>
+<style>
+:root{--paper:#f7f1e6;--warm:#efe6d7;--orange:#af3218;--bright:#dd4e23;--ink:#211f1a;--muted:#62574a;--line:#aa9b85;--nums:"Helvetica Neue",Arial,"PingFang SC",sans-serif;--body:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+button,input{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(100%,1530px);margin-inline:auto;padding-inline:clamp(21px,5vw,78px)}
+.cover{isolation:isolate;position:relative;display:flex;flex-direction:column;min-height:385px;overflow:hidden;background:#f1e9da}
+.cover-image{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 39%}
+.head{display:flex;align-items:center;min-height:72px;padding-right:150px}
+.home{min-height:44px;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:700}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{flex:1;padding-top:15px;padding-bottom:30px}
+.kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em}
+h1{margin:9px 0 17px;font-weight:950;font-size:clamp(45px,6.7vw,93px);line-height:1.02;letter-spacing:-.085em}
+h1 span{display:block;color:var(--orange)}
+.cover-metrics{display:flex;gap:24px 32px;flex-wrap:wrap;margin:0}
+.cover-metrics div{border-top:1px solid var(--ink);padding-top:5px;min-width:115px}
+.cover-metrics dt{font-size:11px;font-weight:700}
+.cover-metrics dd{margin:1px 0 0;font:790 clamp(25px,3.7vw,43px)/1 var(--nums);letter-spacing:-.045em}
+.cover-metrics dd small{font:650 11px var(--body);letter-spacing:0}
+.recap{border-top:1px solid var(--line);padding-block:29px}
+.bridge-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:13px}
+h2{margin:0;font-size:clamp(27px,4vw,52px);font-weight:900;line-height:1.12;letter-spacing:-.06em}
+.bridge-head p{margin:0;font-size:12px;color:var(--muted);font-weight:650}
+.chart{--height:clamp(205px,23vw,303px);position:relative;isolation:isolate;padding-left:28px}
+.chart-plot{position:relative;height:var(--height);display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.chart-grid{position:absolute;z-index:-1;left:28px;right:0;top:0;height:var(--height);pointer-events:none}
+.chart-grid span{position:absolute;left:0;right:0;bottom:var(--rise);border-top:1px solid #b6a98f70;font:650 10px/1 var(--nums);color:var(--muted)}
+.chart-grid span b{position:absolute;left:-28px;transform:translateY(-50%);font-weight:650}
+.chart-grid .plan-line{border-top:1px dashed var(--orange)}
+.step{position:relative;display:block;background:none;border:0;padding:0;min-width:0;color:var(--ink);font:740 14px/1 var(--nums)}
+.step:hover,.step:focus-visible,.step[aria-pressed=true]{background:#dd4e2310}
+.step[data-stage="simulation"]{background:#d9c7ac3b}
+.step[data-stage="simulation"]:hover,.step[data-stage="simulation"]:focus-visible,.step[data-stage="simulation"][aria-pressed=true]{background:#dd4e2318}
+.step::after{content:"";position:absolute;left:83%;right:-17%;bottom:var(--end);border-top:1px solid #62574a9d;pointer-events:none}
+.step:last-child::after{display:none}
+.column{position:absolute;display:block;left:17%;right:17%;bottom:var(--bottom);height:var(--length);min-height:2px;background:var(--ink);transition:bottom 150ms ease,height 150ms ease}
+.step[data-kind="gain"] .column{background:#827663}
+.step[data-kind="loss"] .column{background:var(--bright)}
+.step[data-kind="outcome"] .column{background:#d2512b}
+.step[data-kind="outcome"][data-pass] .column{background:#383832}
+.step[data-kind="total"] .column,.step[data-kind="outcome"] .column{border-bottom:2px solid var(--paper)}
+.step .value{display:block;position:absolute;left:0;right:0;bottom:calc(var(--top) + 4px);white-space:nowrap;text-align:center;letter-spacing:-.025em}
+.step[data-kind="loss"] .value{color:var(--orange)}
+.chart-labels{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-left:28px;border-top:1px solid var(--line);font-size:12px;text-align:center;font-weight:740}
+.chart-labels span{padding-top:5px}
+.chart-labels span:nth-child(n+5){background:#d9c7ac3b}
+.chart-labels i{font-style:normal;display:block}
+.chart-foot{display:flex;align-items:center;gap:10px 18px;margin-top:12px}
+.chart-explain{flex:1;min-height:34px;padding:8px 10px;margin:0;border-left:3px solid var(--orange);font-size:13px;font-weight:700;background:#e8dbc744}
+.jump{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-underline-offset:4px;font-size:12px;font-weight:800;color:var(--orange)}
+.result .jump{min-height:38px}
+.trial{border-top:1px solid var(--line);background:var(--warm)}
+.trial .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,82px);padding-top:28px;padding-bottom:31px}
+.trial h2{margin-bottom:16px}
+.sliders{display:grid;gap:12px}
+.adjust label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:750;line-height:1.2}
+.adjust output{font:750 18px/1 var(--nums);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:29px;margin:3px 0 0;accent-color:var(--orange);cursor:ew-resize}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.actions button{min-height:44px;padding:8px 12px;background:transparent;border:1px solid var(--ink);color:var(--ink);font-size:12px;font-weight:740}
+.actions button:hover{background:#decfba}
+.actions button:first-child{background:var(--ink);color:var(--paper)}
+.actions button:first-child:hover{background:#544636}
+.result{align-self:center;padding-top:13px;border-top:4px solid var(--orange)}
+.result h3{font-size:12px;letter-spacing:.1em;margin:0}
+.total-line{margin:0;font:bold clamp(49px,8vw,114px)/1.02 var(--nums);letter-spacing:-.07em;color:var(--orange);white-space:nowrap}
+.total-line small{font:740 clamp(14px,2.3vw,26px) var(--body);letter-spacing:0;color:var(--muted)}
+.result p{margin:8px 0 0;font-size:13px}
+.result p strong{font-weight:800}
+.result #improvement{color:var(--muted)}
+.result #decision{font-size:14px;font-weight:700;border-top:1px solid var(--line);padding-top:10px;margin-top:13px}
+.data{padding-top:27px;padding-bottom:25px}
+.data h2{margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:12px;color:var(--muted);margin-bottom:5px}
+th,td{padding:9px 5px;border-top:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:750}
+tfoot th,tfoot td{border-top:2px solid var(--ink);font-weight:800}
+.data details{font-size:13px;max-width:78ch;margin-top:16px}
+.data summary{min-height:44px;padding-top:10px;font-weight:800;cursor:pointer}
+.data details p{margin:0 0 10px}
+.footer{border-top:1px solid var(--line);padding-top:7px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:5px 20px;flex-wrap:wrap;font-size:12px}
+.footer a{min-height:44px;display:inline-flex;align-items:center;margin-right:15px;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:690px){
+  .shell{padding-inline:18px}
+  .cover{min-height:310px}
+  .head{min-height:66px;padding-right:145px}
+  .cover-image{object-position:55% 43%;opacity:.26}
+  .hero{padding-top:12px;padding-bottom:20px}
+  h1{font-size:clamp(43px,10.2vw,65px)}
+  .cover-metrics{gap:11px 13px}
+  .cover-metrics div{min-width:85px}
+  .cover-metrics dd{font-size:25px}
+  .recap{padding-block:19px}
+  .chart{padding-left:24px;--height:187px}
+  .chart-grid{left:24px}
+  .chart-grid span b{left:-24px;font-size:9px}
+  .step{font-size:10px}
+  .column{left:8%;right:8%}
+  .step::after{left:92%;right:-8%}
+  .chart-labels{margin-left:24px;font-size:10px}
+  .chart-foot{margin-top:9px;gap:8px}
+  .chart-explain{font-size:12px}
+  .trial .shell{grid-template-columns:1fr;padding-top:19px;padding-bottom:21px;gap:19px}
+  .result{grid-row:1}
+  .result .total-line{font-size:clamp(53px,16vw,89px)}
+  .result #decision{font-size:13px}
+  .trial h2{font-size:26px;margin-bottom:10px}
+  .data{padding-top:21px}
+  table{font-size:11px}
+  th,td{padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){.column{transition:none}}
+</style>
+<link rel="stylesheet" href="assets/scenario.css"><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><style>body{--vtY:10px;--vtX:clamp(13px,2.7vw,65px);}</style><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/ledger.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="收入涨了，赚得更少｜季度经营复盘"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="ledger" data-nav-tone="dark">
+<header class="cover">
+  <div class="head shell"><a class="home" href="index.html#work">← 返回作品</a></div>
+  <div class="hero shell">
+    <p class="kicker">季度经营复盘</p>
+    <h1>收入涨了，<span>赚得更少。</span></h1>
+    <dl class="cover-metrics">
+      <div><dt>实际营收</dt><dd>1,120 <small>万元</small></dd></div>
+      <div><dt>营收比计划</dt><dd>+12%</dd></div>
+      <div><dt>贡献比计划</dt><dd>−28 <small>万元</small></dd></div>
+    </dl>
+  </div>
+  <img id="art" class="cover-image" src="art/ledger.jpg" alt="一叠用朱橙色绑带固定的货箱">
+</header>
+<main>
+  <section class="recap" id="bridge" aria-labelledby="bridge-title">
+    <div class="shell">
+      <div class="bridge-head">
+        <h2 id="bridge-title">找回少赚的 28 万</h2>
+        <p>贡献瀑布图 · 万元 · 纵轴从 160 开始</p>
+      </div>
+      <div class="chart">
+        <div class="chart-grid" id="grid" aria-hidden="true"></div>
+        <div class="chart-plot" id="chart" role="group" aria-label="贡献瀑布桥，点击各段查看拆解"></div>
+      </div>
+      <div class="chart-labels" id="chart-labels" aria-hidden="true"></div>
+      <div class="chart-foot"><p class="chart-explain" id="bridge-caption" aria-live="polite">营收变化多带来 18 万，贡献率变化少带来 46 万。两项相抵，实际贡献少 28 万。</p><a class="jump" href="#trial-title">试算谈佣 ↓</a></div>
+    </div>
+  </section>
+  <section class="trial" aria-labelledby="trial-title">
+    <div class="shell">
+      <div>
+        <h2 id="trial-title">谈多少，才回到计划？</h2>
+        <div class="sliders">
+          <div class="adjust">
+            <label for="platform">平台费下调 <output id="platform-view" for="platform">4 个百分点</output></label>
+            <input type="range" id="platform" min="0" max="10" step=".1" value="4">
+          </div>
+          <div class="adjust">
+            <label for="livestream">直播佣金下调 <output id="live-view" for="livestream">6 个百分点</output></label>
+            <input type="range" id="livestream" min="0" max="15" step=".1" value="6">
+          </div>
+          <div class="adjust">
+            <label for="loss">直播营收流失 <output id="loss-view" for="loss">0%</output></label>
+            <input type="range" id="loss" min="0" max="50" step=".01" value="0">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" data-preset="stress">测试流失 10%</button>
+          <button type="button" data-preset="deal">恢复 4／6 点方案</button>
+          <button type="button" data-preset="actual">回到实际</button>
+        </div>
+      </div>
+      <div class="result">
+        <h3>谈佣后季度贡献</h3>
+        <p class="total-line"><strong id="trial-total">243.2</strong> <small>万元</small></p>
+        <p id="vs-plan"><strong>高于计划 3.2 万元</strong></p>
+        <p id="improvement">平台省 14.4 万 · 直播省 16.8 万 · 流失少赚 0 万</p>
+        <p id="decision">平台费降 4 个百分点、直播佣金降 6 个百分点时，直播营收流失最多约 10.39%，才能守住 240 万贡献。</p>
+        <a class="jump" href="#bridge">回看瀑布 ↑</a>
+        <p id="announcement" class="sr" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section class="shell data" aria-labelledby="data-title">
+    <h2 id="data-title">季度底账</h2>
+    <table>
+      <caption>各渠道计划 → 实际 · 金额单位为万元</caption>
+      <thead><tr><th scope="col">渠道</th><th scope="col">营收</th><th scope="col">贡献率</th><th scope="col">贡献</th></tr></thead>
+      <tbody id="ledger"></tbody>
+      <tfoot><tr><th scope="row">合计</th><td>1,000 → 1,120</td><td>24% → 18.93%</td><td>240 → 212</td></tr></tfoot>
+    </table>
+    <details>
+      <summary>查看公式与假设</summary>
+      <p>营收变化影响 =（实际营收 − 计划营收）× 计划贡献率。贡献率变化影响 = 实际营收 ×（实际贡献率 − 计划贡献率）。</p>
+      <p>试算以实际营收为基数。费用率下调多少百分点，对应渠道贡献率就增加多少百分点。只考虑直播营收流失，损失按谈佣后的直播贡献率计算。其他营收、成本和渠道维持不变。</p>
+      <p>保住计划的直播流失上限 =（零流失时的试算贡献 − 计划贡献）÷ 零流失时的谈后直播贡献。</p>
+    </details>
+    <footer class="footer">
+      <span>过往经营分析方法改编｜演示数据</span>
+      <nav><a href="folios.html#ledger">查看本套 PPT</a><a href="deck/ledger.pptx" download>下载 PPTX ↓</a><a href="deck/ledger.xlsx" download>联动 Excel ↓</a></nav>
+    </footer>
+  </section>
+</main>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const put = (id, text) => { el(id).textContent = text; };
+  const display = new Intl.NumberFormat('zh-CN', {maximumFractionDigits:2});
+  const number = value => display.format(Math.round(value * 100) / 100 || 0);
+  const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + number(Math.abs(value));
+  // Channel, planned revenue, actual revenue, planned margin %, actual margin %.
+  const channels = [
+    ['自营', 500, 480, 30, 30],
+    ['平台', 300, 360, 20, 15],
+    ['直播', 200, 280, 15, 5]
+  ];
+  const [, , platformRevenue] = channels[1];
+  const [, , liveRevenue, , liveMargin] = channels[2];
+  const planned = channels.reduce((sum, [, revenue, , margin]) => sum + revenue * margin / 100, 0);
+  const actual = channels.reduce((sum, [, , revenue, , margin]) => sum + revenue * margin / 100, 0);
+  const volumeEffects = channels.map(([, start, finish, margin]) => (finish - start) * margin / 100);
+  const marginEffects = channels.map(([, , revenue, start, finish]) => revenue * (finish - start) / 100);
+  const total = values => values.reduce((sum, value) => sum + value, 0);
+  const chartMin = 160;
+  const chartMax = 300;
+  const position = value => (value - chartMin) / (chartMax - chartMin) * 100 + '%';
+  const inputs = { platform:el('platform'), live:el('livestream'), loss:el('loss') };
+  const steps = [
+    {name:'计划贡献', lines:['计划','贡献'], kind:'total'},
+    {name:'营收变化', lines:['营收','变化'], kind:'gain'},
+    {name:'贡献率变化', lines:['贡献率','变化'], kind:'loss'},
+    {name:'实际贡献', lines:['实际','贡献'], kind:'total'},
+    {name:'平台让费', lines:['平台','让费'], kind:'gain'},
+    {name:'直播让佣', lines:['直播','让佣'], kind:'gain'},
+    {name:'直播流失', lines:['直播','流失'], kind:'loss'},
+    {name:'试算贡献', lines:['试算','贡献'], kind:'outcome'}
+  ];
+  const chart = el('chart');
+  let selected = -1;
+  let notes = [];
+
+  for (const unit of [160, 200, 240, 280]) {
+    const line = document.createElement('span');
+    const label = document.createElement('b');
+    label.textContent = unit;
+    line.style.setProperty('--rise', position(unit));
+    if (unit === planned) line.classList.add('plan-line');
+    line.append(label);
+    el('grid').append(line);
+  }
+
+  for (const [index, item] of steps.entries()) {
+    const button = document.createElement('button');
+    const value = document.createElement('span');
+    const column = document.createElement('span');
+    const label = document.createElement('span');
+    button.className = 'step';
+    button.type = 'button';
+    button.dataset.kind = item.kind;
+    if (index >= 4) button.dataset.stage = 'simulation';
+    button.setAttribute('aria-pressed', 'false');
+    value.className = 'value';
+    column.className = 'column';
+    button.append(column, value);
+    for (const line of item.lines) {
+      const text = document.createElement('i');
+      text.textContent = line;
+      label.append(text);
+    }
+    chart.append(button);
+    el('chart-labels').append(label);
+    item.button = button;
+    item.value = value;
+    button.addEventListener('click', () => {
+      selected = selected === index ? -1 : index;
+      describeStep();
+    });
+  }
+
+  for (const [channel, plannedSales, actualSales, plannedRate, actualRate] of channels) {
+    const row = document.createElement('tr');
+    const label = document.createElement('th');
+    label.scope = 'row';
+    label.textContent = channel;
+    row.append(label);
+    const columns = [
+      number(plannedSales) + ' → ' + number(actualSales),
+      plannedRate + '% → ' + actualRate + '%',
+      number(plannedSales * plannedRate / 100) + ' → ' + number(actualSales * actualRate / 100)
+    ];
+    for (const value of columns) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    el('ledger').append(row);
+  }
+
+  function describeStep() {
+    for (const [index, item] of steps.entries()) item.button.setAttribute('aria-pressed', String(index === selected));
+    put('bridge-caption', selected < 0
+      ? '营收变化多带来 18 万，贡献率变化少带来 46 万。两项相抵，实际贡献少 28 万。'
+      : notes[selected]);
+  }
+
+  function render(announce = false) {
+    const platformCut = inputs.platform.valueAsNumber;
+    const liveCut = inputs.live.valueAsNumber;
+    const loss = inputs.loss.valueAsNumber;
+    const revenueEffect = total(volumeEffects);
+    const marginEffect = total(marginEffects);
+    const platformSavings = platformRevenue * platformCut / 100;
+    const liveSavings = liveRevenue * liveCut / 100;
+    const withoutLoss = actual + platformSavings + liveSavings;
+    const livePostDeal = liveRevenue * (liveMargin + liveCut) / 100;
+    const lossEffect = livePostDeal * loss / 100;
+    const adjusted = withoutLoss - lossEffect;
+    const gap = Math.round((adjusted - planned) * 1000000) / 1000000;
+    const boundary = (withoutLoss - planned) / livePostDeal * 100;
+    const values = [planned, revenueEffect, marginEffect, actual, platformSavings, liveSavings, -lossEffect, adjusted];
+    const starts = [chartMin, planned, planned + revenueEffect, chartMin, actual, actual + platformSavings, withoutLoss, chartMin];
+
+    for (const [index, item] of steps.entries()) {
+      const end = index === 0 || index === 3 || index === 7 ? values[index] : starts[index] + values[index];
+      const bottom = Math.min(starts[index], end);
+      const top = Math.max(starts[index], end);
+      const amount = index === 0 || index === 3 || index === 7 ? number(values[index]) : signed(values[index]);
+      item.button.style.setProperty('--bottom', position(bottom));
+      item.button.style.setProperty('--top', position(top));
+      item.button.style.setProperty('--end', position(end));
+      item.button.style.setProperty('--length', (top - bottom) / (chartMax - chartMin) * 100 + '%');
+      item.button.toggleAttribute('data-pass', index === 7 && gap >= 0);
+      item.button.setAttribute('aria-label', item.name + ' ' + amount + ' 万元');
+      item.value.textContent = amount;
+    }
+
+    const channelEffect = values => channels.map(([channel], index) => channel + ' ' + signed(values[index])).join('，') + ' 万。';
+    notes = [
+      '计划总贡献 240 万，计划综合贡献率 24%。',
+      '按计划贡献率计算营收变化：' + channelEffect(volumeEffects),
+      '以实际营收计算贡献率变化：' + channelEffect(marginEffects),
+      '实际贡献 212 万，综合贡献率 18.93%。',
+      '平台实际营收 360 万 × 费用下降 ' + number(platformCut) + ' 个百分点 = ' + number(platformSavings) + ' 万。',
+      '直播实际营收 280 万 × 佣金下降 ' + number(liveCut) + ' 个百分点 = ' + number(liveSavings) + ' 万。',
+      '流失的直播营收 ' + number(liveRevenue * loss / 100) + ' 万 × 谈佣后直播贡献率 ' + number(liveMargin + liveCut) + '% = 少赚 ' + number(lossEffect) + ' 万。',
+      '试算贡献 ' + number(adjusted) + ' 万。按当前假设，较计划 ' + signed(gap) + ' 万。'
+    ];
+    describeStep();
+    const controlLabels = {
+      platform: ['platform-view', number(platformCut) + ' 个百分点'],
+      live: ['live-view', number(liveCut) + ' 个百分点'],
+      loss: ['loss-view', number(loss) + '%']
+    };
+    for (const [key, [id, label]] of Object.entries(controlLabels)) {
+      inputs[key].setAttribute('aria-valuetext', label);
+      put(id, label);
+    }
+    put('trial-total', number(adjusted));
+    const vsPlan = gap > 0 ? '高于计划 ' + number(gap) + ' 万元'
+      : gap < 0 ? '低于计划 ' + number(-gap) + ' 万元'
+      : '贴近计划线 240 万元';
+    put('vs-plan', vsPlan);
+    put('improvement', '平台省 ' + number(platformSavings) + ' 万 · 直播省 ' + number(liveSavings)
+      + ' 万 · 流失少赚 ' + number(lossEffect) + ' 万');
+    const decision = boundary < 0
+      ? '仅靠当前费率让步还差 ' + number(planned - withoutLoss) + ' 万，直播营收没有流失也达不到计划。'
+      : '按当前谈佣条件，直播营收流失最多约 ' + number(boundary) + '%，才能守住 240 万贡献。';
+    put('decision', decision);
+    if (announce) put('announcement', '试算贡献 ' + number(adjusted) + ' 万元，' + vsPlan + '。' + decision);
+  }
+
+  for (const input of Object.values(inputs)) {
+    input.addEventListener('input', () => render());
+    input.addEventListener('change', () => render(true));
+  }
+  for (const button of document.querySelectorAll('[data-preset]')) {
+    button.addEventListener('click', () => {
+      if (button.dataset.preset === 'stress') {
+        inputs.loss.value = 10;
+      } else {
+        const asActual = button.dataset.preset === 'actual';
+        inputs.platform.value = asActual ? 0 : 4;
+        inputs.live.value = asActual ? 0 : 6;
+        inputs.loss.value = 0;
+      }
+      render(true);
+    });
+  }
+
+  const art = el('art');
+  art.addEventListener('error', () => { art.hidden = true; });
+  if (art.complete && !art.naturalWidth) art.hidden = true;
+  render();
+})();
+</script>
+<script src="assets/scenario.js"></script><script src="assets/labs-extra.js"></script></body></html>

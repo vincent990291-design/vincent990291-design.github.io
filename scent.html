@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>香气停在哪一步？</title>
+<style>
+:root{--ink:#321419;--wine:#742936;--muted:#73494c;--paper:#fff6f1;--pink:#f7d0ca;--deep:#42181d;--line:#b78a84;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;--numbers:Georgia,"Times New Roman",serif;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans)}h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button,a,input{touch-action:manipulation}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #a82942;outline-offset:4px}button{min-height:44px}img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:min(1390px,calc(100% - 100px));margin:auto}.masthead{height:73px;display:flex;align-items:center;justify-content:space-between;padding-right:130px}.back{display:inline-flex;align-items:center;gap:10px;height:44px;text-decoration:none;font-size:13px}.back span{font-size:19px}.masthead .folio{font:italic 16px var(--numbers);letter-spacing:.055em;color:var(--muted)}.hero{position:relative;min-height:540px;aspect-ratio:2.06;background:#f2c0ba;isolation:isolate;overflow:hidden;border:1px solid #ad7570}.picture{position:absolute;inset:0;z-index:-2}.picture img{object-position:center 47%}.hero::after{content:"";position:absolute;z-index:-1;inset:0 0 0 50%;pointer-events:none;background:linear-gradient(90deg,#f6c8bf00,#ffd6cb64 55%,#f6c7bd94)}.feature{position:absolute;left:55%;right:4.6%;top:12.5%}.eyebrow{font-size:12px;letter-spacing:.16em;color:#573033;display:flex;align-items:center;gap:10px}.eyebrow::before{content:"";width:27px;height:1px;background:currentColor}
+h1{font:800 clamp(58px,6.6vw,108px)/.96 var(--serif);letter-spacing:-.075em;margin:23px 0 28px}h1 span{display:block}h1 span:last-child{font-size:.76em;line-height:1.18}.feature>p:not(.eyebrow){color:#4b2b2d;max-width:28ch;font-size:clamp(14px,1.25vw,18px);line-height:1.64}.stage{position:absolute;inset:0;--target-x:48%;--target-y:49%;--paper-x:76%;--paper-y:77%;pointer-events:none}.stage > *{position:absolute}.target{left:var(--target-x);top:var(--target-y);width:58px;height:58px;display:grid;place-items:center;background:#fff2dfa3;border:1px solid #632f32;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 1px 5px #fff5e86b;color:#742d3a;font-size:23px;font-family:var(--numbers);transition:box-shadow .2s,background .2s}.target::after{content:"试香位置";position:absolute;top:calc(100% + 8px);white-space:nowrap;font:11px var(--sans);background:#ffe3d7;color:var(--deep);padding:2px 7px}.stage.ready .target,.stage.sprayed .target{background:#fff8db;box-shadow:0 0 4px 10px #fff5e899}.stage.sprayed .target::after{content:"已试香"}.strip{left:var(--paper-x);top:var(--paper-y);width:clamp(145px,16vw,231px);height:51px;padding:0 16px 0 28px;border:1px solid #9e6f68;box-shadow:0 4px 11px #521c2159;background:repeating-linear-gradient(0deg,#fff7e6 0 7px,#fff6e2 7px 8px);display:flex;gap:9px;align-items:center;justify-content:space-between;transform:translate(-50%,-50%) rotate(-7deg);touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto;cursor:grab;z-index:3}.strip::before{content:"";position:absolute;left:10px;width:8px;height:8px;border-radius:50%;border:1px solid #b27f72}.strip:active{cursor:grabbing}.strip-word{font:italic 16px var(--numbers);color:var(--wine)}.strip-label{font-size:12px;font-weight:650;white-space:nowrap}.stage.dragging .strip{box-shadow:0 10px 26px #521c216e;transform:translate(-50%,-50%) rotate(-2deg)}.stage.sprayed .strip{transform:translate(-84%,4%) rotate(15deg)}.stage.sprayed .strip-label{display:none}.stage-note{bottom:7%;left:57%;right:4%;color:#542c31;font-size:13px}.stage-note a{pointer-events:auto;font-weight:700;text-underline-offset:4px}.spritz{inset:0;overflow:hidden;pointer-events:none}.spritz i{display:block;position:absolute;left:var(--target-x);top:var(--target-y);width:var(--size);height:var(--size);border-radius:50%;background:#fffbe4;box-shadow:0 0 8px #fdf2da;transform:translate(var(--dx),var(--dy));opacity:.62}.stage.sprayed .spritz i{animation:disperse .78s cubic-bezier(.21,.62,.3,1) both;animation-delay:var(--delay)}@keyframes disperse{0%{opacity:0;transform:translate(0,0) scale(.4)}22%{opacity:.9}100%{transform:translate(var(--dx),var(--dy));opacity:.64}}
+.edition{max-width:1130px;margin:57px auto 0;padding-bottom:33px}.section-intro{border-top:1px solid var(--ink);display:grid;grid-template-columns:1.25fr .75fr;gap:28px;padding:13px 0 23px;align-items:end}.section-intro h2,.scenario h2{font:800 clamp(33px,4.8vw,64px)/1.12 var(--serif);letter-spacing:-.055em}.section-intro p,.scenario-copy{color:var(--muted);max-width:38ch}.section-intro strong{color:var(--ink)}.journey{margin:0}.journey h3{font-size:16px}.figure-head,.lane{display:grid;grid-template-columns:90px 1.28fr 1.05fr 1fr}.figure-head{border-block:1px solid var(--line);font-size:13px;color:var(--muted)}.figure-head span,.lane>div{padding:8px 10px 8px 17px}.figure-head span+span,.lane>div+div{border-left:1px solid var(--line)}.lane{border-bottom:1px solid var(--line);min-height:118px;align-items:stretch}.lane .name{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0}.name b{font:italic 41px/.93 var(--numbers);color:var(--wine)}.name small{font-size:11px;color:var(--muted);white-space:nowrap}.flow-step{min-width:0;display:flex;flex-direction:column;justify-content:center}.count{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.count strong{font:400 clamp(26px,4vw,54px)/1 var(--numbers);font-variant-numeric:lining-nums tabular-nums;color:var(--deep);letter-spacing:-.045em}.count span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.cloud{display:flex;flex-wrap:wrap;align-content:flex-start;gap:3px;margin-top:8px;max-width:225px;min-height:13px}.cloud i{height:4px;width:4px;background:#b27077;border-radius:50%;transition:transform .45s,opacity .45s;transform:scale(var(--partial,1))}.flow-step:nth-child(3) .cloud i{background:#99404e}.flow-step:nth-child(4) .cloud i{background:#5f1926;box-shadow:0 0 1px #52151d}.lane.improved{background:#f9e0d8}.journey.playing .cloud i{animation:particle-arrival .52s both;animation-delay:var(--delay)}@keyframes particle-arrival{from{opacity:0;transform:translateX(-11px) scale(.2)}to{opacity:1;transform:translateX(0) scale(var(--partial,1))}}.journey figcaption{display:flex;gap:10px;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:12px}.journey figcaption span{white-space:nowrap}
+.scenario{margin:46px auto 0;border-top:1px solid var(--ink);padding-top:15px}.scenario-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:19px}.scenario .assumptions{margin-top:12px;color:var(--muted);font-size:12px}.model{display:grid;grid-template-columns:.91fr 1.09fr;border:1px solid var(--line)}.sliders{min-width:0;padding:22px 24px 25px}.sliders h3{font-family:var(--serif);font-size:22px}.slider-label{display:flex;justify-content:space-between;align-items:center;margin:11px 0 1px;min-height:28px;gap:8px}.slider-label span{font-size:14px;font-weight:620}.slider-label output{font:23px var(--numbers);color:var(--wine);font-variant-numeric:tabular-nums}.sliders input{width:100%;height:44px;margin:0;accent-color:var(--wine);cursor:ew-resize}.model-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.model-buttons button{padding:8px 12px;border:1px solid var(--wine);color:var(--wine);background:transparent;font-size:13px}.model-buttons button:first-child{background:var(--wine);color:#fff6ec}.model-buttons button:hover{background:#4d1a24;color:#fff6ec}.outcome{min-width:0;padding:22px 25px 25px;background:var(--deep);color:#fff2e6}.outcome strong{font:400 clamp(45px,6.2vw,87px)/1.05 var(--numbers);letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}.outcome .unit{font-size:14px;margin-left:5px}.outcome-label{font-size:12px;letter-spacing:.1em;color:#ffe1d8}.result-title{font-size:16px;margin-top:9px}.trace{display:inline-flex;align-items:center;min-height:35px;font-size:12px;color:#ffe7dd;text-underline-offset:4px}.calculation{margin-top:13px;padding-top:10px;border-top:1px solid #ab7880;color:#f1d4ce;font-size:12px;line-height:1.7}.disclaimer{margin:10px 0 0;color:var(--muted);font-size:12px}.foot{max-width:1130px;margin:auto;display:flex;flex-wrap:wrap;gap:13px 22px;border-top:1px solid var(--ink);padding:16px 0 23px;font-size:13px}.foot a{text-underline-offset:4px}.foot small{margin-left:auto;color:var(--muted)}.sr{position:absolute;overflow:hidden;clip:rect(0,0,0,0);width:1px;height:1px;white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:1050px){.wrap{width:calc(100% - 56px)}.hero{min-height:475px}.feature{top:13%;left:53%}h1{font-size:clamp(46px,6.5vw,80px)}.stage{--target-x:46%;--target-y:52%;--paper-x:75%;--paper-y:76%}.stage-note{bottom:6%;left:56%}}@media(max-width:730px){.wrap{width:calc(100% - 34px)}.masthead{height:65px}.masthead .folio{display:none}.hero{min-height:0;aspect-ratio:auto;padding:18px 16px 0;overflow:visible;background:#f6cfc6}.hero::after{display:none}.feature{position:static}.eyebrow{font-size:10px;letter-spacing:.1em}.eyebrow::before{width:16px}h1{font-size:49px;line-height:.98;margin:15px 0 11px}h1 span{display:inline}h1 span:last-child{font-size:.82em;white-space:normal}.feature>p:not(.eyebrow){font-size:14px;max-width:35ch;line-height:1.47}.stage{position:relative;height:284px;margin:15px -16px 0;isolation:isolate;--target-x:53%;--target-y:43%;--paper-x:72%;--paper-y:68%}.picture{inset:0;z-index:-1}.picture img{object-position:35% center}.target{width:44px;height:44px}.target::after{font-size:10px}.strip{width:133px;min-height:44px;height:44px;padding:0 9px 0 21px}.strip::before{left:7px;width:6px;height:6px}.strip-word{font-size:14px}.strip-label{font-size:11px}.stage-note{bottom:10px;left:auto;right:10px;max-width:calc(100% - 20px);padding:2px 7px;background:#ffe5d9e9;font-size:11px}.edition{margin-top:34px;padding-bottom:22px}.section-intro{grid-template-columns:1fr;gap:7px;padding:11px 0 16px}.section-intro p,.scenario-copy{font-size:13px}.figure-head,.lane{grid-template-columns:40px 1fr 1fr 1fr}.figure-head span,.lane>div{padding-inline:6px}.figure-head{font-size:11px}.lane{min-height:115px}.name b{font-size:28px}.name small{font-size:9px}.lane .name{gap:3px}.count{flex-wrap:wrap;gap:1px 4px}.count strong{font-size:26px}.count span{font-size:10px}.cloud{gap:2px;margin-top:6px}.cloud i{width:2.5px;height:2.5px}.journey figcaption{display:block;font-size:11px}.journey figcaption span{display:block}.scenario{margin-top:30px}.scenario-top{display:block;margin-bottom:12px}.scenario-copy{margin-top:7px}.model{grid-template-columns:1fr}.sliders,.outcome{padding:15px 13px 17px}.sliders h3{font-size:20px}.outcome strong{font-size:55px}.model-buttons{margin-top:10px}.model-buttons button{padding-inline:8px}.foot small{margin:0;width:100%}}@media(max-width:365px){h1{font-size:42px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><style>body{--vtY:10px;--vtX:clamp(13px,2.7vw,65px);}</style><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/scent.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="香气停在哪一步？"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="scent">
+<header class="masthead wrap">
+  <a class="back" href="index.html#work"><span aria-hidden="true">←</span> 作品展厅</a>
+  <span class="folio" lang="en">At the fragrance counter</span>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="feature">
+      <p class="eyebrow">两家香氛柜 · 一周对照</p>
+      <h1 id="title"><span>香气</span><span>停在哪一步？</span></h1>
+      <p>两家香氛柜，同样多的客人，同样的售价。为什么一周少卖了 30 瓶？</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="picture" aria-hidden="true"><img id="scent-image" src="art/scent.jpg" alt="" onerror="if (!this.dataset.local) { this.dataset.local = 'true'; this.src = '../art/scent.jpg' }"></div>
+      <span class="target" id="target" aria-hidden="true">+</span>
+      <div class="spritz" id="spritz" aria-hidden="true"></div>
+      <button type="button" class="strip" id="strip" aria-label="拿试香纸试香" aria-describedby="strip-help"><span class="strip-word" lang="en">Mouillette</span><span class="strip-label">试香纸 ↖</span></button>
+      <p class="stage-note" id="strip-help">拖到标记处，或轻点试香纸。</p>
+      <p class="stage-note" id="sprayed-note" hidden><a href="#funnel">试香后，有多少人买了？ ↓</a></p>
+      <p class="sr" id="spray-status" role="status"></p>
+    </div>
+  </section>
+
+  <article class="edition" id="funnel">
+    <header class="section-intro">
+      <h2>少的一步，在试香前</h2>
+      <p>B 柜试过的人反而更容易买（20% 对 15%）。但 <strong>2,000 位经过柜台的客人里，只有 300 位试香</strong>，是 A 柜的一半。</p>
+    </header>
+    <figure class="journey" id="journey" aria-label="两柜一周客流、试香与购买流向">
+      <div class="figure-head" aria-hidden="true"><span>柜台</span><span>经过</span><span>试香</span><span>买一瓶</span></div>
+      <div class="lane" id="lane-a"></div>
+      <div class="lane" id="lane-b"></div>
+      <div class="lane improved" id="lane-model" hidden></div>
+      <figcaption><span>1 点约等于 10 人。人数以数字为准。</span>观察中的优先验证项 · 是否让更多来客试到香。</figcaption>
+    </figure>
+
+    <section class="scenario" id="model" aria-labelledby="model-title">
+      <header class="scenario-top">
+        <h2 id="model-title">多让一些人试香</h2>
+        <p class="scenario-copy">每周经过 B 柜的客人仍是 2,000 人。多发试香纸可能让更多人试香，也可能降低试后购买率。拖动两项，看看对 B 柜的影响。</p>
+      </header>
+      <div class="model">
+        <div class="sliders">
+          <h3>B 柜的试算</h3>
+          <label class="slider-label" for="trial"><span>经过柜台的客人中，多少人试香</span><output id="trial-value" for="trial">15%</output></label>
+          <input type="range" id="trial" min="0" max="100" value="15" step="1">
+          <label class="slider-label" for="buy"><span>试过的人中，多少人购买</span><output id="buy-value" for="buy">20%</output></label>
+          <input type="range" id="buy" min="0" max="100" value="20" step="1">
+          <div class="model-buttons">
+            <button type="button" id="preset">试算 25% × 18%</button>
+            <button type="button" id="reset">还原 B 柜</button>
+          </div>
+        </div>
+        <section class="outcome" aria-labelledby="result-label">
+          <p class="outcome-label" id="result-label">B 柜 · 每周净增贡献</p>
+          <p><strong id="net">0</strong><span class="unit">元</span></p>
+          <p class="result-title" id="result-title"></p>
+          <p class="calculation" id="calculation"></p>
+          <a class="trace" id="trace" href="#journey" hidden>查看试算后的试香与购买 ↑</a>
+        </section>
+      </div>
+      <p class="assumptions">每位购买者买 1 瓶。单价 680 元，单瓶贡献 340 元。增量试香按 8 元 / 份，每人一份。少发样本时按 0 元增量费用计算，预计人数四舍五入取整。</p>
+      <p class="disclaimer">两柜数据为合成示例，试算用于比较假设。差异可能还受客群构成等因素影响，试香率与购买量的关联需要柜台试验验证。</p>
+      <p class="sr" id="model-status" role="status"></p>
+    </section>
+  </article>
+</main>
+<footer class="foot wrap">
+  <a href="folios.html#scent">查看本套 PPT ↗</a>
+  <a href="deck/scent.pptx" download>下载演示文稿 ↓</a>
+  <small>香氛柜台模拟 · 合成数据</small>
+</footer>
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const format = new Intl.NumberFormat("zh-CN");
+const visitors = 2000;
+const original = {trialRate:15,buyRate:20,trials:300,buys:60};
+const contribution = 340;
+const sampleCost = 8;
+const stage = byId("stage");
+const strip = byId("strip");
+const target = byId("target");
+const journey = byId("journey");
+let pointerGesture;
+let suppressClick = false;
+
+function populateCloud(cloud, people, step) {
+  const grains = document.createDocumentFragment();
+  for (let index=0; index<Math.ceil(people/10); index++) {
+    const grain = document.createElement("i");
+    const portion = Math.min(1, (people-index*10)/10);
+    grain.style.setProperty("--partial",Math.sqrt(portion));
+    grain.style.setProperty("--delay",String(step*115+(index%13)*9)+"ms");
+    grains.append(grain);
+  }
+  cloud.replaceChildren(grains);
+}
+
+function renderLane(id,label,note,trials,buys,trialRate,buyRate) {
+  const lane = byId(id);
+  if (!lane.childElementCount) {
+    lane.innerHTML = '<div class="name"><b></b><small></small></div>';
+    for (let step=0;step<3;step++) {
+      lane.insertAdjacentHTML("beforeend",'<div class="flow-step"><div class="count"><span class="sr stage-name"></span><strong></strong><span class="ratio"></span></div><div class="cloud" aria-hidden="true"></div></div>');
+    }
+  }
+  lane.querySelector(".name b").textContent = label;
+  lane.querySelector(".name small").textContent = note;
+  const stages = [
+    {label:"经过",people:visitors,ratio:""},
+    {label:"试香",people:trials,ratio:trialRate+"%"},
+    {label:"购买",people:buys,ratio:buyRate+"%"}
+  ];
+  for (const [index,cell] of [...lane.querySelectorAll(".flow-step")].entries()) {
+    const {label,people,ratio} = stages[index];
+    cell.querySelector(".stage-name").textContent = label+"人数 ";
+    cell.querySelector("strong").textContent = format.format(people);
+    cell.querySelector(".ratio").textContent = ratio || "人";
+    populateCloud(cell.querySelector(".cloud"),people,index);
+  }
+}
+renderLane("lane-a","A","基准",600,90,30,15);
+renderLane("lane-b","B","基准",original.trials,original.buys,original.trialRate,original.buyRate);
+
+function updateModel(announce) {
+  const trialRate = byId("trial").valueAsNumber;
+  const buyRate = byId("buy").valueAsNumber;
+  const trials = Math.round(visitors*trialRate/100);
+  const buys = Math.round(trials*buyRate/100);
+  const saleDelta = buys-original.buys;
+  const sampleDelta = Math.max(0,trials-original.trials);
+  const net = saleDelta*contribution-sampleDelta*sampleCost;
+  byId("trial-value").textContent = trialRate+"%";
+  byId("buy-value").textContent = buyRate+"%";
+  byId("net").textContent = (net>0?"+":"")+format.format(net);
+  const difference = saleDelta===0?"与原来相同":(saleDelta>0?"多 ":"少 ")+Math.abs(saleDelta)+" 瓶";
+  byId("result-title").textContent = "预计成交 "+format.format(buys)+" 瓶 · "+difference;
+  byId("calculation").textContent = "("+format.format(saleDelta)+" 瓶 × 340 元) − ("+format.format(sampleDelta)+" 份 × 8 元) = "+format.format(net)+" 元";
+  const scenario = byId("lane-model");
+  scenario.hidden = trialRate===original.trialRate && buyRate===original.buyRate;
+  byId("trace").hidden=scenario.hidden;
+  if (!scenario.hidden) renderLane("lane-model","B′","试算",trials,buys,trialRate,buyRate);
+  if (announce) byId("model-status").textContent = byId("result-title").textContent+"，净增贡献 "+format.format(net)+" 元。";
+}
+
+for (const id of ["trial","buy"]) {
+  byId(id).addEventListener("input",()=>updateModel(false));
+  byId(id).addEventListener("change",()=>updateModel(true));
+}
+byId("preset").addEventListener("click",()=>{
+  byId("trial").value=25;
+  byId("buy").value=18;
+  updateModel(true);
+});
+byId("reset").addEventListener("click",()=>{
+  byId("trial").value=original.trialRate;
+  byId("buy").value=original.buyRate;
+  updateModel(true);
+});
+updateModel(false);
+
+function spray() {
+  const dust = document.createDocumentFragment();
+  const stageBox = stage.getBoundingClientRect();
+  for(let index=0;index<34;index++) {
+    const grain = document.createElement("i");
+    const angle = ((index*137.508)%360)*Math.PI/180;
+    const reach = (index%9+2)*Math.min(11,stageBox.width/53);
+    grain.style.setProperty("--dx",Math.round(Math.cos(angle)*reach+20)+"px");
+    grain.style.setProperty("--dy",Math.round(Math.sin(angle)*reach-10)+"px");
+    grain.style.setProperty("--size",String(2+index%4)+"px");
+    grain.style.setProperty("--delay",String(index%9*12)+"ms");
+    dust.append(grain);
+  }
+  stage.classList.remove("ready","sprayed");
+  journey.classList.remove("playing");
+  byId("spritz").replaceChildren(dust);
+  strip.style.left = "var(--target-x)";
+  strip.style.top = "var(--target-y)";
+  void stage.offsetWidth;
+  stage.classList.add("sprayed");
+  journey.classList.add("playing");
+  byId("strip-help").hidden = true;
+  byId("sprayed-note").hidden = false;
+  byId("spray-status").textContent = "试香完成。两柜分别有 2,000 人经过，A 柜 600 人试香、90 人购买，B 柜 300 人试香、60 人购买。";
+}
+function atTarget(x,y) {
+  const bounds = target.getBoundingClientRect();
+  return Math.hypot(x-(bounds.left+bounds.width/2),y-(bounds.top+bounds.height/2)) < Math.max(30,bounds.width*.74);
+}
+
+strip.addEventListener("click",()=>{
+  if (!suppressClick) spray();
+});
+strip.addEventListener("pointerdown",(event)=>{
+  if (event.button!==0) return;
+  const bounds = strip.getBoundingClientRect();
+  pointerGesture = {id:event.pointerId,x:event.clientX,y:event.clientY,moved:false,
+    offsetX:bounds.left+bounds.width/2-event.clientX,offsetY:bounds.top+bounds.height/2-event.clientY,
+    previousX:strip.style.left,previousY:strip.style.top};
+  strip.setPointerCapture(event.pointerId);
+});
+strip.addEventListener("pointermove",(event)=>{
+  if (!pointerGesture || event.pointerId!==pointerGesture.id) return;
+  if (Math.hypot(event.clientX-pointerGesture.x,event.clientY-pointerGesture.y)>7) pointerGesture.moved=true;
+  if (!pointerGesture.moved) return;
+  const bounds = stage.getBoundingClientRect();
+  const x = event.clientX+pointerGesture.offsetX;
+  const y = event.clientY+pointerGesture.offsetY;
+  stage.classList.add("dragging");
+  strip.style.left = Math.min(bounds.width,Math.max(0,x-bounds.left))+"px";
+  strip.style.top = Math.min(bounds.height,Math.max(0,y-bounds.top))+"px";
+  stage.classList.toggle("ready",atTarget(event.clientX,event.clientY)||atTarget(x,y));
+});
+
+function finishPointer(event,cancelled) {
+  if (!pointerGesture || event.pointerId!==pointerGesture.id) return;
+  const {moved,previousX,previousY} = pointerGesture;
+  const inTarget = stage.classList.contains("ready");
+  pointerGesture = null;
+  stage.classList.remove("dragging","ready");
+  if (!moved) return;
+  suppressClick = true;
+  setTimeout(()=>{suppressClick=false;},0);
+  if (inTarget && !cancelled) {
+    spray();
+  } else {
+    strip.style.left=previousX;
+    strip.style.top=previousY;
+  }
+}
+strip.addEventListener("pointerup",(event)=>finishPointer(event,false));
+strip.addEventListener("pointercancel",(event)=>finishPointer(event,true));
+</script>
+<script src="assets/labs-extra.js"></script></body></html>

@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e8e7e1">
+  <title>商业提案馆 · Vincent Tu</title>
+  <link rel="stylesheet" href="assets/folio.css">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/folios.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="商业提案馆 · Vincent Tu"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="folios">
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="vt" viewBox="0 0 78 44"><path fill="currentColor" d="M0 2h16l6 24L37 2h41l-4 12H62l-9 28H38l10-28h-4L26 42H11Z"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M12 3 3 12l9 9M4 12h18"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9M3 12h18"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M21 15v6h-6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M3 17v4h18v-4M5.5 9l6.5 6.5L18.5 9M12 2v13"/></symbol>
+  <symbol id="launch" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z"/></symbol>
+  </svg>
+  <header class="topline">
+    <a href="index.html" aria-label="Vincent Tu 首页" class="logo"><svg><use href="#vt"/></svg></a>
+    <a id="back" href="index.html#work"><svg><use href="#left"/></svg><span>作品展厅</span></a>
+    <span class="topnote"><strong>商业提案馆</strong><span></span> BUSINESS EDITIONS</span>
+    <nav aria-label="提案馆视图">
+      <a href="#shelf" id="covers">封面</a>
+      <a href="#index" id="all"><svg><use href="#tiles"/></svg>48 页</a>
+    </nav>
+  </header>
+  <main id="shelf">
+    <div class="shelf-head">
+      <div class="kicker"><i></i>咨询、运营与产品 <em> / </em> 方法改编 · 全部数字为模拟</div>
+      <h1>商业提案<span>馆</span><b>.</b></h1>
+      <aside class="runshow"><a href="premiere.html"><b>▶</b><span><strong>48 秒连映</strong><em>六个判断　 /　 随时可停</em></span></a></aside>
+      <a class="stamp" href="deck/Studio-06.zip" download><svg><use href="#down"/></svg>六套 PPTX<span>6 × 8 页</span></a>
+    </div>
+    <div id="collection" aria-label="六套演示"></div>
+    <footer><span>每套都可试算或做实验。附可编辑 PowerPoint 与 PDF。</span><span>据过往项目方法改编，场景与数字为模拟。</span></footer>
+  </main>
+  <main id="atlas" hidden><h1>48 <em>页总览</em></h1><div id="groups"></div></main>
+  <main id="reader" hidden>
+    <div class="read-top">
+      <div id="bookname"></div>
+      <div class="quick"><a href="#" id="power" download><svg><use href="#down"/></svg>PPTX</a><a href="#" id="pdf" download><svg><use href="#down"/></svg>PDF</a></div>
+    </div>
+    <div id="stage">
+      <div class="screen" id="screen" role="group" aria-label="幻灯片，左右方向键翻页" tabindex="0">
+        <div class="playframe" id="playframe"></div>
+      </div>
+      <div class="fshud"><button type="button" class="fsexit" aria-label="退出全屏">退出</button><button type="button" class="prev" aria-label="上一页"><svg><use href="#left"/></svg></button><span id="fsnum"></span><button type="button" class="next" aria-label="下一页"><svg><use href="#right"/></svg></button></div>
+    </div>
+    <nav class="controls" aria-label="演示控制">
+      <div class="transport">
+        <button type="button" class="prev" aria-label="上一页" title="上一页 ←"><svg><use href="#left"/></svg></button>
+        <span id="pnum" aria-live="polite"></span>
+        <button type="button" class="next" aria-label="下一页" title="下一页 →"><svg><use href="#right"/></svg></button>
+      </div>
+      <div class="tools">
+        <button type="button" id="play" aria-pressed="false"><span>▶</span>自动播放</button>
+        <button type="button" id="explain" aria-expanded="false" aria-controls="note">讲稿</button>
+        <button type="button" id="fullscreen" title="全屏演示 (F)"><svg><use href="#full"/></svg><span>全屏</span></button>
+      </div>
+      <a id="experiment" class="cta" href="#"><span></span><svg><use href="#launch"/></svg></a>
+    </nav>
+    <div id="track" aria-label="跳转到页"></div>
+    <article id="note" hidden><h2></h2><p></p><small></small></article>
+    <div id="provenance"></div><aside id="synopsis"></aside>
+    <footer><a id="more" href="#shelf">全部提案</a><a id="after" href="#"></a></footer>
+  </main>
+  <script src="assets/books.js"></script>
+  <script src="assets/scenario.js"></script>
+  <script src="assets/methods.js"></script><script src="assets/folio.js"></script>
+<script defer src="assets/file-link.js"></script></body></html>

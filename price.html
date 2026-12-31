@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171917">
+<title>降八千，能多赚吗？｜新车定价实验</title>
+<style>
+:root{
+  color-scheme: light;
+  --ink:#171917;
+  --paper:#eaeae6;
+  --muted:#b0b2a8;
+  --lime:#e6fa84;
+  --coral:#ff9a87;
+  --outcome:var(--coral);
+  --nums:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --body:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--body)}
+a{color:inherit}
+button,input{font:inherit}
+button,a,input{touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.shell{width:min(100%,1480px);margin-inline:auto;padding-inline:clamp(25px,5.55vw,90px)}
+.poster{position:relative;isolation:isolate;overflow:hidden;background:#d2d5d5;min-height:500px;display:flex;flex-direction:column}
+.poster-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;pointer-events:none}
+.poster.image-missing::before{content:"";position:absolute;z-index:-2;inset:32% -12% -44% 22%;border:clamp(35px,10vw,170px) solid #b7bdbd;transform:skew(-40deg) rotate(-7deg)}
+.poster-head{display:flex;align-items:center;min-height:78px;padding-right:150px}
+.home{font-size:13px;text-decoration:none;display:inline-flex;gap:.55em;align-items:center;font-weight:650;min-height:44px}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.home span{font:20px var(--nums)}
+.poster-content{display:flex;justify-content:center;flex-direction:column;flex:1;padding-top:16px;padding-bottom:35px}
+.kicker{margin:0 0 13px;font-size:13px;font-weight:700;letter-spacing:.18em;display:flex;gap:.8em;align-items:center}
+.kicker::before{content:"";width:20px;height:2px;background:#aa281f;display:inline-block}
+h1{font-size:clamp(56px,6.65vw,104px);line-height:1.02;letter-spacing:-.075em;font-weight:900;margin:0}
+h1 em{display:block;font-style:normal;margin-inline-start:-.03em}
+.poster-content p:last-child{margin:24px 0 0;font-size:15px;font-weight:600}
+.poster-strip{border-top:1px solid #25272545}
+.poster-strip .shell{display:flex;justify-content:space-between;gap:15px;padding-top:11px;padding-bottom:11px;font:700 11px/1.4 var(--nums);letter-spacing:.13em}
+.experiment{background:var(--ink);color:var(--paper);border-top:3px solid var(--outcome)}
+.experiment.is-ahead{--outcome:var(--lime)}
+.experiment.is-even{--outcome:#e1ded3}
+.stage{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:clamp(32px,6.7vw,118px);padding-top:clamp(24px,3vw,49px);padding-bottom:38px;align-items:start}
+.number-area{min-width:0}
+.label{margin:0;font-size:13px;font-weight:650;letter-spacing:.12em;color:var(--muted)}
+.outcome{margin:5px 0 8px;display:flex;align-items:baseline;gap:.3em;white-space:nowrap;color:var(--outcome);font-size:clamp(22px,2vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
+.outcome strong{font:720 clamp(62px,8.65vw,146px)/.96 var(--nums);letter-spacing:-.032em}
+.outcome strong[data-long]{font-size:clamp(46px,5.65vw,93px)}
+.support{margin:10px 0 0;color:#cbcdc1;font-size:13px}
+.support strong{color:var(--paper);font-weight:700}
+.verdict{margin:17px 0 0;font-size:15px;max-width:34ch;font-weight:650}
+.controls{min-width:0}
+.control{position:relative;margin:0}
+.control + .control{margin-top:13px}
+.control-head{min-height:33px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.control-head label{font-size:14px;font-weight:650}
+.control-head output{font:650 21px var(--nums);font-variant-numeric:tabular-nums;white-space:nowrap}
+.control-head small{color:var(--muted);font-size:12px;font-family:var(--body);font-weight:500}
+input[type=range]{--fill:0%;width:100%;height:30px;display:block;margin:0;padding:0 0 0 0;background:none;appearance:none;cursor:ew-resize;color:var(--paper)}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#65675e;border-image:none}
+input[type=range]::-moz-range-track{height:3px;background:#65675e}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:2px solid #141614;border-radius:50%;background:var(--paper);margin-top:-7.5px;box-shadow:0 0 0 1px var(--paper)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:2px solid #141614;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--paper)}
+.range-caption{display:flex;justify-content:space-between;margin:-2px 0 0;color:var(--muted);font:600 11px/1.4 var(--nums);font-variant-numeric:tabular-nums}
+.visual{padding-top:17px;border-top:1px solid #46483e;padding-bottom:30px}
+.visual-head{display:flex;align-items:baseline;justify-content:space-between;column-gap:14px;row-gap:4px;flex-wrap:wrap}
+.visual-head h2{margin:0;font-size:15px;font-weight:650;letter-spacing:.08em}
+.visual-head p{margin:0;color:#d7d8ca;font-size:13px}
+.visual-head b{color:var(--paper);font-variant-numeric:tabular-nums}
+.road{--target:22.3%;--current:15%;position:relative;padding-top:37px;margin:7px 1px 0}
+.road-mark{position:absolute;top:2px;left:var(--target);transform:translateX(-50%);white-space:nowrap;font:700 12px/1.1 var(--nums);color:var(--paper)}
+.road[data-first] .road-mark{transform:none}
+.road-mark::after{content:"";width:1px;height:17px;position:absolute;top:16px;left:50%;background:var(--paper)}
+.road[data-first] .road-mark::after{left:0}
+.road-track{height:36px;position:relative;display:flex;background:#292c26}
+.road-loss{width:var(--target);background:#754139}
+.road-gain{flex:1;background:#414c32}
+.road-track::before{content:"";position:absolute;inset:7px 0 0;border-top:1px dashed #eeece16e}
+.road-track::after{content:"";position:absolute;inset:0;border:1px solid #f4f2e71c;pointer-events:none}
+.road-sensor{position:absolute;z-index:1;inset:0 auto 0 var(--target);width:2px;background:#f0f0e8}
+.road-meter{display:block;position:absolute;z-index:2;top:19px;left:0;width:var(--current);height:4px;background:var(--outcome);pointer-events:none}
+.road-point{display:block;position:absolute;z-index:3;left:var(--current);top:12px;width:18px;height:18px;background:var(--outcome);border:3px solid var(--ink);border-radius:50%;transform:translateX(-50%);pointer-events:none}
+.road-caption{position:absolute;z-index:1;right:10px;bottom:3px;font-size:9px;font-weight:650;letter-spacing:.12em;color:#e2ead1;pointer-events:none}
+.road-axis{height:26px;margin-top:3px;position:relative;display:flex;justify-content:space-between;background:repeating-linear-gradient(to right,#77796e 0 1px,transparent 1px 5%) left top / 100% 4px no-repeat;font:600 11px/1.4 var(--nums);color:var(--muted)}
+.road-axis span{padding-top:8px;white-space:nowrap}
+.scenarios{display:flex;flex-wrap:wrap;gap:7px;padding-top:13px}
+.action{padding:9px 15px;min-height:44px;border:1px solid #77796d;border-radius:0;background:none;color:var(--paper);font-size:13px;font-weight:650;text-align:left}
+.action:hover{background:#35392c}
+.action[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.demo{border-color:var(--outcome);color:var(--outcome)}
+.demo:hover{color:var(--ink);background:var(--outcome)}
+.debrief{background:var(--paper);color:var(--ink);padding-top:clamp(36px,5vw,82px);padding-bottom:30px}
+.decision-head{display:grid;grid-template-columns:1.2fr 1fr;gap:23px;align-items:end}
+.decision-head h2{font-size:clamp(37px,5vw,72px);font-weight:850;letter-spacing:-.07em;line-height:1.13;margin:0}
+.decision-head p{font-size:14px;margin:0;max-width:44ch}
+.choices{margin-top:26px;border-top:1px solid #989b8d}
+.choice{display:grid;grid-template-columns:auto 1fr max-content;gap:14px;align-items:center;min-height:72px;width:100%;padding:10px 0;border:0;border-bottom:1px solid #989b8d;background:transparent;color:inherit;text-align:left}
+.choice:hover{background:#dedfd6}
+.choice::before{content:"";width:16px;height:16px;border:1px solid;border-radius:50%}
+.choice[aria-pressed=true]::before{border:5px solid}
+.choice b{display:block;font-size:16px}
+.choice small{display:block;color:#505347;font-size:12px}
+.choice-output{font:720 clamp(20px,3vw,36px) var(--nums);white-space:nowrap;font-variant-numeric:tabular-nums}
+.choice-output small{font-size:12px;display:inline}
+.receipt{margin:14px 0 0;font-size:13px;font-weight:650}
+.notes{padding-top:32px;font-size:13px;color:#4f5248}
+.notes summary{min-height:44px;display:list-item;padding-top:10px;cursor:pointer;font-weight:700}
+.notes p{max-width:78ch;margin:5px 0 12px}
+.footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:25px;padding-top:14px;border-top:1px solid #a6a89d;font-size:12px}
+.footer nav{display:flex;flex-wrap:wrap;gap:5px 18px}
+.footer a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.footer p{margin:0;align-self:center;color:#505347}
+@media(max-width:900px){
+  .poster{min-height:420px}
+  .stage{gap:32px;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr)}
+}
+@media(max-width:650px){
+  .shell{padding-inline:22px}
+  .poster{min-height:0;display:block}
+  .poster-head{height:65px;min-height:65px;padding-right:145px}
+  .poster-content{display:block;padding-top:12px;padding-bottom:0;position:relative;z-index:1}
+  h1{font-size:clamp(43px,12.1vw,66px);letter-spacing:-.085em}
+  .kicker{font-size:11px;margin-bottom:11px}
+  .poster-content p:last-child{font-size:12px;margin-top:11px}
+  .poster-image{position:relative;display:block;width:100%;height:clamp(116px,40vw,227px);object-position:73% 56%;margin-top:5px}
+  .poster-strip .shell{padding-top:8px;padding-bottom:8px;font-size:9px;letter-spacing:.08em}
+  .stage{display:block;padding-top:19px;padding-bottom:23px}
+  .outcome{margin:1px 0 4px}
+  .outcome strong{font-size:clamp(55px,15.4vw,85px)}
+  .outcome strong[data-long]{font-size:clamp(39px,12vw,65px)}
+  .support{margin-top:6px}
+  .verdict{margin-top:8px;font-size:14px}
+  .controls{margin-top:19px}
+  .control + .control{margin-top:10px}
+  .control-head{min-height:24px}
+  input[type=range]{height:38px}
+  .visual{padding-bottom:25px}
+  .visual-head h2,.visual-head p{font-size:12px}
+  .scenarios{display:grid;grid-template-columns:1fr 1fr}
+  .action{padding-inline:10px;white-space:nowrap;text-align:center}
+  .decision-head{grid-template-columns:1fr;gap:10px}
+  .choices{margin-top:18px}
+  .choice{gap:9px}
+  .choice-output{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><style>body{--vtY:10px;--vtX:clamp(13px,2.7vw,65px);}</style><link rel="stylesheet" href="assets/cases11.css"><script defer src="assets/file-link.js"></script><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/price.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="降八千，能多赚吗？｜新车定价实验"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="price">
+<header class="poster" id="poster">
+  <div class="poster-head shell"><a class="home" href="index.html#work"><span aria-hidden="true">←</span> 返回作品</a></div>
+  <div class="poster-content shell">
+    <p class="kicker">新车定价实验</p>
+    <h1>降八千，<em>能多赚吗？</em></h1>
+    <p>一台银色纯电旅行车。定完价，再给它一个销量。</p>
+  </div>
+  <img class="poster-image" id="car-photo" src="art/motor.jpg" alt="一辆银色纯电旅行车">
+  <div class="poster-strip"><div class="shell"><span>纯电旅行车</span><span>原价 ¥239,000</span></div></div>
+</header>
+<main>
+  <section class="experiment" id="experiment" aria-label="定价试驾">
+    <div class="stage shell">
+      <div class="number-area">
+        <p class="label" id="delta-label">比原价每月少</p>
+        <p class="outcome"><strong id="difference">260</strong><span>万元</span></p>
+        <p class="support">月贡献 <strong id="contribution">4,140 万元</strong> · 原价基准 4,400 万元</p>
+        <p class="verdict" id="verdict">多卖 150 辆，仍差 73 辆才能追平。</p>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <div class="control-head">
+            <label for="discount">降价金额</label>
+            <output for="discount"><span id="discount-view">¥8,000</span> <small id="price-view">售价 23.1 万元</small></output>
+          </div>
+          <input id="discount" type="range" min="0" max="20000" step="100" value="8000">
+          <div class="range-caption" aria-hidden="true"><span>原价</span><span>降 ¥20,000</span></div>
+        </div>
+        <div class="control">
+          <div class="control-head">
+            <label for="growth">销量提升假设</label>
+            <output for="growth"><span id="growth-view">+15%</span> <small id="volume-view">1,150 辆／月</small></output>
+          </div>
+          <input id="growth" type="range" min="0" max="100" step="0.1" value="15">
+          <div class="range-caption" aria-hidden="true"><span>0%</span><span>+100%</span></div>
+        </div>
+        <div class="scenarios" aria-label="销量与价格情景">
+          <button type="button" class="action demo" id="demo" aria-pressed="false">▶ 演示反转</button>
+          <button type="button" class="action" data-scenario="base" aria-pressed="false">原价基准</button>
+          <button type="button" class="action" data-scenario="middle" aria-pressed="true">降八千 · +15%</button>
+          <button type="button" class="action" data-scenario="high" aria-pressed="false">高情景 · +30%</button>
+        </div>
+      </div>
+    </div>
+    <div class="shell">
+      <div class="visual">
+        <div class="visual-head">
+          <h2>销量追平线</h2>
+          <p>当前价至少卖 <b id="threshold-volume">1,223 辆 · +22.3%</b></p>
+        </div>
+        <div class="road" id="road" aria-hidden="true">
+          <span class="road-mark" id="road-mark">+22.3%</span>
+          <div class="road-track">
+            <span class="road-loss"></span><span class="road-gain"></span><span class="road-sensor"></span>
+            <span class="road-meter"></span><span class="road-point"></span><span class="road-caption">超过原价基准</span>
+          </div>
+          <div class="road-axis"><span>0%</span><span>+25%</span><span>+50%</span><span>+75%</span><span>+100%</span></div>
+        </div>
+        <p class="sr" id="model-announcement" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section class="debrief" aria-labelledby="decision-title">
+    <div class="shell">
+      <div class="decision-head">
+        <h2 id="decision-title">你的定价决定</h2>
+        <p>在原价基准和当前试算之间选一个。拖动上方滑块，可随时重算。</p>
+      </div>
+      <div class="choices">
+        <button type="button" class="choice" data-choice="base" aria-pressed="false">
+          <span><b>守原价</b><small>23.9 万元 · 1,000 辆／月</small></span>
+          <span class="choice-output">4,400 <small>万元／月</small></span>
+        </button>
+        <button type="button" class="choice" data-choice="model" aria-pressed="false">
+          <span><b id="choice-title">降价 ¥8,000</b><small id="choice-detail">23.1 万元 · 1,150 辆／月</small></span>
+          <span class="choice-output"><span id="choice-value">4,140</span> <small>万元／月</small></span>
+        </button>
+      </div>
+      <p id="receipt" class="receipt" aria-live="polite" hidden></p>
+      <div class="notes">
+        <details>
+          <summary>计算口径与假设</summary>
+          <p>虚构案例。每辆车的变动成本固定为 19.5 万元。月贡献 =（单车售价 − 单车变动成本）× 预计月销量，未扣固定成本。</p>
+          <p>预计月销量 = 原价月销量 1,000 辆 ×（1 + 你填的提升比例），按整车计算。价格与销量独立设定。当前售价追平原价基准所需销量 = 4,400 万元 ÷ 当前每辆车贡献，向上取整。</p>
+        </details>
+      </div>
+      <footer class="footer">
+        <p>经销商定价研究方法改编 · 虚构案例</p>
+        <nav aria-label="相关作品"><a href="folios.html#motor">查看本套 PPT</a><a href="deck/motor.pptx" download>下载 PPTX ↓</a></nav>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+  (() => {
+    const byId = (id) => document.getElementById(id);
+    const display = (id, value) => { byId(id).textContent = value; };
+    const integer = new Intl.NumberFormat('zh-CN');
+    const decimal = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 4 });
+    const percent = (value) => (value > 0 ? '+' : '') + decimal.format(value) + '%';
+    const money = (value) => '¥' + integer.format(value);
+    const thousands = (value) => decimal.format(value / 10000);
+    const price = (value) => thousands(value) + ' 万元';
+    const basePrice = 239000;
+    const unitCost = 195000;
+    const baseVolume = 1000;
+    const baseContribution = (basePrice - unitCost) * baseVolume;
+    const discountInput = byId('discount');
+    const growthInput = byId('growth');
+    const experiment = byId('experiment');
+    const road = byId('road');
+    const demo = byId('demo');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const scenarioButtons = document.querySelectorAll('[data-scenario]');
+    const choiceButtons = document.querySelectorAll('[data-choice]');
+    const scenarios = {
+      base: [0, 0],
+      middle: [8000, 15],
+      high: [8000, 30]
+    };
+    let animation = 0;
+    let selected = '';
+    let model;
+
+    function render({ announce = false } = {}) {
+      const discount = discountInput.valueAsNumber;
+      const growth = growthInput.valueAsNumber;
+      const salePrice = basePrice - discount;
+      const unitContribution = salePrice - unitCost;
+      const volume = Math.round(baseVolume * (1 + growth / 100));
+      const contribution = unitContribution * volume;
+      const delta = contribution - baseContribution;
+      const threshold = Math.ceil(baseContribution / unitContribution);
+      const thresholdGrowth = (threshold - baseVolume) / 10;
+      model = { discount, salePrice, volume, contribution, delta };
+
+      const deltaLabel = delta > 0 ? '比原价每月多' : delta < 0 ? '比原价每月少' : '比原价每月相差';
+      experiment.classList.toggle('is-ahead', delta > 0);
+      experiment.classList.toggle('is-even', delta === 0);
+      display('delta-label', deltaLabel);
+      const difference = thousands(Math.abs(delta));
+      display('difference', difference);
+      byId('difference').toggleAttribute('data-long', difference.length > 5);
+      display('contribution', price(contribution));
+      if (delta < 0) {
+        const extra = volume - baseVolume;
+        const leading = extra > 0 ? '多卖 ' + integer.format(extra) + ' 辆，仍差 ' : '还需多卖 ';
+        display('verdict', leading + integer.format(threshold - volume) + ' 辆才能追平。');
+      } else if (delta === 0) {
+        display('verdict', discount === 0 ? '当前是原价基准。' : '销量刚好补回了降价少赚的部分。');
+      } else {
+        const surplus = volume - threshold;
+        display('verdict', surplus > 0
+          ? '比追平所需的销量又多卖了 ' + integer.format(surplus) + ' 辆。'
+          : '达到追平所需的最低销量，按整车计算已超过原价基准。');
+      }
+
+      display('discount-view', money(discount));
+      display('price-view', '售价 ' + price(salePrice));
+      display('growth-view', percent(growth));
+      display('volume-view', integer.format(volume) + ' 辆／月');
+      discountInput.setAttribute('aria-valuetext', '降价 ' + integer.format(discount) + ' 元，售价 ' + price(salePrice));
+      growthInput.setAttribute('aria-valuetext', percent(growth) + '，每月 ' + integer.format(volume) + ' 辆');
+      display('threshold-volume', integer.format(threshold) + ' 辆 · ' + percent(thresholdGrowth));
+      display('road-mark', percent(thresholdGrowth));
+      road.style.setProperty('--target', thresholdGrowth + '%');
+      road.style.setProperty('--current', growth + '%');
+      road.toggleAttribute('data-first', thresholdGrowth < 5);
+      display('choice-title', discount > 0 ? '降价 ' + money(discount) : '保持原价，采用当前销量');
+      display('choice-detail', price(salePrice) + ' · ' + integer.format(volume) + ' 辆／月');
+      display('choice-value', thousands(contribution));
+
+      for (const button of scenarioButtons) {
+        const [scenarioDiscount, scenarioGrowth] = scenarios[button.dataset.scenario];
+        button.setAttribute('aria-pressed', String(discount === scenarioDiscount && growth === scenarioGrowth));
+      }
+      if (announce) {
+        display('model-announcement', deltaLabel + price(Math.abs(delta)) + '。' + byId('verdict').textContent);
+      }
+    }
+
+    function updateChoice(choice) {
+      selected = choice;
+      const receipt = byId('receipt');
+      receipt.hidden = selected === '';
+      for (const button of choiceButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.choice === selected));
+      }
+      if (selected === 'base') {
+        display('receipt', '你选择守原价，按基准销量预计每月贡献 4,400 万元。');
+      }
+      if (selected === 'model') {
+        display('receipt', '你选择售价 ' + price(model.salePrice) + '。按每月 ' + integer.format(model.volume) + ' 辆的假设，预计贡献 ' + price(model.contribution) + '。');
+      }
+    }
+
+    function stopDemo() {
+      cancelAnimationFrame(animation);
+      animation = 0;
+      demo.setAttribute('aria-pressed', 'false');
+      demo.textContent = '▶ 演示反转';
+    }
+
+    function setScenario(scenario, announce) {
+      const [discount, growth] = scenarios[scenario];
+      discountInput.value = discount;
+      growthInput.value = growth;
+      render({ announce });
+    }
+
+    for (const slider of [discountInput, growthInput]) {
+      slider.addEventListener('input', () => {
+        stopDemo();
+        if (selected === 'model') updateChoice('');
+        render();
+      });
+      slider.addEventListener('change', () => render({ announce: true }));
+    }
+
+    for (const button of scenarioButtons) {
+      button.addEventListener('click', () => {
+        stopDemo();
+        if (selected === 'model') updateChoice('');
+        setScenario(button.dataset.scenario, true);
+      });
+    }
+
+    demo.addEventListener('click', () => {
+      if (animation) {
+        stopDemo();
+        render({ announce: true });
+        return;
+      }
+      if (selected === 'model') updateChoice('');
+      if (reducedMotion.matches) {
+        setScenario('high', true);
+        return;
+      }
+      setScenario('middle', false);
+      demo.setAttribute('aria-pressed', 'true');
+      demo.textContent = 'Ⅱ 暂停演示';
+      const started = performance.now();
+      function step(now) {
+        const progress = Math.min(1, Math.max(0, (now - started - 650) / 1700));
+        growthInput.value = (15 + 15 * progress).toFixed(1);
+        render({ announce: progress === 1 });
+        if (progress < 1) {
+          animation = requestAnimationFrame(step);
+        } else {
+          stopDemo();
+        }
+      }
+      animation = requestAnimationFrame(step);
+    });
+
+    for (const button of choiceButtons) {
+      button.addEventListener('click', () => {
+        if (animation) {
+          stopDemo();
+          render({ announce: true });
+        }
+        updateChoice(button.dataset.choice);
+      });
+    }
+
+    const photo = byId('car-photo');
+    function hideMissingPhoto() {
+      photo.hidden = true;
+      byId('poster').classList.add('image-missing');
+    }
+    photo.addEventListener('error', hideMissingPhoto);
+    if (photo.complete && !photo.naturalWidth) hideMissingPhoto();
+    render();
+  })();
+</script>
+<script src="assets/labs-extra.js"></script></body></html>

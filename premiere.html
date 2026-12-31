@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="用 48 秒看六道商业决策题，再亲手验证每一道。">
+  <title>决策放映厅 · Vincent Tu</title>
+  <link rel="stylesheet" href="assets/cinema11.css">
+  <script defer src="assets/cinema11.js"></script>
+<script defer src="assets/file-link.js"></script><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/premiere.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="决策放映厅 · Vincent Tu"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="premiere" data-nav-tone="dark" data-scene="motor">
+  <main class="cinema" aria-label="决策放映厅">
+    <header class="cinema-head">
+      <span class="number11" aria-hidden="true"> / 06</span>
+      <h1>决策放映厅</h1>
+      <p>改编案例<span aria-hidden="true">  /  </span>示例数据</p>
+    </header>
+
+    <section class="cinema-screen" aria-labelledby="cinema-question">
+      <div class="cinema-stage" id="cinema-stage" aria-hidden="true" data-engine="still">
+        <img id="cinema-still" class="cinema-still" src="assets/cinema11-motor-0.webp" alt="" fetchpriority="high" draggable="false">
+        <canvas id="cinema-canvas"></canvas>
+        <div class="cinema-stage-line"></div>
+        <div class="cinema-scope"><b id="cinema-stage-index">01</b><span id="cinema-stage-caption">价格临界盘</span></div>
+        <div class="cinema-angle"></div>
+      </div>
+      <div class="cinema-copy">
+        <div class="cinema-title">
+          <p class="cinema-category" id="cinema-category">新车定价</p>
+          <h2 id="cinema-question">降价八千，<br>能多赚吗？</h2>
+        </div>
+        <div class="cinema-readout" id="cinema-readout" aria-live="off">
+          <div class="cinema-phase" id="cinema-phase">测算销量</div>
+          <p class="cinema-metric"><strong id="cinema-number">1,150</strong><span id="cinema-unit">辆 / 月</span></p>
+          <p class="cinema-context" id="cinema-context">月销 1,000 辆，降价后预计多卖 15%。单车贡献从 4.4 万降到 3.6 万。</p>
+        </div>
+        <div class="cinema-links">
+          <a class="cinema-action" id="cinema-action" href="price.html">试着改车价<span aria-hidden="true">↗</span></a>
+          <a class="cinema-folio" id="cinema-folio" href="folios.html#motor-5">看提案第 5 页<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="cinema-phase-picker" aria-label="跳到本幕指定情节">
+        <button type="button" id="cinema-flip">看转折<i aria-hidden="true">↘</i></button>
+      </div>
+    </section>
+
+    <section class="cinema-console" aria-label="控制放映">
+      <div class="cinema-transport">
+        <button type="button" class="cinema-play" id="cinema-play" aria-label="播放连映" title="播放或暂停 · 空格"><i aria-hidden="true"></i></button>
+        <output id="cinema-clock" class="cinema-clock" aria-hidden="true">00:00 <span>/</span> 00:48</output>
+        <div class="cinema-track">
+          <div class="cinema-line" aria-hidden="true"></div>
+          <input type="range" id="cinema-range" min="0" max="480" step="1" value="0" aria-label="拖动放映进度">
+        </div>
+        <button type="button" class="cinema-full" id="cinema-full" aria-label="全屏" title="全屏 · F"><i aria-hidden="true"></i></button>
+      </div>
+      <nav class="cinema-chapters" aria-label="切换六幕">
+        <a data-id="motor" href="#motor" aria-current="step"><b>01</b><span>新车定价</span></a>
+        <a data-id="agent" href="#agent"><b>02</b><span>客服验收</span></a>
+        <a data-id="scent" href="#scent"><b>03</b><span>香氛零售</span></a>
+        <a data-id="ledger" href="#ledger"><b>04</b><span>渠道经营</span></a>
+        <a data-id="supper" href="#supper"><b>05</b><span>晚市出餐</span></a>
+        <a data-id="blueprint" href="#blueprint"><b>06</b><span>研发投资</span></a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101126">
+<title>5,726 条营收数据｜Vincent</title>
+<style>
+body[data-page=revenue] { margin: 0; background: #101126; }
+#rev12-main {
+  --night: #101126; --surface: #171934; --deep-line: #393b5a; --light: #f2efff;
+  --muted: #b5b7d3; --violet: #cfbdff; --pink: #ff789f; --yellow: #fce096;
+  --paper: #f5f1fc; --ink: #1a1930; --sub: #595572; --paper-line: #c8c0d8;
+  --number: "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", "Menlo", Consolas, monospace;
+  --text: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  padding-top: var(--site-head, 62px); color: var(--light); font: 15px/1.55 var(--text);
+  background: radial-gradient(ellipse at 76% 5%, #24234b, transparent 56rem), var(--night);
+  text-align: left; letter-spacing: normal;
+}
+#rev12-main *, #rev12-main *::before, #rev12-main *::after { box-sizing: border-box; }
+#rev12-main button, #rev12-main input { font: inherit; }
+#rev12-main button { cursor: pointer; }
+#rev12-main a { color: inherit; }
+#rev12-main :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.rev12-wrap { width: min(calc(100% - 112px), 1320px); margin-inline: auto; }
+.rev12-hero {
+  display: grid; grid-template-columns: .77fr 1.23fr; gap: clamp(32px, 5vw, 83px);
+  align-items: center; min-height: min(665px, calc(100svh - 78px)); padding-block: 47px 49px;
+}
+.rev12-kicker { margin: 0; color: var(--violet); font-size: 13px; font-weight: 660; }
+.rev12-date { margin-left: .75em; padding-left: .75em; color: var(--muted); border-left: 1px solid var(--deep-line); font: 12px var(--mono); }
+.rev12-hero h1 { margin: 0; font-weight: 850; }
+.rev12-big {
+  display: block; margin: .13em 0 .105em -.055em; color: var(--light);
+  font: 800 clamp(88px, 11.65vw, 175px)/.86 var(--number); letter-spacing: -.044em; font-variant-numeric: tabular-nums;
+}
+.rev12-thesis { display: block; font-size: clamp(32px, 3.72vw, 58px); line-height: 1.16; letter-spacing: -.065em; }
+.rev12-thesis em { color: var(--violet); font-style: normal; }
+.rev12-intro { max-width: 34ch; margin: 15px 0 0; color: var(--muted); line-height: 1.58; }
+.rev12-action {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 23px;
+  min-height: 48px; padding: 0 15px; border: 1px solid transparent; border-radius: 5px;
+  color: var(--night); background: var(--violet); text-decoration: none; font-size: 13px; font-weight: 800;
+  transition: background-color .2s, color .2s;
+}
+#rev12-main a.rev12-action { color: var(--night); }
+.rev12-action:hover { background: #e5dbff; }
+.rev12-hero-action { margin-top: 22px; }
+.rev12-viz { position: relative; margin: 0; min-width: 0; }
+.rev12-board {
+  position: relative; min-width: 0; overflow: hidden; padding: 15px 16px 12px;
+  border: 1px solid #49476d; border-radius: 9px; background: #141630;
+  box-shadow: inset 0 1px 0 #a899f424, 0 24px 78px #0a081960;
+}
+.rev12-board::before {
+  content: ""; display: block; position: absolute; width: 30%; height: 1px; right: 0; top: 0;
+  background: linear-gradient(90deg, transparent, #d3c6ff);
+}
+.rev12-board-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rev12-board-title { margin: 0; color: var(--light); font-size: 12px; font-weight: 750; letter-spacing: .025em; }
+.rev12-board-index { margin-left: auto; color: var(--muted); font: 11px var(--mono); }
+.rev12-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 12px 0; }
+.rev12-modes button {
+  min-height: 39px; padding: 6px 4px; border: 1px solid #3d3e5e; border-radius: 4px;
+  background: transparent; color: var(--muted); font-size: 12px !important; font-weight: 650 !important; white-space: nowrap;
+}
+.rev12-modes button:hover { color: var(--light); background: #232546; }
+.rev12-modes button[aria-pressed=true] { color: var(--light); border-color: #8173b8; background: #302951; }
+.rev12-gridbox { position: relative; overflow: hidden; border: 1px solid #30334f; border-radius: 4px; }
+.rev12-grid { display: block; width: 100%; height: clamp(225px, 25vw, 350px); background: #11132a; cursor: crosshair; }
+.rev12-grid:focus-visible { outline-offset: -3px !important; }
+.rev12-magnify {
+  min-height: 34px; padding: 0 9px; border: 1px solid #655782;
+  border-radius: 4px; background: #211c3c; color: var(--light); font-size: 11px !important; font-weight: 700 !important; white-space: nowrap;
+}
+.rev12-magnify:hover { background: #362953; }
+.rev12-legend { display: flex; align-items: stretch; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.rev12-legend button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px;
+  border: 1px solid transparent; border-radius: 4px; color: var(--light); background: transparent;
+  font-size: 11px !important; white-space: nowrap;
+}
+.rev12-legend button:hover, .rev12-legend button[aria-pressed=true] { background: #272344; border-color: #63547e; }
+.rev12-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--key); }
+.rev12-legend strong { font-family: var(--mono); font-weight: 600; }
+.rev12-probe { min-height: 33px; margin: 3px 0 0; padding-top: 6px; border-top: 1px solid #333450; color: var(--muted); font-size: 11px; }
+.rev12-caption { margin: 9px 1px 0; color: var(--muted); font-size: 11px; }
+.rev12-score { display: grid; grid-template-columns: 1fr 1fr 1.1fr; margin-block: 0; padding: 17px 0 21px; border-top: 1px solid var(--deep-line); }
+.rev12-score div { min-width: 0; padding-inline: 19px; border-left: 1px solid var(--deep-line); }
+.rev12-score div:first-child { padding-left: 0; border-left: 0; }
+.rev12-score dt { color: var(--muted); font-size: 12px; }
+.rev12-score dd { margin: 3px 0 0; font: 750 clamp(24px, 4vw, 55px)/1 var(--number); letter-spacing: -.04em; }
+.rev12-score dd small { color: var(--violet); font: 640 12px var(--text); letter-spacing: normal; }
+.rev12-paper { padding-block: clamp(45px, 7vw, 106px) 65px; background: var(--paper); color: var(--ink); }
+.rev12-review { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(34px, 6vw, 105px); align-items: start; scroll-margin-top: 82px; }
+.rev12-stage { margin: 0 0 9px; color: #704c9e; font: 750 12px/1.4 var(--text); }
+.rev12-paper h2, .rev12-verdict h2 { margin: 0; font-size: clamp(36px,5.6vw,87px); font-weight: 860; line-height: 1.05; letter-spacing: -.075em; }
+.rev12-context { max-width: 33ch; margin: 17px 0 0; color: var(--sub); }
+.rev12-context strong { color: var(--ink); }
+.rev12-role { margin: 22px 0 0; border-top: 1px solid var(--paper-line); }
+.rev12-role div { padding: 10px 0; border-bottom: 1px solid var(--paper-line); }
+.rev12-role dt { font-size: 12px; font-weight: 850; }
+.rev12-role dd { margin: 2px 0 0; color: var(--sub); font-size: 13px; }
+.rev12-station { scroll-margin-top: 82px; overflow: hidden; border: 1px solid #837997; border-radius: 8px; background: #fcfaff; box-shadow: 0 16px 35px #30154f12; }
+.rev12-station-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 15px; padding: 13px 18px; border-bottom: 1px solid var(--paper-line); }
+.rev12-station-head h3 { margin: 0; font-size: 14px; font-weight: 850; }
+.rev12-station-head span { color: var(--sub); font-size: 11px; }
+.rev12-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--paper-line); border-bottom: 1px solid var(--paper-line); }
+.rev12-samples button {
+  min-height: 48px; padding: 4px; border: 0; border-bottom: 2px solid transparent;
+  background: #ece6f5; color: #514960; font-size: 12px !important; font-weight: 700 !important;
+}
+.rev12-samples button:hover { background: #e3d9ef; }
+.rev12-samples button[aria-pressed=true] { border-bottom-color: #7a4cb3; background: #fcfaff; color: var(--ink); }
+.rev12-station-content { padding: 20px 18px 18px; }
+.rev12-sample-title { margin: 0 0 9px; font-size: clamp(19px, 2.3vw, 29px); line-height: 1.17; letter-spacing: -.045em; }
+.rev12-evidence { margin: 0; color: var(--sub); font-size: 13px; }
+.rev12-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 13px 0; padding: 1px; border-radius: 5px; background: var(--paper-line); }
+.rev12-compare div { padding: 10px 12px; background: #f5f1fb; border-radius: 4px; }
+.rev12-compare dt { color: var(--sub); font-size: 11px; font-weight: 760; }
+.rev12-compare dd { margin: 3px 0 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 780; line-height: 1.3; }
+.rev12-compare #rev12-after[data-reviewed=true] { background: #e5d6ff; }
+.rev12-quiz { margin: 0; padding: 0; border: 0; }
+.rev12-quiz legend { padding: 0; margin-bottom: 4px; color: var(--sub); font-size: 12px; }
+.rev12-option { display: flex; align-items: center; gap: 7px; min-height: 42px; padding-inline: 8px; border-bottom: 1px solid #ddd6e9; cursor: pointer; font-size: 13px; }
+.rev12-option:hover { background: #f1ebf9; }
+.rev12-option input { width: 16px; height: 16px; margin: 0; flex: 0 0 16px; accent-color: #774ab2; }
+.rev12-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.rev12-controls .rev12-action { min-height: 44px; background: #26203f; color: #fff; }
+.rev12-controls .rev12-action:hover { background: #574276; }
+.rev12-controls .rev12-secondary {
+  min-height: 44px; padding: 0 12px; border: 1px solid #9488a8; border-radius: 4px; background: transparent;
+  color: #39294d; font-size: 12px !important; font-weight: 800 !important;
+}
+.rev12-controls .rev12-secondary:hover { background: #eee4fa; }
+.rev12-feedback { min-height: 23px; margin: 8px 0 0; color: #564168; font-size: 12px; font-weight: 640; }
+.rev12-verdict { margin-top: clamp(48px, 8vw, 107px); padding-top: 22px; border-top: 1px solid var(--paper-line); }
+.rev12-verdict-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 13px 22px; }
+.rev12-verdict-header p { margin: 0; color: var(--sub); font-size: 13px; }
+.rev12-verdict h2 { font-size: clamp(31px, 4.8vw, 62px); }
+.rev12-breakdown { display: grid; grid-template-columns: 1fr 1fr 1.25fr; margin: 20px 0 0; border-block: 1px solid var(--paper-line); }
+.rev12-breakdown div { display: grid; gap: 6px; padding: 13px 12px 14px; border-left: 1px solid var(--paper-line); }
+.rev12-breakdown div:first-child { padding-left: 0; border-left: 0; }
+.rev12-breakdown dt { font-size: 12px; color: var(--sub); }
+.rev12-breakdown dd { margin: 0; font-size: clamp(23px, 3.5vw, 52px); font-family: var(--number); font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.rev12-breakdown dd b { font-size: .66em; color: #704c9e; }
+.rev12-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 22px; padding-block: 16px; }
+.rev12-foot p { margin: 0; align-self: center; color: var(--muted); font-size: 12px; }
+.rev12-foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 750; text-underline-offset: 4px; }
+@media (min-width: 821px) and (max-height: 690px) {
+  .rev12-hero { min-height: 0; padding-block: 20px 22px; }
+  .rev12-big { font-size: clamp(75px, 10vw, 138px); }
+  .rev12-thesis { font-size: clamp(31px, 3.35vw, 47px); }
+  .rev12-grid { height: clamp(170px, calc(100svh - 331px), 310px); }
+  .rev12-score { padding-block: 9px 15px; }
+}
+@media (max-width: 1000px) {
+  .rev12-wrap { width: calc(100% - 56px); }
+  .rev12-hero { gap: 28px; }
+}
+@media (max-width: 820px) {
+  .rev12-wrap { width: calc(100% - 36px); }
+  .rev12-hero { grid-template-columns: 1fr; min-height: 0; padding-block: 24px 20px; gap: 21px; }
+  .rev12-big { font-size: clamp(94px, 18.2vw, 142px); }
+  .rev12-thesis { font-size: clamp(29px, 6.9vw, 49px); }
+  .rev12-thesis br { display: none; }
+  .rev12-intro { margin-top: 9px; }
+  .rev12-hero-action { margin-top: 13px; }
+  .rev12-board { padding: 9px 9px 7px; }
+  .rev12-magnify { min-height: 41px; }
+  .rev12-modes { margin: 8px 0; }
+  .rev12-grid { height: clamp(184px, 55vw, 300px); }
+  .rev12-caption { margin-top: 6px; }
+  .rev12-score { padding-block: 12px 17px; }
+  .rev12-score div { padding-inline: 9px; }
+  .rev12-review { grid-template-columns: 1fr; gap: 23px; }
+}
+@media (max-width: 395px) {
+  .rev12-board-index { font-size: 10px; }
+  .rev12-legend { gap: 1px; }
+  .rev12-legend button { padding-inline: 5px; font-size: 10px !important; }
+  .rev12-legend i { width: 6px; height: 6px; }
+  .rev12-thesis { font-size: clamp(22px, 6.9vw, 29px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rev12-main *, #rev12-main *::before, #rev12-main *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/shell.css"><script defer src="assets/nav.js"></script><script defer src="assets/file-link.js"></script><link rel="canonical" href="https://vincent990291-design.github.io/revenue.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="5,726 条营收数据｜Vincent"><meta property="og:image" content="https://vincent990291-design.github.io/assets/qq-cover-l.webp"></head>
+<body data-page="revenue" data-nav-tone="dark">
+<main id="rev12-main">
+  <header class="rev12-wrap rev12-hero">
+    <div class="rev12-lead">
+      <p class="rev12-kicker">营收数据复核 <span class="rev12-date">2026.03</span></p>
+      <h1><span class="rev12-big">5,726</span><span class="rev12-thesis">AI 把表填满了，<br><em>能交吗？</em></span></h1>
+      <p class="rev12-intro">5,726 条上市记录填齐后再逐行比对，58 行的备注修订过，其中 21 行营收数值也变了。</p>
+      <a class="rev12-action rev12-hero-action" href="#rev12-review">动手复核一条 <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="rev12-viz" aria-label="营收记录分组图">
+      <div class="rev12-board">
+        <div class="rev12-board-top">
+          <h2 class="rev12-board-title">上市记录分组图</h2>
+          <span class="rev12-board-index" id="rev12-view-count">5,726 / 5,726</span>
+          <button class="rev12-magnify" id="rev12-magnify" type="button" aria-pressed="false">放大 58 行 <span aria-hidden="true">⌕</span></button>
+        </div>
+        <div class="rev12-modes" role="group" aria-label="选择历史统计视图">
+          <button type="button" data-view="match" aria-pressed="false">初轮匹配</button>
+          <button type="button" data-view="diff" aria-pressed="true">逐行比对</button>
+          <button type="button" data-view="years" aria-pressed="false">终版年度</button>
+        </div>
+        <div class="rev12-gridbox">
+          <canvas class="rev12-grid" id="rev12-grid" tabindex="0" aria-label="5,726 条上市记录按已知分类排列，方向键可抽查格子" aria-describedby="rev12-caption rev12-probe">首份满表与终版相比，5,668 行无变化，37 行只改备注，21 行的备注和营收数值均有变化。</canvas>
+        </div>
+        <div class="rev12-legend" id="rev12-legend" role="group" aria-label="按类别查看"></div>
+        <p class="rev12-probe" id="rev12-probe" aria-live="polite">首份满表与终版逐行比对。点图例查看某一类。</p>
+      </div>
+      <figcaption class="rev12-caption" id="rev12-caption">一格对应一条上市记录。按统计分组排布，格位为示意。</figcaption>
+    </figure>
+  </header>
+
+  <dl class="rev12-wrap rev12-score" aria-label="试点进度">
+    <div><dt>初轮匹配</dt><dd>5,714</dd></div>
+    <div><dt>待补记录</dt><dd>12</dd></div>
+    <div><dt>补齐并存档</dt><dd>5,726 <small>行</small></dd></div>
+  </dl>
+
+  <section class="rev12-paper">
+    <div class="rev12-wrap">
+      <section class="rev12-review" aria-labelledby="rev12-review-heading">
+        <div>
+          <p class="rev12-stage">2026 年 3 月试点 · 复核</p>
+          <h2 id="rev12-review-heading">把依据<br>填进表里</h2>
+          <p class="rev12-context">A 股、B 股、H 股存在多地上市。<strong>统计单位是上市记录</strong>。名称写法、财年和年报币种都可能不同。</p>
+          <dl class="rev12-role">
+            <div><dt>Vincent</dt><dd>提出任务，决定统计口径和验收标准。</dd></div>
+            <div><dt>AI</dt><dd>协助匹配和补数，供逐行复核。</dd></div>
+          </dl>
+        </div>
+        <section class="rev12-station" id="rev12-review" aria-labelledby="rev12-station-heading">
+          <header class="rev12-station-head">
+            <h3 id="rev12-station-heading">复核台</h3>
+            <span>匿名示例 · 数值为演示用</span>
+          </header>
+          <div class="rev12-samples" role="group" aria-label="选择匿名示例">
+            <button type="button" data-sample="period" aria-pressed="true">财年口径</button>
+            <button type="button" data-sample="note" aria-pressed="false">补充备注</button>
+            <button type="button" data-sample="old" aria-pressed="false">年份错填</button>
+          </div>
+          <div class="rev12-station-content">
+            <h4 class="rev12-sample-title" id="rev12-sample-title">同一上市记录，引用了哪一期？</h4>
+            <p class="rev12-evidence" id="rev12-evidence">演示依据显示，要求采用 2024 财年，首份满表却引用了 2025 年年报。</p>
+            <dl class="rev12-compare">
+              <div><dt>首份满表</dt><dd id="rev12-before">2025 年 · 18 亿港元</dd></div>
+              <div id="rev12-after"><dt>复核后</dt><dd id="rev12-after-value">应用修订后查看</dd></div>
+            </dl>
+            <form id="rev12-form">
+              <fieldset class="rev12-quiz">
+                <legend>按依据选一项修订</legend>
+                <label class="rev12-option"><input type="radio" name="revenue-action" value="0"><span id="rev12-option0">沿用 2025 年的营收</span></label>
+                <label class="rev12-option"><input type="radio" name="revenue-action" value="1"><span id="rev12-option1">改用 2024 年年报并记录依据</span></label>
+              </fieldset>
+              <div class="rev12-controls">
+                <button type="submit" class="rev12-action">应用修订 <span aria-hidden="true">→</span></button>
+                <button type="button" class="rev12-secondary" id="rev12-export">导出复核摘要</button>
+              </div>
+            </form>
+            <p class="rev12-feedback" id="rev12-feedback" role="status"></p>
+          </div>
+        </section>
+      </section>
+      <section class="rev12-verdict" aria-labelledby="rev12-verdict-heading">
+        <header class="rev12-verdict-header">
+          <h2 id="rev12-verdict-heading">58 行修订，从哪来？</h2>
+          <p>以下为历史逐行比对结果，覆盖全部 5,726 条上市记录。</p>
+        </header>
+        <dl class="rev12-breakdown">
+          <div><dt>港股年度口径复核</dt><dd>56 <b>行</b></dd></div>
+          <div><dt>旧年份修正</dt><dd>2 <b>行</b></dd></div>
+          <div><dt>修订前后</dt><dd>2004<b>→</b>2024<br>2019<b>→</b>2023</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <footer class="rev12-wrap rev12-foot">
+    <p>Vincent 的作品集 · 营收数据复核</p>
+    <a href="research.html">继续看调研案例 <span aria-hidden="true">&nbsp;↗</span></a>
+    <a href="index.html#work">返回全部作品</a>
+  </footer>
+</main>
+<script>
+(() => {
+  const total = 5726;
+  const number = new Intl.NumberFormat("zh-CN");
+  const format = value => number.format(value);
+  const root = document.querySelector("#rev12-main");
+  const find = selector => root.querySelector(selector);
+  const canvas = find("#rev12-grid");
+  const ctx = canvas.getContext("2d");
+  const legend = find("#rev12-legend");
+  const probe = find("#rev12-probe");
+  const magnify = find("#rev12-magnify");
+  const viewCount = find("#rev12-view-count");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const views = {
+    match: {
+      hint: "初轮匹配完成 5,714 条，另有 12 条待补。",
+      zoom: "放大 12 行",
+      groups: [
+        { name: "已匹配", count: 5714, color: "#716fb3", note: "初轮已匹配，后续仍需复核口径。" },
+        { name: "待补", count: 12, color: "#fce096", note: "初轮待补，之后补入首份满表。" }
+      ]
+    },
+    diff: {
+      hint: "首份满表与终版逐行比对。点图例查看某一类。",
+      zoom: "放大 58 行",
+      groups: [
+        { name: "无变化", count: 5668, color: "#716fb3", note: "两版逐行比对，数值和备注均无变化。" },
+        { name: "只改备注", count: 37, color: "#fce096", note: "两版备注有变化，营收数值无变化。" },
+        { name: "数值也变", count: 21, color: "#ff789f", note: "两版的营收数值和备注均有变化。" }
+      ]
+    },
+    years: {
+      hint: "终版采用 2024 年 5,663 条、2025 年 56 条、2023 年 7 条。",
+      zoom: "放大 63 行",
+      groups: [
+        { name: "2024 年", count: 5663, color: "#716fb3", note: "终版采用 2024 年数据。" },
+        { name: "2025 年", count: 56, color: "#fce096", note: "终版采用 2025 年数据。" },
+        { name: "2023 年", count: 7, color: "#ff789f", note: "终版采用 2023 年数据。" }
+      ]
+    }
+  };
+
+  let view = "diff";
+  let zoom = false;
+  let filter = -1;
+  let selected = -1;
+  let hovered = -1;
+  let frame = 0;
+  let sweepStart = 0;
+  let layout;
+  let cells = [];
+
+  function setBounds() {
+    const scale = Math.min(devicePixelRatio || 1, 3);
+    const { width, height } = canvas.getBoundingClientRect();
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const margin = width < 470 ? 10 : 13;
+    const visible = zoom ? cells.filter(cell => filter >= 0 ? cell.group === filter : cell.group > 0) : cells;
+    const usable = width - margin * 2;
+    const cols = zoom ? Math.min(visible.length, Math.max(5, Math.floor(usable / 36))) : Math.round(usable / (width < 470 ? 4.55 : 6.1));
+    const rows = Math.ceil(visible.length / cols);
+    const wide = zoom ? Math.min(42, usable / cols) : usable / cols;
+    const tall = zoom ? Math.min(41, (height - 20) / rows) : (height - margin * 2) / rows;
+    const x = zoom ? (width - cols * wide) / 2 : margin;
+    const y = zoom ? (height - rows * tall) / 2 : margin;
+    layout = { width, height, cols, rows, wide, tall, x, y, visible };
+  }
+
+  function draw(timestamp) {
+    const { width, height, cols, rows, wide, tall, x, y, visible } = layout;
+    const progress = sweepStart ? Math.min(1, (timestamp - sweepStart) / 690) : 1;
+    ctx.clearRect(0, 0, width, height);
+    if (zoom) {
+      ctx.strokeStyle = "#343452";
+      ctx.lineWidth = 1;
+      for (let row = 0; row <= rows; row++) {
+        ctx.beginPath();
+        ctx.moveTo(x, y + row * tall);
+        ctx.lineTo(x + cols * wide, y + row * tall);
+        ctx.stroke();
+      }
+    }
+    const groups = views[view].groups;
+    visible.forEach((cell, index) => {
+      const col = index % cols;
+      const row = Math.floor(index / cols);
+      const active = selected === cell.id || hovered === cell.id;
+      const emphasized = filter < 0 || filter === cell.group;
+      const revealed = Math.max(.22, Math.min(1, progress * 1.55 - row / rows * .55));
+      const left = x + col * wide;
+      const top = y + row * tall;
+      const insetX = zoom ? wide * .23 : wide * .2;
+      const insetY = zoom ? tall * .24 : tall * .23;
+      if (active) {
+        ctx.strokeStyle = "#f9f6ff";
+        ctx.strokeRect(left - .5, top - .5, wide + 1, tall + 1);
+      }
+      ctx.globalAlpha = (emphasized ? 1 : .24) * revealed;
+      ctx.fillStyle = groups[cell.group].color;
+      ctx.fillRect(left + insetX, top + insetY, wide - insetX * 2, tall - insetY * 2);
+    });
+    ctx.globalAlpha = 1;
+    if (progress < 1) {
+      const scanY = y + Math.max(0, progress) * rows * tall;
+      const wash = ctx.createLinearGradient(0, scanY - 17, 0, scanY + 2);
+      wash.addColorStop(0, "#c2b6ff00");
+      wash.addColorStop(.85, "#c2b6ff31");
+      wash.addColorStop(1, "#c2b6ff00");
+      ctx.fillStyle = wash;
+      ctx.fillRect(x, scanY - 17, width - x * 2, 19);
+      frame = requestAnimationFrame(draw);
+    } else {
+      frame = 0;
+    }
+  }
+
+  function paint(animate = false) {
+    cancelAnimationFrame(frame);
+    sweepStart = animate && !motion.matches ? performance.now() : 0;
+    draw(performance.now());
+  }
+
+  function fillCells() {
+    cells = [];
+    views[view].groups.forEach((group, groupIndex) => {
+      for (let row = 0; row < group.count; row++) {
+        cells.push({ id: cells.length, group: groupIndex, index: row + 1 });
+      }
+    });
+  }
+
+  function refreshLegend() {
+    legend.replaceChildren(...views[view].groups.map((group, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(filter === index));
+      button.dataset.group = index;
+      const dot = document.createElement("i");
+      dot.style.setProperty("--key", group.color);
+      dot.setAttribute("aria-hidden", "true");
+      const count = document.createElement("strong");
+      count.textContent = format(group.count);
+      button.append(dot, count, " " + group.name);
+      return button;
+    }));
+  }
+
+  function refreshControls() {
+    root.querySelectorAll("[data-view]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    });
+    for (const button of legend.children) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.group) === filter));
+    }
+    magnify.setAttribute("aria-pressed", String(zoom));
+    magnify.textContent = zoom ? "返回全图 ↖" : views[view].zoom + " ⌕";
+    viewCount.textContent = format(layout.visible.length) + " / " + format(total);
+  }
+
+  function showProbe(cell) {
+    const groups = views[view].groups;
+    if (cell) {
+      const group = groups[cell.group];
+      probe.textContent = group.name + " · 示意格 " + format(cell.index) + " / " + format(group.count) + "。 " + group.note;
+      return;
+    }
+    if (filter >= 0) {
+      const group = groups[filter];
+      probe.textContent = format(group.count) + " 行 · " + group.note;
+      return;
+    }
+    probe.textContent = zoom ? "已展开较小分组。点格子或用方向键抽查。" : views[view].hint;
+  }
+
+  function selectCell(cell) {
+    if (!cell) return;
+    selected = cell.id;
+    showProbe(cell);
+    paint();
+  }
+
+  function getCell(event) {
+    const bounds = canvas.getBoundingClientRect();
+    const { x, y, cols, rows, wide, tall, visible } = layout;
+    const col = Math.floor((event.clientX - bounds.left - x) / wide);
+    const row = Math.floor((event.clientY - bounds.top - y) / tall);
+    return col >= 0 && row >= 0 && col < cols && row < rows ? visible[row * cols + col] : undefined;
+  }
+
+  canvas.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch") return;
+    const cell = getCell(event);
+    const next = cell ? cell.id : -1;
+    if (next !== hovered) {
+      hovered = next;
+      if (!frame) paint();
+    }
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hovered = -1;
+    if (!frame) paint();
+  });
+  canvas.addEventListener("click", event => selectCell(getCell(event)));
+  canvas.addEventListener("keydown", event => {
+    const { cols, visible } = layout;
+    const deltas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols };
+    if (!(event.key in deltas) && event.key !== "Home" && event.key !== "End") return;
+    event.preventDefault();
+    const index = visible.findIndex(cell => cell.id === selected);
+    let next = index < 0 ? 0 : index + deltas[event.key];
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = visible.length - 1;
+    selectCell(visible[Math.max(0, Math.min(visible.length - 1, next))]);
+  });
+
+  root.querySelectorAll("[data-view]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (button.dataset.view === view) return;
+      view = button.dataset.view;
+      zoom = false;
+      filter = selected = hovered = -1;
+      fillCells();
+      setBounds();
+      refreshLegend();
+      refreshControls();
+      showProbe();
+      paint(true);
+    });
+  });
+
+  legend.addEventListener("click", event => {
+    const button = event.target.closest("[data-group]");
+    if (!button) return;
+    const index = Number(button.dataset.group);
+    filter = filter === index ? -1 : index;
+    if (zoom && filter === 0) zoom = false;
+    hovered = selected = -1;
+    setBounds();
+    refreshControls();
+    showProbe();
+    paint();
+  });
+
+  magnify.addEventListener("click", () => {
+    zoom = !zoom;
+    filter = hovered = selected = -1;
+    setBounds();
+    refreshControls();
+    showProbe();
+    paint(true);
+  });
+
+  fillCells();
+  setBounds();
+  refreshLegend();
+  refreshControls();
+  paint(true);
+  new ResizeObserver(() => {
+    const bounds = canvas.getBoundingClientRect();
+    if (Math.abs(bounds.width - layout.width) < .25 && Math.abs(bounds.height - layout.height) < .25) return;
+    setBounds();
+    paint();
+  }).observe(canvas);
+  motion.addEventListener("change", () => paint());
+
+  const samples = {
+    period: {
+      title: "同一上市记录，引用了哪一期？",
+      source: "演示依据显示，要求采用 2024 财年，首份满表却引用了 2025 年年报。",
+      before: "2025 年 · 18 亿港元",
+      after: "2024 年 · 16 亿港元",
+      choices: ["沿用 2025 年的营收", "改用 2024 年年报并记录依据"],
+      answer: 1,
+      pass: "财年改为 2024 年，营收按该期年报更新，备注补入依据。",
+      retry: "题目要求采用 2024 财年。再选一次。"
+    },
+    note: {
+      title: "数值对上了，还缺什么？",
+      source: "演示年报与表内金额一致，年报标注了币种，首份满表的备注缺引用。",
+      before: "16 亿港元 · 无出处",
+      after: "16 亿港元 · 补年报引用",
+      choices: ["保留营收数值，在备注注明年报和币种", "因为缺备注，删掉营收数值"],
+      answer: 0,
+      pass: "数值保留，备注补上年报引用和币种。",
+      retry: "数值已有年报佐证。需要修订的是备注。"
+    },
+    old: {
+      title: "年份字段多早才算早？",
+      source: "演示依据把报告期写作 2024 年，首份满表的年份字段写成了 2004 年。",
+      before: "报告期 · 2004 年",
+      after: "报告期 · 2024 年",
+      choices: ["保留 2004 年，在备注写待核", "按报告期修正为 2024 年并记下依据"],
+      answer: 1,
+      pass: "报告期已按依据修正为 2024 年。",
+      retry: "报告期已能核实为 2024 年。再选一次。"
+    }
+  };
+
+  const form = find("#rev12-form");
+  const feedback = find("#rev12-feedback");
+  const completed = new Set();
+  let sample = "period";
+
+  function showSample() {
+    const current = samples[sample];
+    const applied = completed.has(sample);
+    root.querySelectorAll("[data-sample]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.sample === sample));
+    });
+    find("#rev12-sample-title").textContent = current.title;
+    find("#rev12-evidence").textContent = current.source;
+    find("#rev12-before").textContent = current.before;
+    find("#rev12-after").dataset.reviewed = String(applied);
+    find("#rev12-after-value").textContent = applied ? current.after : "应用修订后查看";
+    current.choices.forEach((choice, i) => { find("#rev12-option" + i).textContent = choice; });
+    form.reset();
+    if (applied) form.elements["revenue-action"].value = String(current.answer);
+    feedback.textContent = applied ? current.pass : "";
+  }
+
+  root.querySelectorAll("[data-sample]").forEach(button => {
+    button.addEventListener("click", () => {
+      sample = button.dataset.sample;
+      showSample();
+    });
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const choice = new FormData(form).get("revenue-action");
+    if (choice === null) {
+      feedback.textContent = "先选一项修订。";
+      form.querySelector("input").focus();
+      return;
+    }
+    if (Number(choice) !== samples[sample].answer) {
+      feedback.textContent = samples[sample].retry;
+      return;
+    }
+    completed.add(sample);
+    showSample();
+  });
+
+  find("#rev12-export").addEventListener("click", () => {
+    const lines = [
+      "# 5,726 条营收数据 · 复核摘要",
+      "",
+      "## 历史统计（2026 年 3 月试点）",
+      "- 统计单位为上市记录。A 股、B 股、H 股存在多地上市，名称、年度和币种口径均需复核。",
+      "- 初轮匹配 5,714 条，待补 12 条。补齐后存档首份满表，共 5,726 条。",
+      "- 首份满表与终版逐行比对，5,668 行无变化，37 行只改备注，21 行的数值和备注均有变化。",
+      "- 58 行修订涉及 56 条港股年度口径复核，另两条旧年份分别从 2004 改为 2024、从 2019 改为 2023。",
+      "- 终版按采用年度分组，2024 年 5,663 条，2025 年 56 条，2023 年 7 条。",
+      "- Vincent 提出任务并确定口径和验收标准。AI 协助匹配和补数。",
+      "- 格位按已知统计分组排列。逐行比对记录了版本差异，数据准确性仍取决于逐条依据。",
+      "",
+      "## 本次匿名演练（示例数据）",
+      ...Object.keys(samples).filter(key => completed.has(key)).map(key => {
+        const item = samples[key];
+        return "- " + item.before + " → " + item.after + "。 " + item.pass;
+      }),
+      completed.size ? "" : "- 本次尚未应用示例修订。",
+      ""
+    ];
+    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "营收复核摘要.md";
+    root.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    feedback.textContent = "已导出复核摘要，包含 " + completed.size + " 条本次示例修订。";
+  });
+})();
+</script>
+</body>
+</html>
